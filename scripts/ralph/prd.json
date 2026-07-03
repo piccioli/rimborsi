@@ -58,8 +58,8 @@
         "Typecheck passes"
       ],
       "priority": 4,
-      "passes": false,
-      "notes": ""
+      "passes": true,
+      "notes": "Layout condiviso come componente Blade anonimo `<x-email.layout>` (resources/views/components/email/layout.blade.php) con header (logo se configurato, altrimenti nome brand) e footer (nome, indirizzo, email, telefono) letti da config('rimborsi.brand.*') (nuovi env RIMBORSI_BRAND_*). Mailable di esempio App\\Mail\\EsempioLayoutMail + vista emails/esempio.blade.php che compone il componente, da usare come riferimento per le Mailable future. Verificato end-to-end in Mailpit (docker compose up, invio via tinker, controllo HTML renderizzato con header/footer corretti)."
     },
     {
       "id": "US-005",
