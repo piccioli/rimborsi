@@ -145,8 +145,8 @@
         "Verify in browser using dev-browser skill"
       ],
       "priority": 10,
-      "passes": false,
-      "notes": ""
+      "passes": true,
+      "notes": "Nuovo `App\\Http\\Controllers\\ProfiloController` (edit/update) su rotte `/profilo` (GET+PUT, nome `profilo.edit`/`profilo.update`), nel gruppo middleware `auth` esistente (accessibile a qualsiasi utente autenticato, non solo al ruolo Utente base — Responsabile/Tesoriere hanno anch'essi dati anagrafici/bancari). Vista `resources/views/profilo/edit.blade.php` (con `<x-app-layout>`) mostra nome/cognome, indirizzo (via cap/citta), codice fiscale in sola lettura (solo testo, nessun campo form) e un form con i soli 3 campi editabili (telefono, istituto_bancario, iban); link 'Profilo' aggiunto all'header di `<x-app-layout>` (`@auth`) così la pagina è raggiungibile da qualunque Home. Validazione IBAN con nuova regola custom `App\\Rules\\Iban` (implements `ValidationRule`): regex formato + checksum mod-97 reale (via `bcmod`, estensione già presente sia in Docker che sull'host) — non esiste una libreria/validator IBAN già in composer.json, quindi implementato da zero seguendo l'algoritmo standard ISO 13616. Verificato end-to-end in Docker (login reale con utente seed, GET /profilo mostra i dati corretti, PUT con dati validi aggiorna e mostra 'Profilo aggiornato.', PUT con IBAN non valido rifiutato con messaggio d'errore e nessuna modifica ai campi incluso un tentativo di iniettare `nome`/`cognome`/`codice_fiscale` nel payload — ignorati perché non nella validazione/update)."
     },
     {
       "id": "US-011",

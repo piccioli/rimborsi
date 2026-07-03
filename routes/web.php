@@ -4,6 +4,7 @@ use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\NewPasswordController;
 use App\Http\Controllers\Auth\PasswordResetLinkController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\ProfiloController;
 use App\Support\HomeRedirect;
 use Illuminate\Support\Facades\Route;
 
@@ -26,4 +27,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/rimborsi', [HomeController::class, 'utente'])->name('rimborsi.index');
     Route::get('/approvazioni', [HomeController::class, 'responsabile'])->name('approvazioni.index');
     Route::get('/pagamenti', [HomeController::class, 'tesoriere'])->name('pagamenti.index');
+
+    Route::get('/profilo', [ProfiloController::class, 'edit'])->name('profilo.edit');
+    Route::put('/profilo', [ProfiloController::class, 'update'])->name('profilo.update');
 });

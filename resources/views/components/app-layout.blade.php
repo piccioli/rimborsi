@@ -12,6 +12,9 @@
         <header class="bg-white border-b border-gray-200">
             <div class="max-w-md mx-auto px-4 py-3 flex items-center justify-between">
                 <span class="font-semibold text-gray-900">{{ config('rimborsi.brand.nome') }}</span>
+                @auth
+                    <a href="{{ route('profilo.edit') }}" class="text-sm text-gray-600 hover:text-gray-900">Profilo</a>
+                @endauth
             </div>
         </header>
 
