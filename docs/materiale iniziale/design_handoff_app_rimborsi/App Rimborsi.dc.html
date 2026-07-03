@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/montagna-servizi-design-system-5cc04e95-0654-4ed9-8c55-821b392c3598/tokens/fonts.css">
+<link rel="stylesheet" href="_ds/montagna-servizi-design-system-5cc04e95-0654-4ed9-8c55-821b392c3598/tokens/colors.css">
+<link rel="stylesheet" href="_ds/montagna-servizi-design-system-5cc04e95-0654-4ed9-8c55-821b392c3598/tokens/typography.css">
+<link rel="stylesheet" href="_ds/montagna-servizi-design-system-5cc04e95-0654-4ed9-8c55-821b392c3598/tokens/spacing.css">
+<link rel="stylesheet" href="_ds/montagna-servizi-design-system-5cc04e95-0654-4ed9-8c55-821b392c3598/tokens/effects.css">
+<link rel="stylesheet" href="_ds/montagna-servizi-design-system-5cc04e95-0654-4ed9-8c55-821b392c3598/tokens/base.css">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<style>
+  body{margin:0;background:#e7ece9;font-family:var(--font-sans);-webkit-font-smoothing:antialiased;}
+  .lucide{width:1em;height:1em;display:block;stroke-width:1.85;}
+  [data-viewport]{scrollbar-width:none;}
+  [data-viewport]::-webkit-scrollbar{display:none;}
+  @keyframes msSpin{to{transform:rotate(360deg)}}
+  @keyframes msScan{0%{top:6%}50%{top:88%}100%{top:6%}}
+  @keyframes msPulse{0%,100%{opacity:.35;transform:scale(1)}50%{opacity:.9;transform:scale(1.06)}}
+  @keyframes msFade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes msDot{0%,80%,100%{opacity:.25}40%{opacity:1}}
+  @keyframes msToast{from{opacity:0;transform:translate(-50%,-14px)}to{opacity:1;transform:translate(-50%,0)}}
+</style>
+</helmet>
+
+<div style="min-height:100%;display:flex;flex-direction:column;align-items:center;gap:18px;padding:26px 20px 34px;box-sizing:border-box;">
+
+  <div style="display:flex;flex-direction:column;align-items:center;gap:12px;">
+    <div style="display:flex;align-items:center;gap:9px;">
+      <img src="assets/montagna-servizi-mark.png" alt="" style="height:26px;width:auto;">
+      <span style="font-weight:800;font-size:15px;letter-spacing:-.01em;color:var(--green-700);white-space:nowrap;">Montagna Servizi · Rimborsi</span>
+    </div>
+    <div style="display:flex;gap:4px;background:#fff;border:1px solid var(--border-subtle);border-radius:999px;padding:4px;box-shadow:var(--shadow-xs);">
+      <button onClick="{{ pickUser }}" style="{{ uTab }}"><i data-lucide="user-round" style="font-size:15px"></i>Utente</button>
+      <button onClick="{{ pickManager }}" style="{{ mTab }}"><i data-lucide="clipboard-check" style="font-size:15px"></i>Responsabile</button>
+      <button onClick="{{ pickTreasurer }}" style="{{ tTab }}"><i data-lucide="landmark" style="font-size:15px"></i>Tesoriere</button>
+    </div>
+  </div>
+
+  <div style="position:relative;width:393px;height:852px;background:#0c0e0d;border:13px solid #0c0e0d;border-radius:56px;box-shadow:0 40px 90px -30px rgba(15,51,43,.55), 0 0 0 2px rgba(255,255,255,.04) inset;flex:none;">
+    <div style="position:absolute;top:11px;left:50%;transform:translateX(-50%);width:120px;height:34px;background:#0c0e0d;border-radius:20px;z-index:60;"></div>
+    <div style="position:relative;width:100%;height:100%;border-radius:44px;overflow:hidden;background:var(--stone-50);display:flex;flex-direction:column;">
+
+      <!-- status bar -->
+      <div style="flex:none;height:52px;padding:14px 30px 0;display:flex;align-items:center;justify-content:space-between;color:var(--stone-900);z-index:40;">
+        <span style="font-size:15px;font-weight:700;letter-spacing:-.01em;">9:41</span>
+        <div style="display:flex;align-items:center;gap:6px;font-size:16px;"><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></div>
+      </div>
+
+      <!-- toast -->
+      <sc-if value="{{ hasToast }}" hint-placeholder-val="{{ false }}">
+        <div style="position:absolute;top:60px;left:50%;transform:translateX(-50%);z-index:70;display:flex;align-items:center;gap:9px;background:var(--green-700);color:#fff;padding:11px 16px;border-radius:14px;box-shadow:var(--shadow-md);font-size:13.5px;font-weight:600;max-width:330px;animation:msToast .28s ease;">
+          <i data-lucide="check-check" style="font-size:18px;flex:none"></i><span>{{ toast }}</span>
+        </div>
+      </sc-if>
+
+      <div data-viewport style="flex:1;overflow-y:auto;overflow-x:hidden;">
+
+        <!-- ============ LOGIN ============ -->
+        <sc-if value="{{ isLogin }}" hint-placeholder-val="{{ true }}">
+          <div style="min-height:100%;display:flex;flex-direction:column;">
+            <div style="padding:34px 28px 40px;background:linear-gradient(160deg,var(--green-700),var(--green-900));color:#fff;border-radius:0 0 34px 34px;">
+              <img src="assets/montagna-servizi-mark-white.png" alt="" style="height:46px;width:auto;margin-bottom:22px;">
+              <div style="font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--green-200);margin-bottom:8px;">Gestione Rimborsi</div>
+              <h1 style="color:#fff;font-size:30px;line-height:1.1;margin:0 0 10px;">Bentornato in<br>Montagna Servizi</h1>
+              <p style="color:rgba(255,255,255,.82);font-size:14.5px;margin:0;line-height:1.5;">Accedi per gestire le tue richieste di rimborso. Ti rispondiamo entro 48 ore.</p>
+            </div>
+            <div style="padding:28px 26px;display:flex;flex-direction:column;gap:16px;">
+              <div style="display:flex;flex-direction:column;gap:6px;">
+                <label style="font-size:13px;font-weight:600;color:var(--stone-800);">Email</label>
+                <div style="display:flex;align-items:center;gap:10px;padding:13px 15px;background:#fff;border:1.5px solid var(--border-default);border-radius:12px;">
+                  <i data-lucide="mail" style="font-size:18px;color:var(--stone-500)"></i>
+                  <span style="font-size:15px;color:var(--stone-800);">marco.rossi@caitorino.it</span>
+                </div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:6px;">
+                <label style="font-size:13px;font-weight:600;color:var(--stone-800);">Password</label>
+                <div style="display:flex;align-items:center;gap:10px;padding:13px 15px;background:#fff;border:1.5px solid var(--border-default);border-radius:12px;">
+                  <i data-lucide="lock" style="font-size:18px;color:var(--stone-500)"></i>
+                  <span style="font-size:15px;color:var(--stone-800);letter-spacing:3px;">••••••••</span>
+                </div>
+              </div>
+              <button onClick="{{ enter }}" style="margin-top:8px;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:15px;background:var(--green-600);color:#fff;border:none;border-radius:999px;font-size:16px;font-weight:700;cursor:pointer;box-shadow:var(--shadow-sm);">Entra <i data-lucide="arrow-right" style="font-size:19px"></i></button>
+              <a style="text-align:center;font-size:13.5px;color:var(--stone-500);text-decoration:none;margin-top:2px;">Password dimenticata?</a>
+            </div>
+          </div>
+        </sc-if>
+
+        <!-- ============ LISTA / HOME ============ -->
+        <sc-if value="{{ isList }}" hint-placeholder-val="{{ false }}">
+          <div style="padding:6px 22px 26px;">
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;margin:8px 0 18px;">
+              <div>
+                <div style="font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--green-600);margin-bottom:5px;">{{ roleTitle }}</div>
+                <h2 style="font-size:25px;margin:0;color:var(--stone-900);">{{ greeting }}</h2>
+                <p style="margin:4px 0 0;font-size:13.5px;color:var(--stone-500);">{{ groupLabel }}</p>
+              </div>
+              <div style="width:44px;height:44px;border-radius:999px;background:var(--green-100);display:flex;align-items:center;justify-content:center;color:var(--green-700);font-weight:800;font-size:15px;flex:none;">{{ initials }}</div>
+            </div>
+
+            <!-- user quick actions -->
+            <sc-if value="{{ isUser }}" hint-placeholder-val="{{ false }}">
+              <div style="margin-bottom:22px;">
+                <button onClick="{{ newRimborso }}" style="width:100%;display:flex;align-items:center;gap:14px;padding:16px 18px;background:var(--green-600);color:#fff;border:none;border-radius:18px;cursor:pointer;text-align:left;box-shadow:var(--shadow-sm);">
+                  <div style="width:44px;height:44px;border-radius:13px;background:rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center;flex:none;"><i data-lucide="plus" style="font-size:24px"></i></div>
+                  <div style="flex:1;"><div style="font-size:15.5px;font-weight:800;">Nuovo rimborso</div><div style="font-size:12.5px;color:rgba(255,255,255,.82);margin-top:1px;">Parti dai documenti di spesa</div></div>
+                  <i data-lucide="arrow-right" style="font-size:20px;color:rgba(255,255,255,.75)"></i>
+                </button>
+              </div>
+            </sc-if>
+
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+              <span style="font-size:15px;font-weight:700;color:var(--stone-800);">{{ listPrimaryTitle }}</span>
+              <span style="font-size:12.5px;font-weight:700;color:#fff;background:var(--green-500);border-radius:999px;padding:3px 9px;">{{ listPrimaryCount }}</span>
+            </div>
+
+            <sc-if value="{{ showFilters }}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex;gap:8px;overflow-x:auto;margin:0 -22px 14px;padding:2px 22px 4px;scrollbar-width:none;">
+                <sc-for list="{{ filterChips }}" as="c" hint-placeholder-count="4">
+                  <button onClick="{{ c.click }}" style="{{ c.style }}">{{ c.label }}</button>
+                </sc-for>
+              </div>
+            </sc-if>
+
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <sc-for list="{{ listPrimary }}" as="p" hint-placeholder-count="3">
+                <button onClick="{{ p.open }}" style="text-align:left;width:100%;background:#fff;border:1px solid var(--border-subtle);border-radius:18px;padding:15px 16px;box-shadow:var(--shadow-xs);cursor:pointer;display:flex;flex-direction:column;gap:11px;">
+                  <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;">
+                    <div>
+                      <div style="font-size:15px;font-weight:700;color:var(--stone-900);line-height:1.25;">{{ p.title }}</div>
+                      <div style="font-size:12px;color:var(--stone-500);margin-top:3px;">{{ p.ref }} · {{ p.date }}</div>
+                    </div>
+                    <span style="flex:none;font-size:10.5px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;padding:5px 9px;border-radius:999px;color:{{ p.statusFg }};background:{{ p.statusBg }};">{{ p.statusLabel }}</span>
+                  </div>
+                  <div style="display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--stone-100);padding-top:10px;">
+                    <span style="font-size:12.5px;color:var(--stone-500);">{{ p.subLine }}</span>
+                    <span style="font-size:16px;font-weight:800;color:var(--green-700);">{{ p.totalFmt }}</span>
+                  </div>
+                </button>
+              </sc-for>
+            </div>
+
+            <sc-if value="{{ hasSecondary }}" hint-placeholder-val="{{ false }}">
+              <div style="font-size:15px;font-weight:700;color:var(--stone-800);margin:24px 0 12px;">{{ listSecondaryTitle }}</div>
+              <div style="display:flex;flex-direction:column;gap:12px;">
+                <sc-for list="{{ listSecondary }}" as="p" hint-placeholder-count="2">
+                  <button onClick="{{ p.open }}" style="text-align:left;width:100%;background:#fff;border:1px solid var(--border-subtle);border-radius:16px;padding:13px 15px;box-shadow:var(--shadow-xs);cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;">
+                    <div>
+                      <div style="font-size:14px;font-weight:700;color:var(--stone-800);">{{ p.title }}</div>
+                      <div style="font-size:11.5px;color:var(--stone-500);margin-top:2px;">{{ p.owner }} · {{ p.totalFmt }}</div>
+                    </div>
+                    <span style="flex:none;font-size:10px;font-weight:800;text-transform:uppercase;padding:4px 8px;border-radius:999px;color:{{ p.statusFg }};background:{{ p.statusBg }};">{{ p.statusLabel }}</span>
+                  </button>
+                </sc-for>
+              </div>
+            </sc-if>
+          </div>
+        </sc-if>
+
+        <!-- ============ SOURCE PICKER ============ -->
+        <sc-if value="{{ isSourcePick }}" hint-placeholder-val="{{ false }}">
+          <div style="padding:6px 22px 30px;min-height:100%;display:flex;flex-direction:column;">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin:2px 0 22px;">
+              <button onClick="{{ srcBack }}" style="background:var(--stone-100);border:none;width:38px;height:38px;border-radius:999px;color:var(--stone-700);display:flex;align-items:center;justify-content:center;cursor:pointer;"><i data-lucide="arrow-left" style="font-size:20px"></i></button>
+              <span style="font-size:15px;font-weight:700;color:var(--stone-800);">{{ srcTitle }}</span>
+              <span style="width:38px;"></span>
+            </div>
+
+            <div style="display:flex;gap:12px;background:var(--green-50);border:1px solid var(--green-100);border-radius:16px;padding:14px 16px;margin-bottom:22px;">
+              <i data-lucide="file-up" style="font-size:22px;color:var(--green-600);flex:none"></i>
+              <div><div style="font-size:14px;font-weight:700;color:var(--green-700);">Carica prima il documento</div><div style="font-size:12.5px;color:var(--stone-600);line-height:1.4;margin-top:2px;">Scontrino, fattura o biglietto. L'AI leggerà i dati per te.</div></div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <button onClick="{{ goCapture }}" style="display:flex;align-items:center;gap:15px;padding:16px 18px;background:#fff;border:1px solid var(--border-subtle);border-radius:16px;cursor:pointer;text-align:left;box-shadow:var(--shadow-xs);">
+                <div style="width:46px;height:46px;border-radius:13px;background:var(--green-600);color:#fff;display:flex;align-items:center;justify-content:center;flex:none;"><i data-lucide="camera" style="font-size:23px"></i></div>
+                <div style="flex:1;"><div style="font-size:15px;font-weight:700;color:var(--stone-900);">Scatta foto</div><div style="font-size:12.5px;color:var(--stone-500);margin-top:1px;">Inquadra il documento con la fotocamera</div></div>
+                <i data-lucide="chevron-right" style="font-size:20px;color:var(--stone-300)"></i>
+              </button>
+              <button onClick="{{ goCapture }}" style="display:flex;align-items:center;gap:15px;padding:16px 18px;background:#fff;border:1px solid var(--border-subtle);border-radius:16px;cursor:pointer;text-align:left;box-shadow:var(--shadow-xs);">
+                <div style="width:46px;height:46px;border-radius:13px;background:var(--green-50);color:var(--green-700);display:flex;align-items:center;justify-content:center;flex:none;"><i data-lucide="image" style="font-size:23px"></i></div>
+                <div style="flex:1;"><div style="font-size:15px;font-weight:700;color:var(--stone-900);">Carica da galleria</div><div style="font-size:12.5px;color:var(--stone-500);margin-top:1px;">Scegli una foto già salvata</div></div>
+                <i data-lucide="chevron-right" style="font-size:20px;color:var(--stone-300)"></i>
+              </button>
+              <button onClick="{{ goCapture }}" style="display:flex;align-items:center;gap:15px;padding:16px 18px;background:#fff;border:1px solid var(--border-subtle);border-radius:16px;cursor:pointer;text-align:left;box-shadow:var(--shadow-xs);">
+                <div style="width:46px;height:46px;border-radius:13px;background:var(--green-50);color:var(--green-700);display:flex;align-items:center;justify-content:center;flex:none;"><i data-lucide="file-text" style="font-size:23px"></i></div>
+                <div style="flex:1;"><div style="font-size:15px;font-weight:700;color:var(--stone-900);">Carica da file</div><div style="font-size:12.5px;color:var(--stone-500);margin-top:1px;">PDF o immagine dai tuoi documenti</div></div>
+                <i data-lucide="chevron-right" style="font-size:20px;color:var(--stone-300)"></i>
+              </button>
+            </div>
+          </div>
+        </sc-if>
+
+        <!-- ============ CAPTURE ============ -->
+        <sc-if value="{{ isCapture }}" hint-placeholder-val="{{ false }}">
+          <div style="min-height:100%;display:flex;flex-direction:column;background:#0c0e0d;">
+            <div style="padding:6px 20px 12px;display:flex;align-items:center;justify-content:space-between;color:#fff;">
+              <button onClick="{{ goSourcePick }}" style="background:rgba(255,255,255,.12);border:none;width:38px;height:38px;border-radius:999px;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;"><i data-lucide="arrow-left" style="font-size:20px"></i></button>
+              <span style="font-size:15px;font-weight:700;">Documento acquisito</span>
+              <span style="width:38px;"></span>
+            </div>
+            <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:14px 26px;">
+              <div style="position:relative;width:100%;aspect-ratio:3/4;border-radius:22px;overflow:hidden;background:#f4f1ea;box-shadow:0 20px 50px rgba(0,0,0,.4);">
+                <div style="position:absolute;inset:0;background:linear-gradient(180deg,#fbf9f4,#efe9dd);"></div>
+                <div style="position:absolute;inset:0;padding:26px 22px;display:flex;flex-direction:column;gap:9px;color:#3a352c;font-family:ui-monospace,Menlo,monospace;">
+                  <div style="font-weight:800;font-size:15px;letter-spacing:.04em;">TRENITALIA</div>
+                  <div style="font-size:10.5px;color:#7a7264;">Biglietto elettronico · 2ª classe</div>
+                  <div style="border-top:1px dashed #c8bfa8;margin:6px 0;"></div>
+                  <div style="font-size:11px;display:flex;justify-content:space-between;"><span>DA</span><span style="font-weight:700">TORINO P.N.</span></div>
+                  <div style="font-size:11px;display:flex;justify-content:space-between;"><span>A</span><span style="font-weight:700">ALAGNA V.</span></div>
+                  <div style="font-size:11px;display:flex;justify-content:space-between;"><span>DATA</span><span style="font-weight:700">27/06/2026</span></div>
+                  <div style="font-size:11px;display:flex;justify-content:space-between;"><span>ORE</span><span style="font-weight:700">07:12</span></div>
+                  <div style="border-top:1px dashed #c8bfa8;margin:6px 0;"></div>
+                  <div style="font-size:13px;display:flex;justify-content:space-between;font-weight:800;"><span>TOTALE</span><span>€ 42,80</span></div>
+                  <div style="margin-top:auto;height:36px;background:repeating-linear-gradient(90deg,#2a2620 0 2px,transparent 2px 5px);border-radius:3px;"></div>
+                </div>
+                <div style="position:absolute;inset:16px;border:2px solid rgba(255,255,255,.9);border-radius:16px;box-shadow:0 0 0 100vmax rgba(12,14,13,.35);"></div>
+                <div style="position:absolute;left:8%;right:8%;height:2px;background:linear-gradient(90deg,transparent,var(--green-300),transparent);animation:msScan 3s ease-in-out infinite;"></div>
+              </div>
+            </div>
+            <div style="padding:8px 26px 30px;display:flex;flex-direction:column;gap:14px;">
+              <button onClick="{{ startAnalysis }}" style="display:flex;align-items:center;justify-content:center;gap:9px;width:100%;padding:16px;background:var(--green-500);color:#fff;border:none;border-radius:999px;font-size:16px;font-weight:700;cursor:pointer;">
+                <i data-lucide="sparkles" style="font-size:20px"></i> Estrai i dati con l'AI
+              </button>
+              <button onClick="{{ goSourcePick }}" style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:none;border:none;color:rgba(255,255,255,.6);font-size:12.5px;font-weight:600;cursor:pointer;">
+                <i data-lucide="repeat" style="font-size:16px"></i> Cambia documento
+              </button>
+            </div>
+          </div>
+        </sc-if>
+
+        <!-- ============ ANALYZING ============ -->
+        <sc-if value="{{ isAnalyzing }}" hint-placeholder-val="{{ false }}">
+          <div style="min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:40px;background:linear-gradient(180deg,var(--green-800),var(--green-900));color:#fff;text-align:center;">
+            <div style="position:relative;width:120px;height:120px;display:flex;align-items:center;justify-content:center;">
+              <div style="position:absolute;inset:0;border-radius:999px;border:3px solid rgba(255,255,255,.14);"></div>
+              <div style="position:absolute;inset:0;border-radius:999px;border:3px solid transparent;border-top-color:var(--green-200);animation:msSpin 1s linear infinite;"></div>
+              <div style="width:66px;height:66px;border-radius:20px;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;animation:msPulse 1.6s ease-in-out infinite;"><i data-lucide="sparkles" style="font-size:32px;color:var(--green-100)"></i></div>
+            </div>
+            <div>
+              <h2 style="color:#fff;font-size:22px;margin:0 0 8px;">Analisi in corso…</h2>
+              <p style="color:rgba(255,255,255,.75);font-size:14px;margin:0;max-width:250px;">L'AI sta riconoscendo il documento ed estraendo date, tratta e importo.</p>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:10px;width:100%;max-width:280px;text-align:left;">
+              <div style="display:flex;align-items:center;gap:10px;font-size:13.5px;color:rgba(255,255,255,.9);"><i data-lucide="check" style="font-size:17px;color:var(--green-200)"></i> Documento classificato: biglietto treno</div>
+              <div style="display:flex;align-items:center;gap:10px;font-size:13.5px;color:rgba(255,255,255,.9);"><i data-lucide="check" style="font-size:17px;color:var(--green-200)"></i> Categoria: Viaggio</div>
+              <div style="display:flex;align-items:center;gap:10px;font-size:13.5px;color:rgba(255,255,255,.6);">
+                <span style="display:inline-flex;gap:3px;"><span style="width:6px;height:6px;border-radius:9px;background:#fff;animation:msDot 1.4s infinite">&nbsp;</span><span style="width:6px;height:6px;border-radius:9px;background:#fff;animation:msDot 1.4s .2s infinite">&nbsp;</span><span style="width:6px;height:6px;border-radius:9px;background:#fff;animation:msDot 1.4s .4s infinite">&nbsp;</span></span>
+                Estrazione tratta e importo…
+              </div>
+            </div>
+          </div>
+        </sc-if>
+
+        <!-- ============ EXTRACT (AI result) ============ -->
+        <sc-if value="{{ isExtract }}" hint-placeholder-val="{{ false }}">
+          <div style="padding:6px 22px 30px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin:2px 0 16px;">
+              <button onClick="{{ goCapture }}" style="background:var(--stone-100);border:none;width:38px;height:38px;border-radius:999px;color:var(--stone-700);display:flex;align-items:center;justify-content:center;cursor:pointer;"><i data-lucide="arrow-left" style="font-size:20px"></i></button>
+              <span style="font-size:15px;font-weight:700;color:var(--stone-800);">Dati estratti</span>
+              <span style="width:38px;"></span>
+            </div>
+
+            <div style="display:flex;align-items:center;gap:10px;background:var(--green-50);border:1px solid var(--green-100);border-radius:14px;padding:12px 14px;margin-bottom:18px;animation:msFade .4s ease;">
+              <div style="width:36px;height:36px;border-radius:11px;background:var(--green-600);display:flex;align-items:center;justify-content:center;color:#fff;flex:none;"><i data-lucide="sparkles" style="font-size:19px"></i></div>
+              <div style="line-height:1.35;">
+                <div style="font-size:13.5px;font-weight:700;color:var(--green-700);">Compilato con l'AI</div>
+                <div style="font-size:12px;color:var(--stone-600);">Controlla e correggi se serve.</div>
+              </div>
+            </div>
+
+            <div style="display:flex;gap:14px;margin-bottom:6px;">
+              <div style="width:78px;height:100px;border-radius:12px;background:linear-gradient(180deg,#fbf9f4,#e9e2d4);flex:none;border:1px solid var(--stone-200);display:flex;align-items:center;justify-content:center;color:var(--stone-400);"><i data-lucide="receipt" style="font-size:26px"></i></div>
+              <div style="flex:1;display:flex;flex-direction:column;gap:6px;justify-content:center;">
+                <span style="align-self:flex-start;white-space:nowrap;font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--green-700);background:var(--green-100);padding:4px 9px;border-radius:999px;">Biglietto treno</span>
+                <div style="font-size:16px;font-weight:800;color:var(--stone-900);">Torino P.N. → Alagna V.</div>
+                <div style="font-size:12.5px;color:var(--stone-500);">Riconosciuto con affidabilità 98%</div>
+              </div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:12px;margin-top:16px;">
+              <div style="display:flex;flex-direction:column;gap:6px;">
+                <label style="font-size:12.5px;font-weight:600;color:var(--stone-700);display:flex;align-items:center;gap:6px;"><i data-lucide="tag" style="font-size:14px;color:var(--green-600)"></i> Categoria di spesa</label>
+                <div style="display:flex;align-items:center;justify-content:space-between;padding:13px 14px;background:#fff;border:1.5px solid var(--green-200);border-radius:12px;">
+                  <span style="font-size:15px;font-weight:600;color:var(--stone-900);">Viaggio</span>
+                  <i data-lucide="chevron-down" style="font-size:18px;color:var(--stone-400)"></i>
+                </div>
+              </div>
+              <div style="display:flex;gap:12px;">
+                <div style="flex:1;display:flex;flex-direction:column;gap:6px;">
+                  <label style="font-size:12.5px;font-weight:600;color:var(--stone-700);">Data partenza</label>
+                  <div style="padding:13px 14px;background:#fff;border:1.5px solid var(--green-200);border-radius:12px;font-size:15px;font-weight:600;color:var(--stone-900);">27/06/2026</div>
+                </div>
+                <div style="flex:1;display:flex;flex-direction:column;gap:6px;">
+                  <label style="font-size:12.5px;font-weight:600;color:var(--stone-700);">Data rientro</label>
+                  <div style="padding:13px 14px;background:#fff;border:1.5px solid var(--stone-200);border-radius:12px;font-size:15px;color:var(--stone-400);">—</div>
+                </div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:6px;">
+                <label style="font-size:12.5px;font-weight:600;color:var(--stone-700);">Importo</label>
+                <div style="display:flex;align-items:center;justify-content:space-between;padding:13px 14px;background:#fff;border:1.5px solid var(--green-200);border-radius:12px;">
+                  <span style="font-size:17px;font-weight:800;color:var(--green-700);">€ 42,80</span>
+                  <span style="font-size:11px;font-weight:800;text-transform:uppercase;color:var(--green-600);background:var(--green-50);padding:4px 8px;border-radius:999px;display:flex;align-items:center;gap:4px;"><i data-lucide="sparkles" style="font-size:12px"></i> AI</span>
+                </div>
+              </div>
+            </div>
+
+            <button onClick="{{ addExtract }}" style="margin-top:22px;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:15px;background:var(--green-600);color:#fff;border:none;border-radius:999px;font-size:16px;font-weight:700;cursor:pointer;box-shadow:var(--shadow-sm);"><i data-lucide="check" style="font-size:19px"></i> {{ extractCta }}</button>
+          </div>
+        </sc-if>
+
+        <!-- ============ MOTIVO (nuovo rimborso) ============ -->
+        <sc-if value="{{ isMotivo }}" hint-placeholder-val="{{ false }}">
+          <div style="padding:6px 22px 30px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin:2px 0 18px;">
+              <button onClick="{{ motivoBack }}" style="background:var(--stone-100);border:none;width:38px;height:38px;border-radius:999px;color:var(--stone-700);display:flex;align-items:center;justify-content:center;cursor:pointer;"><i data-lucide="arrow-left" style="font-size:20px"></i></button>
+              <span style="font-size:15px;font-weight:700;color:var(--stone-800);">Nuovo rimborso</span>
+              <span style="width:38px;"></span>
+            </div>
+            <div style="display:flex;gap:12px;background:var(--green-50);border:1px solid var(--green-100);border-radius:16px;padding:14px 16px;margin-bottom:22px;">
+              <i data-lucide="sparkles" style="font-size:22px;color:var(--green-600);flex:none"></i>
+              <div><div style="font-size:14px;font-weight:700;color:var(--green-700);">Prima spesa acquisita</div><div style="font-size:12.5px;color:var(--stone-600);line-height:1.45;margin-top:2px;">Dai un motivo al rimborso. Località, date e tratta vengono proposte dai documenti e restano modificabili.</div></div>
+            </div>
+            <label style="font-size:13px;font-weight:600;color:var(--stone-700);display:block;margin-bottom:8px;">Motivo del rimborso</label>
+            <input value="{{ motivoDraft }}" onInput="{{ setMotivo }}" placeholder="Es. Trasferta Rifugio Gnifetti" style="width:100%;box-sizing:border-box;padding:14px;background:#fff;border:1.5px solid var(--green-200);border-radius:12px;font-family:var(--font-sans);font-size:15.5px;font-weight:600;color:var(--stone-900);outline:none;">
+            <button onClick="{{ confirmMotivo }}" style="margin-top:22px;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:15px;background:var(--green-600);color:#fff;border:none;border-radius:999px;font-size:16px;font-weight:700;cursor:pointer;box-shadow:var(--shadow-sm);"><i data-lucide="check" style="font-size:19px"></i> Crea rimborso</button>
+          </div>
+        </sc-if>
+
+        <!-- ============ TRAVEL EDIT ============ -->
+        <sc-if value="{{ isTravelEdit }}" hint-placeholder-val="{{ false }}">
+          <div style="padding:6px 22px 30px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin:2px 0 18px;">
+              <button onClick="{{ goDetail }}" style="background:var(--stone-100);border:none;width:38px;height:38px;border-radius:999px;color:var(--stone-700);display:flex;align-items:center;justify-content:center;cursor:pointer;"><i data-lucide="arrow-left" style="font-size:20px"></i></button>
+              <span style="font-size:15px;font-weight:700;color:var(--stone-800);">Dati del viaggio</span>
+              <span style="width:38px;"></span>
+            </div>
+            <div style="display:flex;gap:10px;background:var(--green-50);border:1px solid var(--green-100);border-radius:14px;padding:12px 14px;margin-bottom:18px;">
+              <i data-lucide="sparkles" style="font-size:19px;color:var(--green-600);flex:none"></i>
+              <div style="font-size:12.5px;color:var(--stone-600);line-height:1.45;">Proposti dai documenti allegati. Correggi ciò che serve prima dell'invio.</div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:14px;">
+              <div style="display:flex;flex-direction:column;gap:6px;">
+                <label style="font-size:12.5px;font-weight:600;color:var(--stone-700);">Motivo del rimborso</label>
+                <div style="padding:13px 14px;background:#fff;border:1.5px solid var(--border-default);border-radius:12px;font-size:15px;font-weight:600;color:var(--stone-900);">{{ cur.title }}</div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:6px;">
+                <label style="font-size:12.5px;font-weight:600;color:var(--stone-700);">Località</label>
+                <div style="padding:13px 14px;background:#fff;border:1.5px solid var(--border-default);border-radius:12px;font-size:15px;color:var(--stone-900);">{{ cur.travel.localita }}</div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:6px;">
+                <label style="font-size:12.5px;font-weight:600;color:var(--stone-700);">Partenza</label>
+                <div style="padding:13px 14px;background:#fff;border:1.5px solid var(--border-default);border-radius:12px;font-size:15px;color:var(--stone-900);">{{ cur.travel.partenza }}</div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:6px;">
+                <label style="font-size:12.5px;font-weight:600;color:var(--stone-700);">Rientro</label>
+                <div style="padding:13px 14px;background:#fff;border:1.5px solid var(--border-default);border-radius:12px;font-size:15px;color:var(--stone-900);">{{ cur.travel.rientro }}</div>
+              </div>
+            </div>
+            <button onClick="{{ saveTravel }}" style="margin-top:22px;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:15px;background:var(--green-600);color:#fff;border:none;border-radius:999px;font-size:16px;font-weight:700;cursor:pointer;box-shadow:var(--shadow-sm);"><i data-lucide="check" style="font-size:19px"></i> Salva dati viaggio</button>
+          </div>
+        </sc-if>
+
+        <!-- ============ ADD CHOICE (documento / manuale) ============ -->
+        <sc-if value="{{ isAddChoice }}" hint-placeholder-val="{{ false }}">
+          <div style="padding:6px 22px 30px;min-height:100%;display:flex;flex-direction:column;">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin:2px 0 22px;">
+              <button onClick="{{ goDetail }}" style="background:var(--stone-100);border:none;width:38px;height:38px;border-radius:999px;color:var(--stone-700);display:flex;align-items:center;justify-content:center;cursor:pointer;"><i data-lucide="arrow-left" style="font-size:20px"></i></button>
+              <span style="font-size:15px;font-weight:700;color:var(--stone-800);">Aggiungi spesa</span>
+              <span style="width:38px;"></span>
+            </div>
+            <p style="font-size:13.5px;color:var(--stone-500);line-height:1.5;margin:0 0 20px;">Al rimborso <b style="color:var(--stone-800)">{{ cur.ref }}</b>. Come vuoi inserire la spesa?</p>
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <button onClick="{{ goSourcePick }}" style="display:flex;align-items:center;gap:15px;padding:18px;background:#fff;border:1px solid var(--border-subtle);border-radius:16px;cursor:pointer;text-align:left;box-shadow:var(--shadow-xs);">
+                <div style="width:48px;height:48px;border-radius:14px;background:var(--green-600);color:#fff;display:flex;align-items:center;justify-content:center;flex:none;"><i data-lucide="scan-line" style="font-size:24px"></i></div>
+                <div style="flex:1;"><div style="font-size:15.5px;font-weight:700;color:var(--stone-900);">Da documento</div><div style="font-size:12.5px;color:var(--stone-500);margin-top:2px;">Foto o file · l'AI compila per te</div></div>
+                <i data-lucide="chevron-right" style="font-size:20px;color:var(--stone-300)"></i>
+              </button>
+              <button onClick="{{ goManual }}" style="display:flex;align-items:center;gap:15px;padding:18px;background:#fff;border:1px solid var(--border-subtle);border-radius:16px;cursor:pointer;text-align:left;box-shadow:var(--shadow-xs);">
+                <div style="width:48px;height:48px;border-radius:14px;background:var(--green-50);color:var(--green-700);display:flex;align-items:center;justify-content:center;flex:none;"><i data-lucide="pencil" style="font-size:23px"></i></div>
+                <div style="flex:1;"><div style="font-size:15.5px;font-weight:700;color:var(--stone-900);">Manuale</div><div style="font-size:12.5px;color:var(--stone-500);margin-top:2px;">Inserisci i dati a mano</div></div>
+                <i data-lucide="chevron-right" style="font-size:20px;color:var(--stone-300)"></i>
+              </button>
+              <button onClick="{{ goKmSpesa }}" style="display:flex;align-items:center;gap:15px;padding:18px;background:#fff;border:1px solid var(--border-subtle);border-radius:16px;cursor:pointer;text-align:left;box-shadow:var(--shadow-xs);">
+                <div style="width:48px;height:48px;border-radius:14px;background:var(--green-50);color:var(--green-700);display:flex;align-items:center;justify-content:center;flex:none;"><i data-lucide="route" style="font-size:23px"></i></div>
+                <div style="flex:1;"><div style="font-size:15.5px;font-weight:700;color:var(--stone-900);">Chilometrico</div><div style="font-size:12.5px;color:var(--stone-500);margin-top:2px;">Calcolo automatico da tratta</div></div>
+                <i data-lucide="chevron-right" style="font-size:20px;color:var(--stone-300)"></i>
+              </button>
+            </div>
+          </div>
+        </sc-if>
+
+        <!-- ============ MANUAL ENTRY ============ -->
+        <sc-if value="{{ isManual }}" hint-placeholder-val="{{ false }}">
+          <div style="padding:6px 22px 30px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin:2px 0 18px;">
+              <button onClick="{{ goAddChoice }}" style="background:var(--stone-100);border:none;width:38px;height:38px;border-radius:999px;color:var(--stone-700);display:flex;align-items:center;justify-content:center;cursor:pointer;"><i data-lucide="arrow-left" style="font-size:20px"></i></button>
+              <span style="font-size:15px;font-weight:700;color:var(--stone-800);">Spesa manuale</span>
+              <span style="width:38px;"></span>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:14px;">
+              <div style="display:flex;flex-direction:column;gap:6px;">
+                <label style="font-size:12.5px;font-weight:600;color:var(--stone-700);display:flex;align-items:center;gap:6px;"><i data-lucide="tag" style="font-size:14px;color:var(--green-600)"></i> Categoria</label>
+                <div style="display:flex;align-items:center;justify-content:space-between;padding:13px 14px;background:#fff;border:1.5px solid var(--border-default);border-radius:12px;"><span style="font-size:15px;font-weight:600;color:var(--stone-900);">Vitto</span><i data-lucide="chevron-down" style="font-size:18px;color:var(--stone-400)"></i></div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:6px;">
+                <label style="font-size:12.5px;font-weight:600;color:var(--stone-700);">Descrizione</label>
+                <div style="padding:13px 14px;background:#fff;border:1.5px solid var(--border-default);border-radius:12px;font-size:15px;color:var(--stone-900);">Cena di lavoro</div>
+              </div>
+              <div style="display:flex;gap:12px;">
+                <div style="flex:1;display:flex;flex-direction:column;gap:6px;">
+                  <label style="font-size:12.5px;font-weight:600;color:var(--stone-700);">Data</label>
+                  <div style="padding:13px 14px;background:#fff;border:1.5px solid var(--border-default);border-radius:12px;font-size:15px;color:var(--stone-900);">03/07/2026</div>
+                </div>
+                <div style="flex:1;display:flex;flex-direction:column;gap:6px;">
+                  <label style="font-size:12.5px;font-weight:600;color:var(--stone-700);">Importo</label>
+                  <div style="padding:13px 14px;background:#fff;border:1.5px solid var(--green-200);border-radius:12px;font-size:15px;font-weight:700;color:var(--green-700);">€ 28,50</div>
+                </div>
+              </div>
+              <div style="display:flex;gap:12px;background:var(--stone-50);border:1px dashed var(--border-default);border-radius:14px;padding:13px 14px;">
+                <i data-lucide="paperclip" style="font-size:18px;color:var(--stone-400);flex:none"></i>
+                <span style="font-size:12.5px;color:var(--stone-500);line-height:1.4;">Puoi allegare un giustificativo anche in un secondo momento.</span>
+              </div>
+            </div>
+            <button onClick="{{ addManual }}" style="margin-top:22px;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:15px;background:var(--green-600);color:#fff;border:none;border-radius:999px;font-size:16px;font-weight:700;cursor:pointer;box-shadow:var(--shadow-sm);"><i data-lucide="check" style="font-size:19px"></i> Aggiungi al rimborso</button>
+          </div>
+        </sc-if>
+
+        <!-- ============ SPESA DETAIL ============ -->
+        <sc-if value="{{ isSpesaDetail }}" hint-placeholder-val="{{ false }}">
+          <div style="padding:6px 22px 30px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin:2px 0 18px;">
+              <button onClick="{{ goDetail }}" style="background:var(--stone-100);border:none;width:38px;height:38px;border-radius:999px;color:var(--stone-700);display:flex;align-items:center;justify-content:center;cursor:pointer;"><i data-lucide="arrow-left" style="font-size:20px"></i></button>
+              <span style="font-size:15px;font-weight:700;color:var(--stone-800);">Dettaglio spesa</span>
+              <span style="width:38px;"></span>
+            </div>
+
+            <div style="display:flex;flex-direction:column;align-items:center;gap:12px;margin-bottom:20px;">
+              <div style="width:110px;height:140px;border-radius:16px;background:linear-gradient(180deg,#fbf9f4,#e9e2d4);border:1px solid var(--stone-200);display:flex;align-items:center;justify-content:center;color:var(--stone-400);box-shadow:var(--shadow-xs);"><i data-lucide="{{ sp.icon }}" style="font-size:38px"></i></div>
+              <div style="text-align:center;">
+                <div style="font-size:18px;font-weight:800;color:var(--stone-900);line-height:1.25;">{{ sp.label }}</div>
+                <div style="font-size:24px;font-weight:800;color:var(--green-700);margin-top:6px;">{{ sp.amountFmt }}</div>
+              </div>
+            </div>
+
+            <div style="background:#fff;border:1px solid var(--border-subtle);border-radius:16px;overflow:hidden;margin-bottom:16px;">
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:13px 15px;border-bottom:1px solid var(--stone-100);"><span style="font-size:13px;color:var(--stone-500);">Categoria</span><span style="font-size:14px;font-weight:700;color:var(--stone-900);">{{ sp.cat }}</span></div>
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:13px 15px;border-bottom:1px solid var(--stone-100);"><span style="font-size:13px;color:var(--stone-500);">Data</span><span style="font-size:14px;font-weight:700;color:var(--stone-900);">{{ sp.date }}</span></div>
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:13px 15px;"><span style="font-size:13px;color:var(--stone-500);">Origine</span><span style="font-size:12px;font-weight:800;text-transform:uppercase;padding:4px 9px;border-radius:999px;color:{{ sp.srcFg }};background:{{ sp.srcBg }};display:inline-flex;align-items:center;gap:4px;"><i data-lucide="{{ sp.srcIcon }}" style="font-size:13px"></i>{{ sp.srcLabel }}</span></div>
+            </div>
+
+            <div style="display:flex;align-items:center;gap:12px;background:var(--green-50);border:1px solid var(--green-100);border-radius:14px;padding:13px 15px;">
+              <i data-lucide="paperclip" style="font-size:18px;color:var(--green-600)"></i>
+              <span style="flex:1;font-size:13px;font-weight:600;color:var(--stone-800);">Giustificativo allegato</span>
+              <i data-lucide="eye" style="font-size:18px;color:var(--green-600)"></i>
+            </div>
+
+            <sc-if value="{{ canEditSpesa }}" hint-placeholder-val="{{ false }}">
+              <div style="margin-top:18px;display:flex;gap:11px;">
+                <button style="flex:1;display:flex;align-items:center;justify-content:center;gap:7px;padding:13px;background:#fff;color:var(--green-700);border:1.5px solid var(--green-200);border-radius:999px;font-size:14px;font-weight:700;cursor:pointer;"><i data-lucide="pencil" style="font-size:17px"></i> Modifica</button>
+                <button onClick="{{ removeSpesa }}" style="flex:1;display:flex;align-items:center;justify-content:center;gap:7px;padding:13px;background:#fff;color:var(--danger-600);border:1.5px solid #eecbc4;border-radius:999px;font-size:14px;font-weight:700;cursor:pointer;"><i data-lucide="trash-2" style="font-size:17px"></i> Rimuovi</button>
+              </div>
+            </sc-if>
+          </div>
+        </sc-if>
+
+        <!-- ============ DETAIL ============ -->
+        <sc-if value="{{ isDetail }}" hint-placeholder-val="{{ false }}">
+          <div style="padding:6px 22px 30px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin:2px 0 16px;">
+              <button onClick="{{ goList }}" style="background:var(--stone-100);border:none;width:38px;height:38px;border-radius:999px;color:var(--stone-700);display:flex;align-items:center;justify-content:center;cursor:pointer;"><i data-lucide="arrow-left" style="font-size:20px"></i></button>
+              <span style="font-size:13px;color:var(--stone-500);font-weight:600;">{{ cur.ref }}</span>
+              <span style="width:38px;"></span>
+            </div>
+
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:6px;">
+              <h2 style="font-size:22px;margin:0;color:var(--stone-900);line-height:1.2;">{{ cur.title }}</h2>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:18px;">
+              <span style="font-size:11px;font-weight:800;text-transform:uppercase;padding:5px 10px;border-radius:999px;color:{{ cur.statusFg }};background:{{ cur.statusBg }};">{{ cur.statusLabel }}</span>
+              <span style="font-size:13px;color:var(--stone-500);">{{ cur.owner }} · {{ cur.date }}</span>
+            </div>
+
+            <!-- approfondimenti note -->
+            <sc-if value="{{ hasNote }}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex;gap:10px;background:var(--danger-100);border:1px solid #eecbc4;border-radius:14px;padding:13px 14px;margin-bottom:18px;">
+                <i data-lucide="circle-alert" style="font-size:19px;color:var(--danger-600);flex:none"></i>
+                <div>
+                  <div style="font-size:13px;font-weight:700;color:var(--danger-600);margin-bottom:2px;">Richiesta di approfondimenti</div>
+                  <div style="font-size:13px;color:var(--stone-700);line-height:1.45;">{{ cur.note }}</div>
+                </div>
+              </div>
+            </sc-if>
+
+            <!-- total card -->
+            <div style="background:linear-gradient(150deg,var(--green-700),var(--green-800));border-radius:20px;padding:18px 20px;color:#fff;margin-bottom:20px;">
+              <div style="font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--green-200);">Totale del rimborso</div>
+              <div style="font-size:34px;font-weight:800;letter-spacing:-.02em;margin-top:2px;">{{ cur.totalFmt }}</div>
+              <div style="font-size:12.5px;color:rgba(255,255,255,.8);margin-top:2px;">{{ itemCount }} giustificativi allegati</div>
+            </div>
+
+            <!-- dati viaggio -->
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+              <span style="font-size:14px;font-weight:700;color:var(--stone-800);">Dati del viaggio</span>
+              <sc-if value="{{ canEditTravel }}" hint-placeholder-val="{{ false }}">
+                <button onClick="{{ goTravelEdit }}" style="display:flex;align-items:center;gap:5px;background:var(--green-50);color:var(--green-700);border:none;border-radius:999px;padding:6px 11px;font-size:12.5px;font-weight:700;cursor:pointer;"><i data-lucide="pencil" style="font-size:14px"></i> Modifica</button>
+              </sc-if>
+            </div>
+            <div style="background:#fff;border:1px solid var(--border-subtle);border-radius:16px;overflow:hidden;margin-bottom:22px;">
+              <div style="display:flex;align-items:center;gap:12px;padding:12px 15px;border-bottom:1px solid var(--stone-100);"><i data-lucide="map-pin" style="font-size:17px;color:var(--green-600)"></i><div style="flex:1"><div style="font-size:11.5px;color:var(--stone-500);">Località</div><div style="font-size:14px;font-weight:600;color:var(--stone-900);">{{ cur.travel.localita }}</div></div></div>
+              <div style="display:flex;align-items:center;gap:12px;padding:12px 15px;border-bottom:1px solid var(--stone-100);"><i data-lucide="plane-takeoff" style="font-size:17px;color:var(--green-600)"></i><div style="flex:1"><div style="font-size:11.5px;color:var(--stone-500);">Partenza</div><div style="font-size:14px;font-weight:600;color:var(--stone-900);">{{ cur.travel.partenza }}</div></div></div>
+              <div style="display:flex;align-items:center;gap:12px;padding:12px 15px;"><i data-lucide="plane-landing" style="font-size:17px;color:var(--green-600)"></i><div style="flex:1"><div style="font-size:11.5px;color:var(--stone-500);">Rientro</div><div style="font-size:14px;font-weight:600;color:var(--stone-900);">{{ cur.travel.rientro }}</div></div></div>
+            </div>
+
+            <!-- timeline -->
+            <div style="font-size:14px;font-weight:700;color:var(--stone-800);margin-bottom:12px;">Stato del rimborso</div>
+            <div style="display:flex;flex-direction:column;margin-bottom:22px;">
+              <sc-for list="{{ timeline }}" as="t" hint-placeholder-count="4">
+                <div style="display:flex;gap:12px;">
+                  <div style="display:flex;flex-direction:column;align-items:center;">
+                    <div style="width:26px;height:26px;border-radius:999px;display:flex;align-items:center;justify-content:center;flex:none;background:{{ t.dotBg }};color:{{ t.dotFg }};border:2px solid {{ t.dotBorder }};"><i data-lucide="{{ t.icon }}" style="font-size:14px"></i></div>
+                    <div style="width:2px;flex:1;min-height:16px;background:{{ t.lineColor }};"></div>
+                  </div>
+                  <div style="padding-bottom:16px;">
+                    <div style="font-size:14px;font-weight:600;color:{{ t.textColor }};">{{ t.label }}</div>
+                    <div style="font-size:12px;color:var(--stone-500);margin-top:1px;">{{ t.sub }}</div>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+
+            <!-- voci di spesa -->
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+              <span style="font-size:14px;font-weight:700;color:var(--stone-800);">Voci di spesa</span>
+              <sc-if value="{{ canEditRimborso }}" hint-placeholder-val="{{ false }}">
+                <button onClick="{{ addSpesa }}" style="display:flex;align-items:center;gap:5px;background:var(--green-50);color:var(--green-700);border:none;border-radius:999px;padding:6px 11px;font-size:12.5px;font-weight:700;cursor:pointer;"><i data-lucide="plus" style="font-size:15px"></i> Aggiungi</button>
+              </sc-if>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <sc-for list="{{ items }}" as="it" hint-placeholder-count="3">
+                <button onClick="{{ it.open }}" style="text-align:left;cursor:pointer;display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--border-subtle);border-radius:14px;padding:12px 14px;">
+                  <div style="width:38px;height:38px;border-radius:11px;background:var(--green-50);display:flex;align-items:center;justify-content:center;color:var(--green-600);flex:none;"><i data-lucide="{{ it.icon }}" style="font-size:18px"></i></div>
+                  <div style="flex:1;">
+                    <div style="font-size:13.5px;font-weight:600;color:var(--stone-900);line-height:1.25;">{{ it.label }}</div>
+                    <div style="font-size:11.5px;color:var(--stone-500);margin-top:1px;">{{ it.cat }} · {{ it.date }}</div>
+                  </div>
+                  <span style="font-size:14.5px;font-weight:700;color:var(--stone-800);">{{ it.amountFmt }}</span>
+                  <i data-lucide="chevron-right" style="font-size:18px;color:var(--stone-300);flex:none"></i>
+                </button>
+              </sc-for>
+            </div>
+
+            <!-- USER actions on editable rimborso -->
+            <sc-if value="{{ showUserActions }}" hint-placeholder-val="{{ false }}">
+              <div style="margin-top:22px;display:flex;flex-direction:column;gap:11px;">
+                <button onClick="{{ addSpesa }}" style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:14px;background:#fff;color:var(--green-700);border:1.5px solid var(--green-200);border-radius:999px;font-size:15px;font-weight:700;cursor:pointer;"><i data-lucide="plus" style="font-size:18px"></i> Aggiungi nuova spesa</button>
+                <button onClick="{{ downloadXls }}" style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:14px;background:#fff;color:var(--stone-700);border:1px solid var(--border-subtle);border-radius:999px;font-size:15px;font-weight:700;cursor:pointer;"><i data-lucide="file-spreadsheet" style="font-size:18px"></i> Scarica foglio Excel</button>
+                <button onClick="{{ sendRimborso }}" style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:15px;background:var(--green-600);color:#fff;border:none;border-radius:999px;font-size:16px;font-weight:700;cursor:pointer;box-shadow:var(--shadow-sm);"><i data-lucide="send" style="font-size:18px"></i> Invia richiesta</button>
+              </div>
+            </sc-if>
+
+            <!-- USER, already sent/approved: read-only + excel -->
+            <sc-if value="{{ showUserTrack }}" hint-placeholder-val="{{ false }}">
+              <button onClick="{{ downloadXls }}" style="margin-top:22px;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:14px;background:var(--green-50);color:var(--green-700);border:1px solid var(--green-100);border-radius:999px;font-size:15px;font-weight:700;cursor:pointer;"><i data-lucide="file-spreadsheet" style="font-size:18px"></i> Scarica foglio Excel</button>
+            </sc-if>
+
+            <sc-if value="{{ showApproveActions }}" hint-placeholder-val="{{ false }}">
+              <div style="margin-top:22px;display:flex;flex-direction:column;gap:11px;">
+                <button onClick="{{ approve }}" style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:15px;background:var(--green-600);color:#fff;border:none;border-radius:999px;font-size:16px;font-weight:700;cursor:pointer;box-shadow:var(--shadow-sm);"><i data-lucide="check-check" style="font-size:19px"></i> Approva e inoltra al Tesoriere</button>
+                <button onClick="{{ goReject }}" style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:14px;background:#fff;color:var(--danger-600);border:1.5px solid #eecbc4;border-radius:999px;font-size:15px;font-weight:700;cursor:pointer;"><i data-lucide="undo-2" style="font-size:18px"></i> Richiedi approfondimenti</button>
+              </div>
+            </sc-if>
+
+            <sc-if value="{{ showPayActions }}" hint-placeholder-val="{{ false }}">
+              <div style="margin-top:22px;display:flex;flex-direction:column;gap:12px;">
+                <div style="background:#fff;border:1px dashed var(--border-default);border-radius:16px;padding:15px;display:flex;align-items:center;gap:12px;">
+                  <div style="width:40px;height:40px;border-radius:11px;background:var(--larch-100);display:flex;align-items:center;justify-content:center;color:var(--larch-700);flex:none;"><i data-lucide="upload" style="font-size:19px"></i></div>
+                  <div style="flex:1;"><div style="font-size:13.5px;font-weight:700;color:var(--stone-800);">Carica distinta bancaria</div><div style="font-size:12px;color:var(--stone-500);">PDF o immagine · prova del bonifico</div></div>
+                </div>
+                <button onClick="{{ pay }}" style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:15px;background:var(--green-600);color:#fff;border:none;border-radius:999px;font-size:16px;font-weight:700;cursor:pointer;box-shadow:var(--shadow-sm);"><i data-lucide="banknote" style="font-size:19px"></i> Notifica pagamento e chiudi</button>
+                <button onClick="{{ downloadXls }}" style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:13px;background:transparent;color:var(--green-700);border:none;font-size:14px;font-weight:700;cursor:pointer;"><i data-lucide="file-spreadsheet" style="font-size:18px"></i> Esporta rimborso in Excel</button>
+              </div>
+            </sc-if>
+
+            <sc-if value="{{ isClosedDetail }}" hint-placeholder-val="{{ false }}">
+              <button onClick="{{ downloadXls }}" style="margin-top:22px;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:14px;background:var(--green-50);color:var(--green-700);border:1px solid var(--green-100);border-radius:999px;font-size:15px;font-weight:700;cursor:pointer;"><i data-lucide="download" style="font-size:18px"></i> Scarica distinta e riepilogo</button>
+            </sc-if>
+          </div>
+        </sc-if>
+
+        <!-- ============ REJECT (motivazione) ============ -->
+        <sc-if value="{{ isReject }}" hint-placeholder-val="{{ false }}">
+          <div style="padding:6px 22px 30px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin:2px 0 18px;">
+              <button onClick="{{ goDetail }}" style="background:var(--stone-100);border:none;width:38px;height:38px;border-radius:999px;color:var(--stone-700);display:flex;align-items:center;justify-content:center;cursor:pointer;"><i data-lucide="arrow-left" style="font-size:20px"></i></button>
+              <span style="font-size:15px;font-weight:700;color:var(--stone-800);">Richiedi approfondimenti</span>
+              <span style="width:38px;"></span>
+            </div>
+            <p style="font-size:14px;color:var(--stone-600);line-height:1.5;margin:0 0 16px;">Il rimborso <b style="color:var(--stone-800)">{{ cur.ref }}</b> tornerà in lavorazione all'utente. La motivazione è obbligatoria e verrà inviata via email.</p>
+            <label style="font-size:13px;font-weight:600;color:var(--stone-700);display:block;margin-bottom:7px;">Motivazione</label>
+            <textarea placeholder="Es. Manca il giustificativo della cena del 18/05…" style="width:100%;box-sizing:border-box;min-height:130px;padding:14px;background:#fff;border:1.5px solid var(--border-default);border-radius:14px;font-family:var(--font-sans);font-size:14.5px;color:var(--stone-900);resize:none;outline:none;"></textarea>
+            <button onClick="{{ confirmReject }}" style="margin-top:18px;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:15px;background:var(--danger-600);color:#fff;border:none;border-radius:999px;font-size:16px;font-weight:700;cursor:pointer;box-shadow:var(--shadow-sm);"><i data-lucide="send" style="font-size:18px"></i> Invia richiesta all'utente</button>
+          </div>
+        </sc-if>
+
+        <!-- ============ KM ============ -->
+        <sc-if value="{{ isKm }}" hint-placeholder-val="{{ false }}">
+          <div style="padding:6px 22px 30px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin:2px 0 18px;">
+              <button onClick="{{ kmBack }}" style="background:var(--stone-100);border:none;width:38px;height:38px;border-radius:999px;color:var(--stone-700);display:flex;align-items:center;justify-content:center;cursor:pointer;"><i data-lucide="arrow-left" style="font-size:20px"></i></button>
+              <span style="font-size:15px;font-weight:700;color:var(--stone-800);">Rimborso chilometrico</span>
+              <span style="width:38px;"></span>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:14px;">
+              <label style="font-size:12.5px;font-weight:600;color:var(--stone-700);">Veicolo</label>
+              <button onClick="{{ cycleVehicle }}" style="display:flex;align-items:center;gap:12px;padding:13px 14px;background:#fff;border:1.5px solid var(--green-200);border-radius:12px;cursor:pointer;text-align:left;">
+                <div style="width:38px;height:38px;border-radius:11px;background:var(--green-50);display:flex;align-items:center;justify-content:center;color:var(--green-700);flex:none;"><i data-lucide="car" style="font-size:19px"></i></div>
+                <div style="flex:1;"><div style="font-size:15px;font-weight:700;color:var(--stone-900);">{{ currentVehicle.targa }}</div><div style="font-size:12px;color:var(--stone-500);">{{ currentVehicle.modello }} · {{ currentVehicle.alim }}</div></div>
+                <span style="display:flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:var(--green-700);"><i data-lucide="repeat" style="font-size:15px"></i> Cambia</span>
+              </button>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:18px;">
+              <div style="display:flex;flex-direction:column;gap:6px;">
+                <label style="font-size:12.5px;font-weight:600;color:var(--stone-700);">Località di partenza</label>
+                <div style="display:flex;align-items:center;gap:10px;padding:13px 14px;background:#fff;border:1.5px solid var(--border-default);border-radius:12px;"><i data-lucide="map-pin" style="font-size:17px;color:var(--green-600)"></i><span style="font-size:15px;color:var(--stone-900);">Torino, Via Barbaroux 1</span></div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:6px;">
+                <label style="font-size:12.5px;font-weight:600;color:var(--stone-700);">Località di arrivo</label>
+                <div style="display:flex;align-items:center;gap:10px;padding:13px 14px;background:#fff;border:1.5px solid var(--border-default);border-radius:12px;"><i data-lucide="flag" style="font-size:17px;color:var(--green-600)"></i><span style="font-size:15px;color:var(--stone-900);">Rifugio Gnifetti, Alagna</span></div>
+              </div>
+            </div>
+
+            <div style="background:#fff;border:1px solid var(--border-subtle);border-radius:18px;padding:18px;box-shadow:var(--shadow-xs);margin-bottom:16px;">
+              <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:14px;">
+                <span style="font-size:13.5px;font-weight:600;color:var(--stone-700);">Distanza (andata e ritorno)</span>
+                <span style="font-size:22px;font-weight:800;color:var(--green-700);">{{ kmDistance }} <span style="font-size:14px;font-weight:600;color:var(--stone-500);">km</span></span>
+              </div>
+              <input type="range" min="0" max="400" step="2" value="{{ kmDistance }}" onInput="{{ setKm }}" style="width:100%;accent-color:var(--green-600);">
+              <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--stone-400);margin-top:4px;"><span>0</span><span>400 km</span></div>
+            </div>
+
+            <div style="display:flex;align-items:center;justify-content:space-between;background:var(--green-50);border:1px solid var(--green-100);border-radius:14px;padding:13px 16px;margin-bottom:20px;">
+              <div style="display:flex;align-items:center;gap:9px;"><i data-lucide="gauge" style="font-size:19px;color:var(--green-600)"></i><span style="font-size:13.5px;color:var(--stone-700);">Tariffa (configurata a livello app)</span></div>
+              <span style="font-size:15px;font-weight:800;color:var(--green-700);">{{ kmRateFmt }}/km</span>
+            </div>
+
+            <div style="background:linear-gradient(150deg,var(--green-700),var(--green-800));border-radius:20px;padding:20px;color:#fff;display:flex;align-items:center;justify-content:space-between;">
+              <div><div style="font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--green-200);">Rimborso calcolato</div><div style="font-size:13px;color:rgba(255,255,255,.8);margin-top:3px;">{{ kmDistance }} km × {{ kmRateFmt }}</div></div>
+              <div style="font-size:32px;font-weight:800;letter-spacing:-.02em;">{{ kmTotalFmt }}</div>
+            </div>
+
+            <button onClick="{{ addKm }}" style="margin-top:20px;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:15px;background:var(--green-600);color:#fff;border:none;border-radius:999px;font-size:16px;font-weight:700;cursor:pointer;box-shadow:var(--shadow-sm);"><i data-lucide="check" style="font-size:19px"></i> {{ kmCta }}</button>
+          </div>
+        </sc-if>
+
+        <!-- ============ PROFILE ============ -->
+        <sc-if value="{{ isProfile }}" hint-placeholder-val="{{ false }}">
+          <div style="padding:6px 22px 30px;">
+            <div style="display:flex;flex-direction:column;align-items:center;gap:10px;padding:14px 0 22px;">
+              <div style="width:76px;height:76px;border-radius:999px;background:var(--green-100);display:flex;align-items:center;justify-content:center;color:var(--green-700);font-weight:800;font-size:26px;">{{ initials }}</div>
+              <div style="text-align:center;"><div style="font-size:19px;font-weight:800;color:var(--stone-900);">{{ profileName }}</div><div style="font-size:13px;color:var(--stone-500);">{{ profileRole }}</div></div>
+            </div>
+
+            <div style="font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--green-600);margin-bottom:10px;">Dati anagrafici</div>
+            <div style="background:#fff;border:1px solid var(--border-subtle);border-radius:16px;overflow:hidden;margin-bottom:20px;">
+              <div style="display:flex;align-items:center;gap:12px;padding:13px 15px;border-bottom:1px solid var(--stone-100);"><i data-lucide="user-round" style="font-size:18px;color:var(--stone-400)"></i><div style="flex:1"><div style="font-size:11.5px;color:var(--stone-500);">Nome e cognome</div><div style="font-size:14.5px;font-weight:600;color:var(--stone-900);">Marco Rossi</div></div></div>
+              <div style="display:flex;align-items:center;gap:12px;padding:13px 15px;border-bottom:1px solid var(--stone-100);"><i data-lucide="map-pin" style="font-size:18px;color:var(--stone-400)"></i><div style="flex:1"><div style="font-size:11.5px;color:var(--stone-500);">Indirizzo</div><div style="font-size:14.5px;font-weight:600;color:var(--stone-900);">Via Roma 42, 10121 Torino</div></div></div>
+              <div style="display:flex;align-items:center;gap:12px;padding:13px 15px;border-bottom:1px solid var(--stone-100);"><i data-lucide="badge-info" style="font-size:18px;color:var(--stone-400)"></i><div style="flex:1"><div style="font-size:11.5px;color:var(--stone-500);">Codice fiscale</div><div style="font-size:14.5px;font-weight:600;color:var(--stone-900);">RSSMRC85M12L219K</div></div></div>
+              <div style="display:flex;align-items:center;gap:12px;padding:13px 15px;border-bottom:1px solid var(--stone-100);"><i data-lucide="phone" style="font-size:18px;color:var(--stone-400)"></i><div style="flex:1"><div style="font-size:11.5px;color:var(--stone-500);">Recapito telefonico</div><div style="font-size:14.5px;font-weight:600;color:var(--stone-900);">+39 011 456 7890</div></div></div>
+              <div style="display:flex;align-items:center;gap:12px;padding:13px 15px;border-bottom:1px solid var(--stone-100);"><i data-lucide="landmark" style="font-size:18px;color:var(--stone-400)"></i><div style="flex:1"><div style="font-size:11.5px;color:var(--stone-500);">Istituto bancario</div><div style="font-size:14.5px;font-weight:600;color:var(--stone-900);">Intesa Sanpaolo · Fil. Torino Centro</div></div></div>
+              <div style="display:flex;align-items:center;gap:12px;padding:13px 15px;"><i data-lucide="credit-card" style="font-size:18px;color:var(--stone-400)"></i><div style="flex:1"><div style="font-size:11.5px;color:var(--stone-500);">IBAN</div><div style="font-size:14.5px;font-weight:600;color:var(--stone-900);">IT60 X054 2811 1010 0000 0123 456</div></div></div>
+            </div>
+
+            <div style="font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--green-600);margin-bottom:10px;">Le mie auto</div>
+            <p style="font-size:12.5px;color:var(--stone-500);line-height:1.5;margin:0 0 12px;">Usate per il rimborso chilometrico. Ne verrà chiesta la scelta durante la compilazione.</p>
+            <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:14px;">
+              <sc-for list="{{ vehicles }}" as="v" hint-placeholder-count="2">
+                <div style="display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--border-subtle);border-radius:14px;padding:12px 14px;box-shadow:var(--shadow-xs);">
+                  <div style="width:40px;height:40px;border-radius:11px;background:var(--green-50);display:flex;align-items:center;justify-content:center;color:var(--green-700);flex:none;"><i data-lucide="car" style="font-size:20px"></i></div>
+                  <div style="flex:1;"><div style="font-size:14.5px;font-weight:700;color:var(--stone-900);">{{ v.targa }}</div><div style="font-size:12px;color:var(--stone-500);margin-top:1px;">{{ v.modello }} · {{ v.alim }}</div></div>
+                  <i data-lucide="chevron-right" style="font-size:18px;color:var(--stone-300)"></i>
+                </div>
+              </sc-for>
+              <button onClick="{{ addVehicle }}" style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:13px;background:#fff;color:var(--green-700);border:1.5px dashed var(--green-200);border-radius:14px;font-size:14px;font-weight:700;cursor:pointer;"><i data-lucide="plus" style="font-size:18px"></i> Aggiungi auto</button>
+            </div>
+
+            <div style="font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--green-600);margin:20px 0 10px;">Ruolo demo</div>
+            <p style="font-size:13px;color:var(--stone-500);line-height:1.5;margin:0 0 14px;">Usa il selettore in alto per esplorare l'app come Utente base, Responsabile di gruppo o Tesoriere.</p>
+            <button onClick="{{ logout }}" style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:14px;background:#fff;color:var(--danger-600);border:1.5px solid #eecbc4;border-radius:999px;font-size:15px;font-weight:700;cursor:pointer;"><i data-lucide="log-out" style="font-size:18px"></i> Esci</button>
+          </div>
+        </sc-if>
+
+      </div>
+
+      <!-- bottom nav -->
+      <sc-if value="{{ showNav }}" hint-placeholder-val="{{ false }}">
+        <div style="flex:none;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-top:1px solid var(--stone-200);padding:9px 26px 26px;display:flex;justify-content:space-around;">
+          <button onClick="{{ goList }}" style="background:none;border:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;color:{{ navListCol }};"><i data-lucide="folder-open" style="font-size:22px"></i><span style="font-size:10.5px;font-weight:700;">{{ navListLabel }}</span></button>
+          <sc-if value="{{ isUser }}" hint-placeholder-val="{{ true }}">
+            <button onClick="{{ newRimborso }}" style="background:none;border:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;color:{{ navMidCol }};"><i data-lucide="plus-circle" style="font-size:22px"></i><span style="font-size:10.5px;font-weight:700;">Nuovo</span></button>
+          </sc-if>
+          <button onClick="{{ goProfile }}" style="background:none;border:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;color:{{ navProfCol }};"><i data-lucide="user-round" style="font-size:22px"></i><span style="font-size:10.5px;font-weight:700;">Profilo</span></button>
+        </div>
+      </sc-if>
+
+    </div>
+  </div>
+
+  <p style="font-size:12.5px;color:var(--stone-500);max-width:393px;text-align:center;margin:0;line-height:1.5;">Prototipo mobile-first · cambia ruolo dal selettore in alto. Da "Nuovo rimborso" parte il flusso <b style="color:var(--green-700)">documento → AI → precompilazione</b>.</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:480,&quot;height&quot;:1010}}">
+class Component extends DCLogic {
+  state = { role:'user', screen:'login', selectedId:1, spesaIdx:0, flowMode:null, filter:'tutti', motivoDraft:'', vehicleIdx:0, kmDistance:84, kmRate:0.42, toast:null };
+  nextId = 100;
+  nextRefNum = 46;
+  _pending = null;
+
+  vehicles = [
+    { targa:'GA123XY', modello:'Fiat Panda 1.2', alim:'Benzina' },
+    { targa:'FB456ZK', modello:'Dacia Duster 1.5', alim:'Diesel' }
+  ];
+
+  travelById = {
+    1:{ localita:'Alagna Valsesia (VC)', partenza:'Torino P.N. · 27/06 07:12', rientro:'Torino · 28/06 19:40' },
+    2:{ localita:'Torino', partenza:'Alagna V. · 01/07 08:00', rientro:'Torino · 02/07 18:00' },
+    3:{ localita:'Courmayeur (AO)', partenza:'Torino · 10/06 07:30', rientro:'Torino · 12/06 17:00' },
+    4:{ localita:'Sentiero CAI 204 · Val di Susa', partenza:'Torino · 30/05 06:30', rientro:'Torino · 30/05 20:00' },
+    5:{ localita:'Milano', partenza:'Torino · 18/05 08:00', rientro:'Torino · 18/05 21:00' }
+  };
+
+  data = [
+    { id:1, ref:'RIM-2026-041', title:'Trasferta Rifugio Gnifetti', date:'28 giu 2026', status:'inviata', owner:'Marco Rossi', group:'Gruppo Escursionismo',
+      items:[
+        {icon:'train-front', label:'Biglietto treno · Torino → Alagna', cat:'Viaggio', amount:42.80, date:'27 giu', src:'ai'},
+        {icon:'utensils', label:'Pranzo al rifugio', cat:'Vitto', amount:31.00, date:'28 giu', src:'ai'},
+        {icon:'car', label:'Rimborso chilometrico · 84 km', cat:'Viaggio', amount:35.28, date:'28 giu', src:'km'},
+        {icon:'receipt', label:'Pedaggio autostradale', cat:'Viaggio', amount:14.20, date:'27 giu', src:'ai'},
+        {icon:'bed', label:'Pernottamento rifugio', cat:'Alloggio', amount:25.32, date:'27 giu', src:'ai'}
+      ]},
+    { id:2, ref:'RIM-2026-045', title:'Assemblea Regionale Torino', date:'02 lug 2026', status:'in_lavorazione', owner:'Marco Rossi', group:'Gruppo Escursionismo',
+      items:[
+        {icon:'train-front', label:'Biglietto treno · Alagna → Torino', cat:'Viaggio', amount:22.40, date:'01 lug', src:'ai'},
+        {icon:'car', label:'Rimborso chilometrico · 62 km', cat:'Viaggio', amount:26.04, date:'02 lug', src:'km'},
+        {icon:'receipt', label:'Pedaggio autostradale', cat:'Viaggio', amount:8.00, date:'01 lug', src:'manuale'}
+      ]},
+    { id:3, ref:'RIM-2026-035', title:'Corso formazione istruttori', date:'12 giu 2026', status:'approvata', owner:'Elena Conti', group:'Scuola di Alpinismo',
+      items:[
+        {icon:'bed', label:'Pernottamento 2 notti · Rifugio', cat:'Alloggio', amount:180.00, date:'10 giu', src:'ai'},
+        {icon:'utensils', label:'Vitto durante il corso', cat:'Vitto', amount:72.90, date:'11 giu', src:'ai'},
+        {icon:'train-front', label:'Treno andata e ritorno', cat:'Viaggio', amount:60.00, date:'10 giu', src:'ai'}
+      ]},
+    { id:4, ref:'RIM-2026-028', title:'Manutenzione sentiero CAI 204', date:'30 mag 2026', status:'chiusa', owner:'Marco Rossi', group:'Gruppo Sentieri',
+      items:[
+        {icon:'car', label:'Rimborso chilometrico · 120 km', cat:'Viaggio', amount:50.40, date:'30 mag', src:'km'},
+        {icon:'receipt', label:'Materiale segnaletica', cat:'Attrezzatura', amount:37.70, date:'30 mag', src:'ai'}
+      ]},
+    { id:5, ref:'RIM-2026-024', title:'Fiera del volontariato', date:'18 mag 2026', status:'approfondimenti', owner:'Marco Rossi', group:'Gruppo Escursionismo',
+      note:'Manca il giustificativo della cena del 18/05. Allega lo scontrino e reinvia il rimborso.',
+      items:[
+        {icon:'utensils', label:'Cena staff evento', cat:'Vitto', amount:48.00, date:'18 mag', src:'ai'},
+        {icon:'car', label:'Rimborso chilometrico · 38 km', cat:'Viaggio', amount:16.00, date:'18 mag', src:'km'}
+      ]}
+  ];
+
+  fmt(n){ return '€ ' + n.toFixed(2).replace('.',','); }
+  sum(p){ return (p.items||[]).reduce((a,it)=>a+it.amount,0); }
+  meta(s){ return ({
+    in_lavorazione:{label:'In lavorazione', fg:'var(--stone-700)', bg:'var(--stone-100)'},
+    inviata:{label:'Inviata', fg:'var(--info-600)', bg:'var(--info-100)'},
+    approvata:{label:'Attesa pagamento', fg:'var(--larch-700)', bg:'var(--larch-100)'},
+    chiusa:{label:'Chiusa · pagata', fg:'var(--success-600)', bg:'var(--success-100)'},
+    approfondimenti:{label:'Approfondimenti', fg:'var(--danger-600)', bg:'var(--danger-100)'}
+  })[s]; }
+  srcMeta(s){ return ({
+    ai:{label:'Da AI', icon:'sparkles', fg:'var(--green-700)', bg:'var(--green-100)'},
+    manuale:{label:'Manuale', icon:'pencil', fg:'var(--stone-600)', bg:'var(--stone-100)'},
+    km:{label:'Chilometrico', icon:'route', fg:'var(--larch-700)', bg:'var(--larch-100)'}
+  })[s] || {label:'Documento', icon:'paperclip', fg:'var(--stone-600)', bg:'var(--stone-100)'}; }
+  deco(p){ const m=this.meta(p.status); const tot=this.sum(p); const travel=p.travel||this.travelById[p.id]||{localita:'—',partenza:'—',rientro:'—'}; return {...p, travel, statusLabel:m.label, statusFg:m.fg, statusBg:m.bg, totalFmt:this.fmt(tot), subLine:(p.items?p.items.length:0)+' giustificativi', open:()=>this.openDetail(p.id)}; }
+
+  scrollTop(){ setTimeout(()=>{ const v=document.querySelector('[data-viewport]'); if(v) v.scrollTop=0; },0); }
+  go(screen){ this.setState({screen}); this.scrollTop(); }
+  openDetail(id){ this.setState({selectedId:id, screen:'detail'}); this.scrollTop(); }
+  openSpesa(idx){ this.setState({spesaIdx:idx, screen:'spesadetail'}); this.scrollTop(); }
+  pick(role){ this.setState({role, screen:'list'}); this.scrollTop(); }
+
+  newRimborso(){ this.setState({flowMode:'new', screen:'sourcepick'}); this.scrollTop(); }
+  addSpesa(){ this.setState({flowMode:'add', screen:'addchoice'}); this.scrollTop(); }
+  startAnalysis(){ this.setState({screen:'analyzing'}); setTimeout(()=>{ this.setState({screen:'extract'}); this.scrollTop(); },2500); }
+
+  commitAdd(spesa, msg){
+    const r=this.data.find(x=>x.id===this.state.selectedId); if(r) r.items.push(spesa);
+    this.setState({flowMode:null, screen:'detail'}); this.flash(msg); this.scrollTop();
+  }
+  confirmMotivo(){
+    const id=this.nextId++; const ref='RIM-2026-0'+(this.nextRefNum++);
+    const r={ id, ref, title:(this.state.motivoDraft||'').trim()||'Nuovo rimborso', date:'03 lug 2026', status:'in_lavorazione', owner:'Marco Rossi', group:'Gruppo Escursionismo',
+      travel:{ localita:'Alagna Valsesia (VC)', partenza:'Torino P.N. · 27/06 07:12', rientro:'Da definire' },
+      items:[ this._pending || {icon:'train-front', label:'Biglietto treno · Torino → Alagna', cat:'Viaggio', amount:42.80, date:'27 giu', src:'ai'} ] };
+    this.data.unshift(r); this._pending=null;
+    this.setState({selectedId:id, flowMode:null, motivoDraft:'', screen:'detail'});
+    this.flash('Rimborso creato · dati proposti dai documenti'); this.scrollTop();
+  }
+  addExtract(){
+    const spesa={icon:'train-front', label:'Biglietto treno · Torino → Alagna', cat:'Viaggio', amount:42.80, date:'27 giu', src:'ai'};
+    if(this.state.flowMode==='new'){ this._pending=spesa; this.setState({motivoDraft:'Trasferta Torino → Alagna Valsesia', screen:'motivo'}); this.scrollTop(); }
+    else { this.commitAdd(spesa, 'Spesa estratta aggiunta al rimborso'); }
+  }
+  addManual(){ this.commitAdd({icon:'utensils', label:'Cena di lavoro', cat:'Vitto', amount:28.50, date:'03 lug', src:'manuale'}, 'Spesa manuale aggiunta al rimborso'); }
+  addKm(){ const v=this.vehicles[this.state.vehicleIdx]||this.vehicles[0]; this.commitAdd({icon:'car', label:'Chilometrico · '+this.state.kmDistance+' km ('+v.targa+')', cat:'Viaggio', amount:this.state.kmDistance*this.state.kmRate, date:'03 lug', src:'km'}, 'Rimborso chilometrico aggiunto'); }
+  cycleVehicle(){ this.setState(s=>({vehicleIdx:(s.vehicleIdx+1)%this.vehicles.length})); }
+  addVehicle(){ this.vehicles.push({targa:'—', modello:'Nuovo veicolo', alim:'—'}); this.flash('Veicolo aggiunto · completa i dati'); this.forceUpdate(); }
+  saveTravel(){ this.flash('Dati del viaggio aggiornati'); this.go('detail'); }
+
+  removeSpesa(){ const r=this.data.find(x=>x.id===this.state.selectedId); if(r && r.items.length>1) r.items.splice(this.state.spesaIdx,1); this.setState({screen:'detail'}); this.flash('Voce di spesa rimossa'); this.scrollTop(); }
+
+  sendRimborso(){ this.mutate(this.state.selectedId,'inviata'); this.flash('Rimborso inviato al responsabile'); this.go('list'); }
+  approve(){ this.mutate(this.state.selectedId,'approvata'); this.flash('Rimborso approvato e inoltrato al Tesoriere'); this.go('list'); }
+  confirmReject(){ this.mutate(this.state.selectedId,'approfondimenti'); this.flash('Richiesta di approfondimenti inviata all\u2019utente'); this.go('list'); }
+  pay(){ this.mutate(this.state.selectedId,'chiusa'); this.flash('Pagamento registrato · rimborso chiuso'); this.go('list'); }
+  downloadXls(){ this.flash('Foglio Excel generato · download avviato'); }
+  mutate(id,status){ const p=this.data.find(x=>x.id===id); if(p) p.status=status; }
+  flash(msg){ this.setState({toast:msg}); clearTimeout(this._t); this._t=setTimeout(()=>this.setState({toast:null}),2800); }
+
+  componentDidMount(){ this.icons(); }
+  componentDidUpdate(){ this.icons(); }
+  icons(){ if(window.lucide){ try{ window.lucide.createIcons(); }catch(e){} } }
+
+  renderVals(){
+    const { role, screen, kmDistance, kmRate, toast, flowMode, motivoDraft, vehicleIdx } = this.state;
+    const cur = this.deco(this.data.find(p=>p.id===this.state.selectedId) || this.data[0]);
+    const items = cur.items.map((it,i)=>({...it, amountFmt:this.fmt(it.amount), open:()=>this.openSpesa(i)}));
+    const spRaw = cur.items[this.state.spesaIdx] || cur.items[0] || {};
+    const sm = this.srcMeta(spRaw.src);
+    const sp = {...spRaw, amountFmt:this.fmt(spRaw.amount||0), srcLabel:sm.label, srcIcon:sm.icon, srcFg:sm.fg, srcBg:sm.bg};
+
+    const order = ['in_lavorazione','inviata','approvata','chiusa'];
+    let ci = order.indexOf(cur.status); if(cur.status==='approfondimenti') ci=0;
+    const green='var(--green-600)', stone='var(--stone-200)';
+    const tl = [
+      {icon:'file-edit', label:'Creato e compilato', sub:'Utente base'},
+      {icon:'send', label:'Inviato al responsabile', sub:'In coda per l\u2019approvazione'},
+      {icon:'clipboard-check', label:'Approvato · attesa pagamento', sub:'Responsabile di gruppo'},
+      {icon:'banknote', label:'Pagato e chiuso', sub:'Tesoriere'}
+    ];
+    const timeline = tl.map((t,i)=>{ const done=i<=ci; return {...t, dotBg:done?green:'#fff', dotFg:done?'#fff':'var(--stone-400)', dotBorder:done?green:stone, lineColor:i<ci?green:stone, textColor:done?'var(--stone-900)':'var(--stone-400)'}; });
+
+    const withMeta = arr => arr.map(p=>this.deco(p));
+    const rank = { in_lavorazione:0, approfondimenti:1, inviata:2, approvata:3, chiusa:4 };
+    let userList = withMeta(this.data.filter(p=>p.owner==='Marco Rossi'));
+    userList.sort((a,b)=>(rank[a.status]-rank[b.status]));
+    if(this.state.filter!=='tutti') userList = userList.filter(p=>p.status===this.state.filter);
+    const chipDefs = [
+      {key:'tutti', label:'Tutti'},
+      {key:'in_lavorazione', label:'In lavorazione'},
+      {key:'approfondimenti', label:'Approfondimenti'},
+      {key:'inviata', label:'Inviati'},
+      {key:'approvata', label:'Attesa pagamento'},
+      {key:'chiusa', label:'Chiusi'}
+    ];
+    const chipStyle = active => 'flex:none;white-space:nowrap;cursor:pointer;font-size:12.5px;font-weight:700;padding:7px 13px;border-radius:999px;transition:all .18s;'+(active
+      ? 'background:var(--green-600);color:#fff;border:1px solid var(--green-600);'
+      : 'background:#fff;color:var(--stone-600);border:1px solid var(--border-subtle);');
+    const filterChips = chipDefs.map(c=>({ key:c.key, label:c.label, style:chipStyle(this.state.filter===c.key), click:()=>this.setState({filter:c.key}) }));
+    const mgrPending = withMeta(this.data.filter(p=>p.status==='inviata'));
+    const mgrArchive = withMeta(this.data);
+    const treQueue = withMeta(this.data.filter(p=>p.status==='approvata'));
+    const treArchive = withMeta(this.data.filter(p=>p.status==='chiusa'));
+
+    let listPrimary, listPrimaryTitle, listSecondary=[], listSecondaryTitle='', roleTitle, greeting, groupLabel, initials, navListLabel;
+    if(role==='user'){ listPrimary=userList; listPrimaryTitle='I miei rimborsi'; roleTitle='Utente base'; greeting='Ciao Marco'; groupLabel='Gruppo Escursionismo · CAI Torino'; initials='MR'; navListLabel='Rimborsi'; }
+    else if(role==='manager'){ listPrimary=mgrPending; listPrimaryTitle='Da approvare'; listSecondary=mgrArchive; listSecondaryTitle='Archivio del gruppo'; roleTitle='Responsabile di gruppo'; greeting='Ciao Laura'; groupLabel='Gruppo Escursionismo · CAI Torino'; initials='LB'; navListLabel='Approvazioni'; }
+    else { listPrimary=treQueue; listPrimaryTitle='In attesa di pagamento'; listSecondary=treArchive; listSecondaryTitle='Rimborsi pagati'; roleTitle='Tesoriere'; greeting='Ciao Paolo'; groupLabel='Amministrazione · CAI Torino'; initials='PV'; navListLabel='Pagamenti'; }
+
+    const roleTab = active => ({ display:'flex', alignItems:'center', gap:'6px', padding:'8px 13px', borderRadius:'999px', fontSize:'12.5px', fontWeight:700, cursor:'pointer', border:'none', background: active?'var(--green-600)':'transparent', color: active?'#fff':'var(--stone-600)', transition:'all .2s' });
+    const midActive = ['sourcepick','capture','analyzing','extract','addchoice','manual','km','motivo','traveledit'].includes(screen);
+    const nc = a => a?'var(--green-600)':'var(--stone-400)';
+    const userEditable = role==='user' && (cur.status==='in_lavorazione' || cur.status==='approfondimenti');
+
+    return {
+      isLogin:screen==='login', isList:screen==='list', isSourcePick:screen==='sourcepick', isCapture:screen==='capture', isAnalyzing:screen==='analyzing',
+      isExtract:screen==='extract', isAddChoice:screen==='addchoice', isManual:screen==='manual', isSpesaDetail:screen==='spesadetail',
+      isDetail:screen==='detail', isReject:screen==='reject', isKm:screen==='km', isProfile:screen==='profile',
+      isMotivo:screen==='motivo', isTravelEdit:screen==='traveledit',
+      isUser:role==='user', isManager:role==='manager', isTreasurer:role==='treasurer',
+      uTab:roleTab(role==='user'), mTab:roleTab(role==='manager'), tTab:roleTab(role==='treasurer'),
+      hasToast: !!toast, toast,
+      showNav: ['list','detail','profile'].includes(screen),
+      navListCol:nc(screen==='list'), navMidCol:nc(midActive), navProfCol:nc(screen==='profile'), navListLabel,
+      pickUser:()=>this.pick('user'), pickManager:()=>this.pick('manager'), pickTreasurer:()=>this.pick('treasurer'),
+      enter:()=>this.go('list'), logout:()=>this.go('login'),
+      goList:()=>this.go('list'), goProfile:()=>this.go('profile'), goDetail:()=>this.go('detail'), goReject:()=>this.go('reject'),
+      goCapture:()=>this.go('capture'), goSourcePick:()=>this.go('sourcepick'), goAddChoice:()=>this.go('addchoice'), goManual:()=>this.go('manual'),
+      newRimborso:()=>this.newRimborso(), addSpesa:()=>this.addSpesa(),
+      goKmSpesa:()=>this.go('km'),
+      kmBack:()=>this.go('addchoice'),
+      srcBack:()=>this.go(flowMode==='add'?'addchoice':'list'),
+      srcTitle: flowMode==='add' ? 'Aggiungi spesa' : 'Nuovo rimborso',
+      extractCta: flowMode==='add' ? 'Aggiungi al rimborso' : 'Continua',
+      kmCta: flowMode==='add' ? 'Aggiungi al rimborso' : 'Crea rimborso',
+      startAnalysis:()=>this.startAnalysis(), addExtract:()=>this.addExtract(), addManual:()=>this.addManual(), addKm:()=>this.addKm(),
+      removeSpesa:()=>this.removeSpesa(),
+      sendRimborso:()=>this.sendRimborso(), approve:()=>this.approve(), confirmReject:()=>this.confirmReject(), pay:()=>this.pay(), downloadXls:()=>this.downloadXls(),
+      listPrimary, listPrimaryTitle, listPrimaryCount:listPrimary.length,
+      showFilters: role==='user', filterChips,
+      motivoDraft, setMotivo:e=>this.setState({motivoDraft:e.target.value}), confirmMotivo:()=>this.confirmMotivo(), motivoBack:()=>this.go('extract'),
+      vehicles:this.vehicles, currentVehicle:this.vehicles[vehicleIdx]||this.vehicles[0],
+      cycleVehicle:()=>this.cycleVehicle(), addVehicle:()=>this.addVehicle(),
+      goTravelEdit:()=>this.go('traveledit'), saveTravel:()=>this.saveTravel(), canEditTravel:userEditable,
+      hasSecondary: listSecondary.length>0, listSecondary, listSecondaryTitle,
+      roleTitle, greeting, groupLabel, initials,
+      cur, items, itemCount:items.length, timeline, sp,
+      hasNote: cur.status==='approfondimenti',
+      canEditRimborso: userEditable,
+      canEditSpesa: userEditable,
+      showUserActions: userEditable,
+      showUserTrack: role==='user' && (cur.status==='inviata' || cur.status==='approvata' || cur.status==='chiusa'),
+      showApproveActions: role==='manager' && cur.status==='inviata',
+      showPayActions: role==='treasurer' && cur.status==='approvata',
+      isClosedDetail: role!=='treasurer' && cur.status==='chiusa' && role!=='user',
+      kmDistance, kmRateFmt:this.fmt(kmRate), kmTotalFmt:this.fmt(kmDistance*kmRate),
+      setKm:e=>this.setState({kmDistance:Number(e.target.value)}),
+      profileName: role==='user'?'Marco Rossi':(role==='manager'?'Laura Bianchi':'Paolo Verdi'),
+      profileRole: roleTitle
+    };
+  }
+}
+</script>
+</body>
+</html>

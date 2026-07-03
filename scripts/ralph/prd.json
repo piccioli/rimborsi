@@ -1,0 +1,591 @@
+{
+  "project": "App Gestione Rimborsi Spese — Montagna Servizi",
+  "branchName": "ralph/app-gestione-rimborsi",
+  "description": "App web mobile-first per la gestione dei rimborsi spese dei volontari Montagna Servizi/CAI: creazione rimborso da documenti con estrazione AI (Claude API), workflow di approvazione a stati su 4 ruoli (Utente, Responsabile, Tesoriere, Admin), notifiche email automatiche ed export Excel sul modello ufficiale SOSEC.",
+  "userStories": [
+    {
+      "id": "US-001",
+      "title": "Ambiente Docker per lo stack applicativo",
+      "description": "As a developer, ho bisogno di un ambiente dockerizzato per installare in modo identico l'app Laravel+Filament su ogni macchina/ambiente.",
+      "acceptanceCriteria": [
+        "docker compose up avvia container per app Laravel, MySQL/MariaDB e Mailpit (ambienti non-prod)",
+        "L'immagine include le estensioni PHP richieste da Laravel 10+ e Filament v3",
+        "Variabili di configurazione (DB, mail, tariffa km) esternalizzate via .env",
+        "README minimo con istruzioni per avviare l'ambiente locale",
+        "Typecheck passes"
+      ],
+      "priority": 1,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-002",
+      "title": "Repository Git, branch per ambienti e pipeline CI",
+      "description": "As a development team, vogliamo una struttura di branch che rispecchi Locale→DEV→UAT→PROD con una pipeline minima di build/lint/test.",
+      "acceptanceCriteria": [
+        "Repository Git inizializzato con branch main, uat, dev",
+        "Regole di merge (dev→uat→main) documentate nel README",
+        "Pipeline CI che esegue build, lint e test ad ogni push",
+        "Typecheck passes"
+      ],
+      "priority": 2,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-003",
+      "title": "Seeder con dati fittizi per l'ambiente locale",
+      "description": "As a developer, voglio popolare rapidamente un ambiente locale con dati realistici (gruppi, utenti, veicoli, rimborsi) per test manuali ed end-to-end.",
+      "acceptanceCriteria": [
+        "Seeder Laravel crea gruppi, utenti nei 4 ruoli (Utente/Responsabile/Tesoriere/Admin), veicoli",
+        "Seeder crea rimborsi di esempio in ognuno dei 5 stati (in_lavorazione, inviata, approvata, chiusa, approfondimenti) con relative voci di spesa",
+        "php artisan migrate:fresh --seed produce un ambiente pronto senza passi manuali aggiuntivi",
+        "Il seeder è eseguibile solo in ambienti non-prod (guardia esplicita su APP_ENV)",
+        "Typecheck passes"
+      ],
+      "priority": 3,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-004",
+      "title": "Sistema di template email con header/footer Montagna Servizi",
+      "description": "As an organization, vogliamo che ogni email inviata dall'app sia riconoscibile e coerente col brand Montagna Servizi SCPA.",
+      "acceptanceCriteria": [
+        "Layout Blade/Mailable condiviso con header e footer Montagna Servizi SCPA (logo, contatti)",
+        "Il layout è riutilizzabile da qualsiasi Mailable futura del progetto",
+        "Verifica visiva in Mailpit di un'email di esempio che usa il layout",
+        "Typecheck passes"
+      ],
+      "priority": 4,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-005",
+      "title": "Instradamento email per ambiente (Mailpit / Gmail SMTP)",
+      "description": "As a development team, vogliamo evitare l'invio accidentale di email reali durante sviluppo e test.",
+      "acceptanceCriteria": [
+        "Locale, DEV, UAT: tutte le email sono intercettate da Mailpit, nessun invio esterno possibile",
+        "PROD: invio via SMTP con account Gmail dedicato",
+        "La configurazione del driver mail dipende da variabili .env/APP_ENV, non da codice condizionale sparso",
+        "Typecheck passes"
+      ],
+      "priority": 5,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-006",
+      "title": "Filament: risorsa Gruppi",
+      "description": "As an admin, voglio creare e rinominare i gruppi da back-office, perché utenti e responsabili devono potervi essere assegnati.",
+      "acceptanceCriteria": [
+        "Risorsa Filament per creare, modificare ed elencare i gruppi (nome)",
+        "Solo un admin può accedere a questa risorsa",
+        "Typecheck passes"
+      ],
+      "priority": 6,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-007",
+      "title": "Filament: risorsa Utenti con ruolo e gruppo",
+      "description": "As an admin, voglio creare/modificare/disattivare utenti assegnando ruolo e gruppo, senza flusso di self-registration.",
+      "acceptanceCriteria": [
+        "Risorsa Filament per creare/modificare/disattivare un utente con: nome, cognome, email, password iniziale, indirizzo, CAP, città, codice fiscale, telefono, istituto bancario, IBAN, ruolo (Utente/Responsabile/Tesoriere/Admin), gruppo di appartenenza",
+        "Un Responsabile è associato a un solo gruppo; Tesoriere e Admin non sono legati a un gruppo",
+        "Solo un admin può creare/modificare/disattivare utenti",
+        "Typecheck passes"
+      ],
+      "priority": 7,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-008",
+      "title": "Filament: configurazione tariffa chilometrica",
+      "description": "As an admin, voglio poter aggiornare la tariffa €/km usata per il calcolo dei rimborsi chilometrici, senza intervento di uno sviluppatore.",
+      "acceptanceCriteria": [
+        "Pagina impostazioni Filament con il parametro tariffa €/km (default 0,42)",
+        "Le modifiche si applicano immediatamente ai nuovi calcoli chilometrici; i rimborsi già chiusi non vengono ricalcolati",
+        "Solo un admin può accedere a questa pagina",
+        "Typecheck passes"
+      ],
+      "priority": 8,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-009",
+      "title": "Login con reindirizzamento basato sul ruolo",
+      "description": "As a registered user, voglio accedere con email e password e vedere l'interfaccia relativa al mio ruolo.",
+      "acceptanceCriteria": [
+        "Form di login con email e password, validazione credenziali lato server",
+        "Messaggio di errore generico su credenziali errate, nessuna enumerazione utenti",
+        "Dopo login: Utente base → Home 'I miei rimborsi'; Responsabile → Home 'Da approvare'; Tesoriere → Home 'In attesa di pagamento'; Admin → back-office Filament",
+        "Link 'Password dimenticata' avvia il flusso standard di reset password Laravel con il layout email di US-004",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 9,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-010",
+      "title": "Pagina Profilo con dati anagrafici",
+      "description": "As an authenticated user, voglio vedere e in parte gestire i miei dati anagrafici usati per il rimborso.",
+      "acceptanceCriteria": [
+        "La pagina Profilo mostra nome e cognome, indirizzo, codice fiscale, recapito telefonico, istituto bancario, IBAN",
+        "L'utente può modificare autonomamente solo telefono, istituto bancario e IBAN",
+        "Nome, cognome e codice fiscale sono in sola lettura per l'utente (modificabili solo da admin via Filament)",
+        "Validazione formato IBAN prima del salvataggio",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 10,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-011",
+      "title": "Gestione 'Le mie auto' nel profilo",
+      "description": "As a user, voglio registrare i miei veicoli per poterli scegliere rapidamente quando calcolo un rimborso chilometrico.",
+      "acceptanceCriteria": [
+        "Elenco veicoli dell'utente (targa, modello, alimentazione) nella pagina Profilo",
+        "Pulsante 'Aggiungi auto' con form (targa, modello, alimentazione)",
+        "Un utente può avere più veicoli, nessun limite massimo",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 11,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-012",
+      "title": "Logout",
+      "description": "As an authenticated user, voglio poter uscire dall'app in modo sicuro.",
+      "acceptanceCriteria": [
+        "Pulsante 'Esci' nel Profilo invalida la sessione e riporta al Login",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 12,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-013",
+      "title": "Source picker per il primo documento",
+      "description": "As a user, voglio scegliere come caricare il primo documento di spesa per avviare un nuovo rimborso.",
+      "acceptanceCriteria": [
+        "Tre opzioni: Scatta foto (camera del dispositivo via browser), Carica da galleria, Carica da file (PDF o immagine)",
+        "Tutte e tre le opzioni portano alla stessa schermata di conferma del documento caricato",
+        "Tipi di file accettati: JPG, PNG, PDF; dimensione massima configurabile (default 10MB)",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 13,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-014",
+      "title": "Conferma documento acquisito",
+      "description": "As a user, voglio vedere un'anteprima del documento caricato prima di avviare l'estrazione AI.",
+      "acceptanceCriteria": [
+        "Anteprima dell'immagine/PDF caricato",
+        "Pulsante 'Estrai i dati con l'AI' avvia l'elaborazione",
+        "Link 'Cambia documento' torna al source picker senza perdere lo stato del rimborso in corso",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 14,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-015",
+      "title": "Servizio di integrazione Claude API per classificazione ed estrazione documenti",
+      "description": "As a developer, voglio un servizio backend che invii un documento a Claude API e restituisca categoria, tipo documento, importo, date, tratta e affidabilità in formato strutturato.",
+      "acceptanceCriteria": [
+        "Servizio PHP che invia immagine/PDF a Claude API (modello con supporto vision) con un prompt/schema di output strutturato",
+        "Il servizio riconosce almeno le categorie: Viaggio (treno, aereo, taxi/trasporti urbani, pedaggio/Telepass), Vitto, Alloggio, Attrezzatura",
+        "Il servizio estrae, quando presenti: importo, data, tratta/partenza-arrivo, tipo documento, indicatore di affidabilità",
+        "In caso di errore/timeout/risposta non valida dell'API, il servizio restituisce un risultato vuoto senza lanciare eccezioni non gestite",
+        "Test automatici con risposta API mockata coprono: estrazione riuscita, bassa affidabilità, errore/timeout",
+        "Typecheck passes",
+        "Tests pass"
+      ],
+      "priority": 15,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-016",
+      "title": "Schermata di analisi AI collegata al servizio Claude",
+      "description": "As a user, voglio vedere un feedback di avanzamento mentre il documento viene analizzato, e arrivare comunque alla schermata dati anche se l'AI non riesce a estrarre tutto.",
+      "acceptanceCriteria": [
+        "Schermata di attesa con feedback di avanzamento (classificazione → estrazione) mentre il servizio di US-015 elabora il documento",
+        "Al termine dell'elaborazione, l'utente è indirizzato alla schermata di revisione dati con i campi valorizzati dal risultato",
+        "Se l'estrazione fallisce o ha affidabilità insufficiente, l'utente arriva comunque alla schermata di revisione con i campi vuoti/editabili, senza blocco del flusso",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 16,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-017",
+      "title": "Revisione e conferma dei dati estratti",
+      "description": "As a user, voglio controllare e correggere i dati proposti dall'AI prima di aggiungerli al rimborso.",
+      "acceptanceCriteria": [
+        "Schermata 'Dati estratti' mostra anteprima documento, categoria, date, importo, tutti modificabili",
+        "I campi compilati dall'AI sono visivamente distinti (badge 'AI') dai campi vuoti/manuali",
+        "Pulsante 'Continua' se è la prima spesa di un nuovo rimborso, 'Aggiungi al rimborso' se si sta aggiungendo una spesa a un rimborso esistente",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 17,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-018",
+      "title": "Creazione rimborso dalla prima spesa",
+      "description": "As a user, dopo aver acquisito la prima spesa di un nuovo rimborso, voglio indicare solo il motivo del viaggio: gli altri dati sono proposti dai documenti.",
+      "acceptanceCriteria": [
+        "Campo obbligatorio 'Motivo del rimborso', con valore proposto in base al documento, modificabile",
+        "Alla conferma, il sistema crea il rimborso con riferimento univoco progressivo RIM-AAAA-NNN, stato in_lavorazione, proprietario = utente corrente, gruppo = gruppo dell'utente, dati di viaggio proposti dal documento",
+        "L'utente atterra sul Dettaglio del rimborso appena creato",
+        "Toast di conferma 'Rimborso creato'",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 18,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-019",
+      "title": "Scelta modalità di aggiunta spesa",
+      "description": "As a user con un rimborso modificabile, voglio scegliere come aggiungere una nuova voce di spesa.",
+      "acceptanceCriteria": [
+        "Tre opzioni: Da documento (riusa il flusso AI), Manuale, Chilometrico",
+        "Disponibile solo su rimborsi in stato in_lavorazione o approfondimenti di proprietà dell'utente",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 19,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-020",
+      "title": "Aggiunta spesa da documento",
+      "description": "As a user, voglio aggiungere una spesa a un rimborso esistente ripetendo il flusso di acquisizione documento + AI.",
+      "acceptanceCriteria": [
+        "Riusa le schermate di source picker, cattura, analisi e revisione (US-013/014/016/017)",
+        "Al termine, la voce è aggiunta alla lista voci del rimborso corrente e l'utente torna al Dettaglio",
+        "Toast 'Spesa aggiunta al rimborso'",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 20,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-021",
+      "title": "Aggiunta spesa manuale",
+      "description": "As a user, voglio poter inserire a mano una voce di spesa quando non ho un documento da fotografare o l'AI non ha estratto correttamente i dati.",
+      "acceptanceCriteria": [
+        "Form con categoria (Viaggio/Vitto/Alloggio/Attrezzatura), descrizione, data, importo (obbligatori)",
+        "Possibilità di allegare un giustificativo, non obbligatoria in questo step",
+        "Validazione: importo > 0, data non futura oltre la data del viaggio corrente",
+        "Alla conferma, la voce è aggiunta con origine 'manuale'",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 21,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-022",
+      "title": "Aggiunta spesa chilometrica",
+      "description": "As a user che usa l'auto propria, voglio calcolare automaticamente il rimborso in base ai km percorsi.",
+      "acceptanceCriteria": [
+        "Selettore veicolo in cima, precompilato con il primo veicolo del profilo utente, pulsante 'Cambia' che scorre i veicoli disponibili",
+        "Campi testuali per località di partenza e di arrivo",
+        "Slider distanza percorsa (andata e ritorno), range 0-400 km",
+        "Tariffa €/km mostrata in sola lettura, presa dal parametro di configurazione (US-008), non modificabile dall'utente",
+        "Importo calcolato = distanza × tariffa, aggiornato in tempo reale allo spostamento dello slider",
+        "Alla conferma, la voce è aggiunta con origine 'km', categoria Viaggio, e la targa del veicolo scelto compare nell'etichetta della voce",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 22,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-023",
+      "title": "Dettaglio voce di spesa",
+      "description": "As a user, voglio vedere il dettaglio di una singola voce di spesa: categoria, data, origine, giustificativo allegato.",
+      "acceptanceCriteria": [
+        "Vista con anteprima documento/icona, etichetta, importo, categoria, data, origine (badge: Da AI / Manuale / Chilometrico)",
+        "Se presente, giustificativo visualizzabile in anteprima",
+        "Se il rimborso è modificabile: pulsanti 'Modifica' e 'Rimuovi'",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 23,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-024",
+      "title": "Rimozione voce di spesa",
+      "description": "As a user, voglio poter rimuovere una voce di spesa aggiunta per errore.",
+      "acceptanceCriteria": [
+        "Azione 'Rimuovi' disponibile solo su rimborsi modificabili e voci del proprio rimborso",
+        "Un rimborso deve avere sempre almeno 1 voce: se è l'ultima, la rimozione è bloccata con messaggio esplicativo",
+        "Toast 'Voce di spesa rimossa'",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 24,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-025",
+      "title": "Vista dettaglio rimborso",
+      "description": "As a user di uno qualsiasi dei ruoli operativi, voglio vedere i dettagli principali di un rimborso: totale, dati di viaggio, stato, voci di spesa.",
+      "acceptanceCriteria": [
+        "Header con riferimento, titolo (motivo), badge di stato, proprietario e data",
+        "Se stato approfondimenti: banner con la motivazione del responsabile",
+        "Card totale = somma degli importi di tutte le voci, aggiornata ad ogni modifica",
+        "Card 'Dati del viaggio' (località, partenza, rientro)",
+        "Timeline visiva a 4 step (Creato → Inviato → Approvato → Pagato) con evidenza dello step corrente",
+        "Elenco voci di spesa, tappabile verso il dettaglio di ciascuna voce",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 25,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-026",
+      "title": "Modifica dati di viaggio",
+      "description": "As a user, voglio correggere località/date del viaggio se i documenti non le hanno rilevate correttamente.",
+      "acceptanceCriteria": [
+        "Form con Motivo (sola lettura), Località, Partenza, Rientro (modificabili)",
+        "Disponibile solo su rimborsi in stato in_lavorazione o approfondimenti di proprietà dell'utente",
+        "Salvataggio aggiorna il dettaglio e mostra toast 'Dati del viaggio aggiornati'",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 26,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-027",
+      "title": "Home Utente base",
+      "description": "As a user, voglio vedere i miei rimborsi, filtrarli per stato e avviarne rapidamente uno nuovo.",
+      "acceptanceCriteria": [
+        "Pulsante primario 'Nuovo rimborso — Parti dai documenti di spesa' in evidenza",
+        "Barra filtri orizzontale per stato: Tutti · In lavorazione · Approfondimenti · Inviati · Attesa pagamento · Chiusi",
+        "Ordinamento di default: in_lavorazione in cima, poi approfondimenti, inviata, approvata, chiusa",
+        "Ogni card mostra titolo, riferimento, data, badge stato, numero giustificativi, totale",
+        "Tap sulla card apre il Dettaglio",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 27,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-028",
+      "title": "Home Responsabile di gruppo",
+      "description": "As a responsabile, voglio vedere subito le richieste da approvare del mio gruppo e avere accesso all'archivio storico.",
+      "acceptanceCriteria": [
+        "Sezione 'Da approvare': rimborsi in stato inviata del proprio gruppo",
+        "Sezione 'Archivio del gruppo': tutti i rimborsi del gruppo, in qualsiasi stato",
+        "Un responsabile vede solo i rimborsi del proprio gruppo, mai di altri gruppi",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 28,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-029",
+      "title": "Home Tesoriere",
+      "description": "As a tesoriere, voglio vedere le pratiche pronte per il pagamento e quelle già saldate, su tutti i gruppi.",
+      "acceptanceCriteria": [
+        "Sezione 'In attesa di pagamento': rimborsi in stato approvata, di tutti i gruppi",
+        "Sezione 'Rimborsi pagati': rimborsi in stato chiusa, di tutti i gruppi",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 29,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-030",
+      "title": "Invio rimborso all'approvazione",
+      "description": "As a user, quando ho finito di inserire le spese, voglio inviare il rimborso al mio responsabile.",
+      "acceptanceCriteria": [
+        "Pulsante 'Invia richiesta' visibile nel Dettaglio solo in stato in_lavorazione/approfondimenti, con almeno 1 voce di spesa, per il proprietario",
+        "Alla conferma (con riepilogo dati essenziali prima dell'invio): stato passa a inviata, il rimborso diventa non modificabile dall'utente",
+        "Email automatica all'utente (conferma invio) e al responsabile del proprio gruppo (nuova richiesta da approvare), usando il layout di US-004",
+        "Toast 'Rimborso inviato al responsabile'",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 30,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-031",
+      "title": "Approvazione rimborso con assegnazione protocollo SOSEC",
+      "description": "As a responsabile, voglio approvare una richiesta corretta, assegnare i riferimenti di protocollo SOSEC e farla passare al tesoriere per il pagamento.",
+      "acceptanceCriteria": [
+        "Azione 'Approva e inoltra al Tesoriere' visibile nel Dettaglio solo su rimborsi inviata del proprio gruppo",
+        "Prima di confermare, il responsabile deve compilare i riferimenti di protocollo del modello SOSEC (numero pratica, SO, SOSEC, delibera CC): campi obbligatori per completare l'approvazione",
+        "Alla conferma: stato passa ad approvata, i riferimenti di protocollo sono salvati sul rimborso e diventano immutabili",
+        "Email automatica all'utente (approvato, in attesa di pagamento) e al tesoriere (nuova pratica da liquidare)",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 31,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-032",
+      "title": "Richiesta di approfondimenti",
+      "description": "As a responsabile, se trovo inesattezze in una richiesta, voglio rimandarla all'utente con una motivazione obbligatoria.",
+      "acceptanceCriteria": [
+        "Azione 'Richiedi approfondimenti' visibile nel Dettaglio solo su rimborsi inviata del proprio gruppo",
+        "Textarea di motivazione obbligatoria (non si può inviare vuota)",
+        "Alla conferma: stato passa ad approfondimenti, il rimborso torna modificabile dall'utente proprietario",
+        "Email automatica all'utente con la motivazione indicata",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 32,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-033",
+      "title": "Correzione e reinvio dopo approfondimenti",
+      "description": "As a user con un rimborso in stato approfondimenti, voglio correggere quanto richiesto e reinviarlo.",
+      "acceptanceCriteria": [
+        "Il rimborso in stato approfondimenti espone le stesse azioni di modifica di in_lavorazione (aggiungi/rimuovi spesa, modifica dati viaggio, invia richiesta)",
+        "Il banner con la motivazione del responsabile resta visibile finché il rimborso non viene reinviato",
+        "'Invia richiesta' riporta lo stato a inviata con le stesse notifiche email di US-030",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 33,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-034",
+      "title": "Pagamento e chiusura pratica",
+      "description": "As a tesoriere, dopo aver eseguito il bonifico, voglio registrare il pagamento, allegare la distinta bancaria e chiudere la pratica.",
+      "acceptanceCriteria": [
+        "Azione visibile nel Dettaglio solo su rimborsi approvata, per il tesoriere",
+        "Possibilità di caricare la distinta bancaria (PDF o immagine) come prova del bonifico, salvata su disco locale del server",
+        "Pulsante 'Notifica pagamento e chiudi': stato passa a chiusa",
+        "Email automatica all'utente (pagamento confermato) e al responsabile che aveva approvato (notifica di chiusura)",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 34,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-035",
+      "title": "Export Excel — anagrafica, viaggio e protocollo",
+      "description": "As a developer, voglio un servizio che apra il template ufficiale SOSEC e compili anagrafica del richiedente, dati di viaggio e riferimenti di protocollo.",
+      "acceptanceCriteria": [
+        "Il servizio apre il template 2025-2028_SOSEC_Rimborso_Modello.xlsx preservandone formattazione, celle e intestazioni (es. via PhpSpreadsheet)",
+        "Sezione RICHIEDENTE compilata con cognome, nome, codice fiscale, indirizzo, CAP, città, telefono, email, istituto bancario, IBAN del proprietario del rimborso",
+        "Sezione VIAGGIO compilata con località, motivo, data/ora di partenza e rientro",
+        "Riferimenti di protocollo (numero, SO, SOSEC, delibera CC) compilati se il rimborso è in stato approvata o successivo; lasciati vuoti altrimenti",
+        "Test automatico verifica che le celle attese contengano i valori corretti per un rimborso di esempio",
+        "Typecheck passes",
+        "Tests pass"
+      ],
+      "priority": 35,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-036",
+      "title": "Export Excel — spese di viaggio per categoria",
+      "description": "As a developer, voglio estendere il servizio di export per compilare la sezione SPESE DI VIAGGIO del modello SOSEC a partire dalle voci di spesa del rimborso.",
+      "acceptanceCriteria": [
+        "Voci categoria Treno compilate in TRENO (biglietto da/a, supplementi)",
+        "Voci categoria Trasporti urbani compilate nella relativa sezione",
+        "Voci di origine 'km' compilate in AUTO (targa, km, tariffa €/km); voci Auto con pedaggio/parcheggio nelle rispettive righe",
+        "Voci categoria Aereo compilate in AEREO (biglietto, assicurazione)",
+        "Subtotale 'TOTALE SPESE DI VIAGGIO' calcolato automaticamente come somma delle righe di questa sezione",
+        "Test automatico verifica il totale calcolato per un rimborso di esempio con voci miste",
+        "Typecheck passes",
+        "Tests pass"
+      ],
+      "priority": 36,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-037",
+      "title": "Export Excel — vitto/pernottamento, totale e mappatura categorie residue",
+      "description": "As a developer, voglio completare il servizio di export con la sezione SPESE DI VITTO E PERNOTTAMENTO, il totale rimborso e la gestione delle categorie senza mappatura diretta.",
+      "acceptanceCriteria": [
+        "Voci categoria Vitto compilate in 'Pranzi e/o cene'; voci categoria Alloggio compilate in 'Pernottamento' (con date dal/al quando disponibili)",
+        "Subtotale 'TOTALE SPESE DI VITTO E PERNOTTAMENTO' calcolato automaticamente",
+        "Campo 'RIMBORSO' finale = somma dei due subtotali, coerente con il totale mostrato nell'app",
+        "Voci con categoria senza mappatura diretta nel modello (es. Attrezzatura) vengono scritte in una riga aggiuntiva della sezione più pertinente senza rompere la formattazione del template",
+        "Test automatico copre un rimborso con almeno una voce di categoria non mappata direttamente",
+        "Typecheck passes",
+        "Tests pass"
+      ],
+      "priority": 37,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-038",
+      "title": "Download del foglio Excel dal Dettaglio rimborso",
+      "description": "As a user/responsabile/tesoriere, voglio scaricare l'Excel di un rimborso in qualsiasi momento del suo ciclo di vita.",
+      "acceptanceCriteria": [
+        "Pulsante 'Scarica foglio Excel' presente nel Dettaglio in ogni stato, per i ruoli con visibilità su quel rimborso",
+        "Il download avvia il file generato dal servizio di export (US-035/036/037) con nome file che include il riferimento del rimborso (es. RIM-2026-041.xlsx)",
+        "Toast 'Foglio Excel generato'",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 38,
+      "passes": false,
+      "notes": ""
+    }
+  ]
+}
