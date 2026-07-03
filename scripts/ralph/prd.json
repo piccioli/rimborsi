@@ -85,8 +85,8 @@
         "Typecheck passes"
       ],
       "priority": 6,
-      "passes": false,
-      "notes": ""
+      "passes": true,
+      "notes": "Risorsa Filament \"semplice\" (php artisan make:filament-resource Gruppo --simple, singola pagina ManageGruppos con modali create/edit/delete): campo 'nome' obbligatorio nel form, colonna 'nome' ricercabile/ordinabile in tabella. Accesso limitato ad Admin via User::canAccessPanel() (FilamentUser), applicato panel-wide quindi valido anche per le prossime risorse Filament (US-007/008). Serviva anche implementare Filament\\Models\\Contracts\\HasName::getFilamentName() sul modello User (nome+cognome) perché Filament assume di default un attributo 'name' inesistente nello schema di questo progetto."
     },
     {
       "id": "US-007",
