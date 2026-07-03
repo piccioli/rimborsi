@@ -99,8 +99,8 @@
         "Typecheck passes"
       ],
       "priority": 7,
-      "passes": false,
-      "notes": ""
+      "passes": true,
+      "notes": "Risorsa Filament \"UserResource\" (non --simple: pagine List/Create/Edit separate, niente DeleteAction perché il PRD parla solo di creare/modificare/disattivare) slug 'utenti'. Form in 3 Section: Dati anagrafici (nome, cognome, email univoca, password — required solo in creazione, dehydrated solo se valorizzata e hashata con Hash::make, indirizzo, CAP, città, codice fiscale, telefono), Coordinate bancarie (istituto bancario, IBAN), Ruolo e accesso (select ruolo con RuoloUtente::class come options, select gruppo_id condizionale, toggle active). Il campo gruppo_id è visible()+required() solo per ruolo Utente/Responsabile; per Tesoriere/Admin viene nascosto e il suo valore forzato a null in salvataggio via dehydrateStateUsing + dehydratedWhenHidden() (necessario: senza dehydratedWhenHidden un campo nascosto NON viene affatto incluso nel dehydrate, quindi un gruppo_id preesistente sopravviverebbe invariato al cambio ruolo). Tabella con colonne nome/cognome/email/role (badge)/gruppo.nome/active (ToggleColumn per disattivazione rapida)/created_at, filtri per ruolo e per attivo/inattivo."
     },
     {
       "id": "US-008",
