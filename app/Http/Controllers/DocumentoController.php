@@ -11,9 +11,12 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 
 /**
  * Acquisizione del primo documento di spesa di un nuovo rimborso (US-013/014):
- * source picker -> upload -> schermata di conferma. Il rimborso vero e proprio
- * non esiste ancora a questo punto del flusso (viene creato solo in US-018),
- * quindi il documento caricato è tenuto in sessione, non in DB.
+ * source picker -> upload -> schermata di conferma -> avvio analisi AI. Il
+ * rimborso vero e proprio non esiste ancora a questo punto del flusso (viene
+ * creato solo in US-018), quindi il documento caricato è tenuto in sessione,
+ * non in DB. La schermata di analisi è per ora un placeholder: la vera
+ * chiamata al servizio Claude (US-015) e il feedback di avanzamento vengono
+ * collegati in US-016.
  */
 class DocumentoController extends Controller
 {
@@ -68,6 +71,28 @@ class DocumentoController extends Controller
 
         return Storage::disk('local')->response($documento['path'], null, [
             'Content-Type' => $documento['mime'],
+        ]);
+    }
+
+    public function avviaAnalisi(Request $request): RedirectResponse
+    {
+        if (! $request->session()->has(self::SESSION_KEY)) {
+            return redirect()->route('documenti.create');
+        }
+
+        return redirect()->route('documenti.analisi');
+    }
+
+    public function analisi(Request $request): View|RedirectResponse
+    {
+        $documento = $request->session()->get(self::SESSION_KEY);
+
+        if (! $documento) {
+            return redirect()->route('documenti.create');
+        }
+
+        return view('documenti.analisi', [
+            'documento' => $documento,
         ]);
     }
 }

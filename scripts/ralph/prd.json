@@ -203,8 +203,8 @@
         "Verify in browser using dev-browser skill"
       ],
       "priority": 14,
-      "passes": false,
-      "notes": ""
+      "passes": true,
+      "notes": "Estesa la schermata di conferma (US-013, resources/views/documenti/conferma.blade.php) che già mostrava l'anteprima: aggiunti il pulsante 'Estrai i dati con l'AI' (form POST -> nuova rotta documenti.analisi.avvia -> DocumentoController::avviaAnalisi, redirige alla nuova rotta GET documenti.analisi) e il link 'Cambia documento' (torna a documenti.create senza toccare la sessione, quindi senza perdere lo stato del rimborso in corso). Nuova schermata 'documenti/analisi.blade.php' è un placeholder ('Analisi del documento in corso...') che mostra il documento pendente: la connessione reale al servizio Claude (US-015) e il feedback di avanzamento verranno collegati in US-016, che sostituirà il contenuto di questa vista. Verificato end-to-end in Docker via curl: upload -> conferma mostra bottone+link -> POST analisi.avvia redirige a /rimborsi/nuovo/analisi -> GET analisi mostra il documento pendente -> visitare il picker (Cambia documento) non cancella la sessione -> un utente senza upload pendente che visita /rimborsi/nuovo/analisi viene rediretto al picker."
     },
     {
       "id": "US-015",

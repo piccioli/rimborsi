@@ -108,6 +108,74 @@ class DocumentoTest extends TestCase
             ->assertSee('ricevuta.jpg');
     }
 
+    public function test_confirmation_screen_shows_the_extract_and_change_document_actions(): void
+    {
+        Storage::fake('local');
+        $user = User::factory()->create();
+        $file = UploadedFile::fake()->image('ricevuta.jpg');
+
+        $this->actingAs($user)->post('/rimborsi/nuovo', ['documento' => $file]);
+
+        $this->actingAs($user)->get('/rimborsi/nuovo/conferma')
+            ->assertSuccessful()
+            ->assertSee("Estrai i dati con l'AI", false)
+            ->assertSee('Cambia documento');
+    }
+
+    public function test_extracting_without_a_pending_upload_redirects_to_the_picker(): void
+    {
+        $user = User::factory()->create();
+
+        $this->actingAs($user)->post('/rimborsi/nuovo/analisi')
+            ->assertRedirect(route('documenti.create'));
+    }
+
+    public function test_extracting_redirects_to_the_analysis_screen(): void
+    {
+        Storage::fake('local');
+        $user = User::factory()->create();
+        $file = UploadedFile::fake()->image('ricevuta.jpg');
+
+        $this->actingAs($user)->post('/rimborsi/nuovo', ['documento' => $file]);
+
+        $this->actingAs($user)->post('/rimborsi/nuovo/analisi')
+            ->assertRedirect(route('documenti.analisi'));
+    }
+
+    public function test_analysis_screen_redirects_back_to_the_picker_without_a_pending_upload(): void
+    {
+        $user = User::factory()->create();
+
+        $this->actingAs($user)->get('/rimborsi/nuovo/analisi')
+            ->assertRedirect(route('documenti.create'));
+    }
+
+    public function test_analysis_screen_shows_the_pending_document(): void
+    {
+        Storage::fake('local');
+        $user = User::factory()->create();
+        $file = UploadedFile::fake()->image('ricevuta.jpg');
+
+        $this->actingAs($user)->post('/rimborsi/nuovo', ['documento' => $file]);
+
+        $this->actingAs($user)->get('/rimborsi/nuovo/analisi')
+            ->assertSuccessful()
+            ->assertSee('ricevuta.jpg');
+    }
+
+    public function test_changing_document_goes_back_to_the_picker_without_losing_session_state(): void
+    {
+        Storage::fake('local');
+        $user = User::factory()->create();
+        $file = UploadedFile::fake()->image('ricevuta.jpg');
+
+        $this->actingAs($user)->post('/rimborsi/nuovo', ['documento' => $file]);
+
+        $this->actingAs($user)->get('/rimborsi/nuovo')->assertSuccessful();
+
+        $this->assertNotNull(session('documento_wizard'));
+    }
+
     public function test_anteprima_streams_the_uploaded_file_content_type(): void
     {
         Storage::fake('local');

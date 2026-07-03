@@ -10,4 +10,15 @@
     </div>
 
     <p class="mt-4 text-sm text-gray-600">Documento caricato: {{ $documento['nome_originale'] }}</p>
+
+    <form method="POST" action="{{ route('documenti.analisi.avvia') }}" class="mt-6">
+        @csrf
+        <button type="submit" class="block w-full rounded-lg bg-gray-900 px-4 py-3 text-center font-medium text-white shadow-sm hover:bg-gray-800">
+            Estrai i dati con l'AI
+        </button>
+    </form>
+
+    <a href="{{ route('documenti.create') }}" class="mt-3 block text-center text-sm text-gray-600 hover:underline">
+        Cambia documento
+    </a>
 </x-app-layout>
