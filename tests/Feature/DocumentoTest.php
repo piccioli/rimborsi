@@ -1,0 +1,131 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
+use Tests\TestCase;
+
+class DocumentoTest extends TestCase
+{
+    use RefreshDatabase;
+
+    public function test_guest_cannot_see_the_source_picker(): void
+    {
+        $this->get('/rimborsi/nuovo')->assertRedirect('/login');
+    }
+
+    public function test_authenticated_user_sees_the_three_source_options(): void
+    {
+        $user = User::factory()->create();
+
+        $this->actingAs($user)->get('/rimborsi/nuovo')
+            ->assertSuccessful()
+            ->assertSee('Scatta foto')
+            ->assertSee('Carica da galleria')
+            ->assertSee('Carica da file');
+    }
+
+    public function test_user_can_upload_a_jpg_and_is_redirected_to_the_confirmation_screen(): void
+    {
+        Storage::fake('local');
+        $user = User::factory()->create();
+
+        $file = UploadedFile::fake()->image('ricevuta.jpg');
+
+        $response = $this->actingAs($user)->post('/rimborsi/nuovo', [
+            'documento' => $file,
+        ]);
+
+        $response->assertRedirect(route('documenti.conferma'));
+        $this->assertNotNull(session('documento_wizard'));
+        Storage::disk('local')->assertExists(session('documento_wizard')['path']);
+    }
+
+    public function test_user_can_upload_a_pdf(): void
+    {
+        Storage::fake('local');
+        $user = User::factory()->create();
+
+        $file = UploadedFile::fake()->create('scontrino.pdf', 100, 'application/pdf');
+
+        $this->actingAs($user)->post('/rimborsi/nuovo', [
+            'documento' => $file,
+        ])->assertRedirect(route('documenti.conferma'));
+    }
+
+    public function test_upload_rejects_unsupported_file_types(): void
+    {
+        Storage::fake('local');
+        $user = User::factory()->create();
+
+        $file = UploadedFile::fake()->create('note.txt', 10, 'text/plain');
+
+        $response = $this->actingAs($user)->post('/rimborsi/nuovo', [
+            'documento' => $file,
+        ]);
+
+        $response->assertSessionHasErrors('documento');
+        $this->assertNull(session('documento_wizard'));
+    }
+
+    public function test_upload_rejects_files_larger_than_the_configured_limit(): void
+    {
+        Storage::fake('local');
+        config(['rimborsi.upload_max_mb' => 10]);
+        $user = User::factory()->create();
+
+        $file = UploadedFile::fake()->create('ricevuta.jpg', 11 * 1024, 'image/jpeg');
+
+        $response = $this->actingAs($user)->post('/rimborsi/nuovo', [
+            'documento' => $file,
+        ]);
+
+        $response->assertSessionHasErrors('documento');
+        $this->assertNull(session('documento_wizard'));
+    }
+
+    public function test_confirmation_screen_redirects_back_to_the_picker_without_a_pending_upload(): void
+    {
+        $user = User::factory()->create();
+
+        $this->actingAs($user)->get('/rimborsi/nuovo/conferma')
+            ->assertRedirect(route('documenti.create'));
+    }
+
+    public function test_confirmation_screen_shows_the_uploaded_document_preview(): void
+    {
+        Storage::fake('local');
+        $user = User::factory()->create();
+        $file = UploadedFile::fake()->image('ricevuta.jpg');
+
+        $this->actingAs($user)->post('/rimborsi/nuovo', ['documento' => $file]);
+
+        $this->actingAs($user)->get('/rimborsi/nuovo/conferma')
+            ->assertSuccessful()
+            ->assertSee('ricevuta.jpg');
+    }
+
+    public function test_anteprima_streams_the_uploaded_file_content_type(): void
+    {
+        Storage::fake('local');
+        $user = User::factory()->create();
+        $file = UploadedFile::fake()->image('ricevuta.jpg');
+
+        $this->actingAs($user)->post('/rimborsi/nuovo', ['documento' => $file]);
+
+        $response = $this->actingAs($user)->get(route('documenti.anteprima'));
+
+        $response->assertSuccessful();
+        $this->assertSame('image/jpeg', $response->headers->get('Content-Type'));
+    }
+
+    public function test_anteprima_returns_404_without_a_pending_upload(): void
+    {
+        $user = User::factory()->create();
+
+        $this->actingAs($user)->get(route('documenti.anteprima'))->assertNotFound();
+    }
+}

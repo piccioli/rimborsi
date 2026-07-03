@@ -169,6 +169,7 @@ return [
         'iban' => 'IBAN',
         'email' => 'email',
         'password' => 'password',
+        'documento' => 'documento',
     ],
 
 ];

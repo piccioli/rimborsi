@@ -188,8 +188,8 @@
         "Verify in browser using dev-browser skill"
       ],
       "priority": 13,
-      "passes": false,
-      "notes": ""
+      "passes": true,
+      "notes": "Nuovo App\\Http\\Controllers\\DocumentoController (create/store/conferma/anteprima) su rotte /rimborsi/nuovo*. Nessun Rimborso creato in questa story (accadrà in US-018): il documento caricato vive su disco 'local' (documenti-temp/{user_id}/...) con metadati (path/nome_originale/mime) tenuti in sessione sotto la chiave 'documento_wizard', che le story US-014/016/017/018 dovranno estendere. Tre form separati in resources/views/documenti/source-picker.blade.php con input file nascosti (accept/capture diversi per Scatta foto/Carica da galleria/Carica da file) e auto-submit via onchange, nessun framework JS. La schermata di conferma (resources/views/documenti/conferma.blade.php) mostra l'anteprima immagine via una rotta dedicata che serve il file privato in streaming con controllo di ownership, o il solo nome file per i PDF. Validazione: mimes:jpg,jpeg,png,pdf + max da config('rimborsi.upload_max_mb') (già esistente, default 10MB). Aggiunto anche il pulsante 'Nuovo rimborso' nella Home Utente placeholder per rendere il flusso raggiungibile (US-027 ridisegnerà la Home). Verificato end-to-end in Docker: upload reale di JPG/PDF via curl multipart, redirect alla conferma, anteprima servita con Content-Type corretto, rifiuto di un file .txt con messaggio in italiano e nessun dato salvato in sessione."
     },
     {
       "id": "US-014",

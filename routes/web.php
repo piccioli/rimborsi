@@ -3,6 +3,7 @@
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\NewPasswordController;
 use App\Http\Controllers\Auth\PasswordResetLinkController;
+use App\Http\Controllers\DocumentoController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProfiloController;
 use App\Http\Controllers\VeicoloController;
@@ -33,6 +34,11 @@ Route::middleware('auth')->group(function () {
     Route::put('/profilo', [ProfiloController::class, 'update'])->name('profilo.update');
 
     Route::post('/profilo/veicoli', [VeicoloController::class, 'store'])->name('veicoli.store');
+
+    Route::get('/rimborsi/nuovo', [DocumentoController::class, 'create'])->name('documenti.create');
+    Route::post('/rimborsi/nuovo', [DocumentoController::class, 'store'])->name('documenti.store');
+    Route::get('/rimborsi/nuovo/conferma', [DocumentoController::class, 'conferma'])->name('documenti.conferma');
+    Route::get('/rimborsi/nuovo/anteprima', [DocumentoController::class, 'anteprima'])->name('documenti.anteprima');
 
     Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
 });
