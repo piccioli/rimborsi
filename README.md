@@ -65,12 +65,25 @@ Tutte le variabili di ambiente (database, mail, tariffa chilometrica, porte espo
 - `main`: produzione (`rimborsi.montagneservizi.com`)
 - `uat`: collaudo (`rimborsi-uat.montagneservizi.com`)
 - `dev`: sviluppo condiviso (`rimborsi-dev.montagneservizi.com`)
-- Flusso di merge: `dev` → `uat` → `main`, nessun merge diretto in `main`
+- Il lavoro su una singola feature/user story avviene su un branch dedicato aperto da `dev` (es. `feature/US-012-logout`) e vi rientra tramite Pull Request
+- Regole di merge tra ambienti:
+  - `dev` → `uat` → `main`: promozione solo tramite Pull Request, mai commit diretti su `uat` o `main`
+  - Nessun merge diretto in `main` che non sia già passato da `uat`
+  - Ogni Pull Request deve avere la pipeline CI verde (build, lint, test) prima di poter essere unita
+
+## Continuous Integration
+
+Il workflow `.github/workflows/ci.yml` viene eseguito ad ogni push e ad ogni Pull Request verso `main`, `uat` e `dev`:
+
+1. **Build**: installazione dipendenze Composer/NPM e build degli asset front-end (`npm run build`)
+2. **Lint**: `vendor/bin/pint --test` (stile di codice PHP)
+3. **Test**: `php artisan test` (PHPUnit, database SQLite in-memory)
 
 ## Struttura del repository
 
 - `app/`, `routes/`, `resources/`, `database/`, `config/`: applicazione Laravel
 - `docker/`: script di avvio container (`entrypoint.sh`)
+- `.github/workflows/`: pipeline CI (build, lint, test)
 - `docs/`: materiale di partenza (nota strategica, design handoff, modello Excel ufficiale SOSEC)
 - `tasks/`: PRD del progetto
 - `scripts/ralph/`: agente autonomo di sviluppo (PRD in formato JSON, log di avanzamento)
