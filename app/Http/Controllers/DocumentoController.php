@@ -41,10 +41,9 @@ class DocumentoController extends Controller
             $rimborso = Rimborso::query()
                 ->where('id', $request->query('rimborso'))
                 ->where('user_id', $request->user()->id)
-                ->whereIn('stato', [StatoRimborso::InLavorazione, StatoRimborso::Approfondimenti])
                 ->first();
 
-            abort_unless($rimborso, 404);
+            abort_unless($rimborso && $rimborso->modificabile(), 404);
 
             $request->session()->put(self::SESSION_KEY_RIMBORSO_ID, $rimborso->id);
         }

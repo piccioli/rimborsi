@@ -8,6 +8,7 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProfiloController;
 use App\Http\Controllers\RimborsoController;
 use App\Http\Controllers\VeicoloController;
+use App\Http\Controllers\VoceSpesaController;
 use App\Support\HomeRedirect;
 use Illuminate\Support\Facades\Route;
 
@@ -49,6 +50,10 @@ Route::middleware('auth')->group(function () {
     Route::post('/rimborsi/nuovo/crea', [DocumentoController::class, 'creaRimborso'])->name('documenti.crea-rimborso');
 
     Route::get('/rimborsi/{rimborso}', [RimborsoController::class, 'show'])->whereNumber('rimborso')->name('rimborsi.show');
+
+    Route::get('/rimborsi/{rimborso}/nuova-spesa', [VoceSpesaController::class, 'create'])->whereNumber('rimborso')->name('voci-spesa.scegli-modalita');
+    Route::get('/rimborsi/{rimborso}/nuova-spesa/manuale', [VoceSpesaController::class, 'manualePlaceholder'])->whereNumber('rimborso')->name('voci-spesa.manuale');
+    Route::get('/rimborsi/{rimborso}/nuova-spesa/km', [VoceSpesaController::class, 'kmPlaceholder'])->whereNumber('rimborso')->name('voci-spesa.km');
 
     Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
 });

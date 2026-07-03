@@ -18,6 +18,13 @@
         <p class="text-lg font-semibold text-gray-900">€ {{ number_format($totale, 2, ',', '.') }}</p>
     </div>
 
+    @if ($rimborso->modificabile())
+        <a href="{{ route('voci-spesa.scegli-modalita', $rimborso) }}"
+            class="mt-4 block w-full rounded-lg bg-emerald-600 px-4 py-3 text-center font-medium text-white shadow-sm hover:bg-emerald-700">
+            Aggiungi spesa
+        </a>
+    @endif
+
     <div class="mt-4">
         <h3 class="text-sm font-medium text-gray-700">Voci di spesa</h3>
 

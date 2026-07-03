@@ -54,4 +54,14 @@ class Rimborso extends Model
 
         return sprintf('RIM-%s-%03d', $anno, $ultimoProgressivo + 1);
     }
+
+    /**
+     * Un rimborso è modificabile dal proprietario (aggiunta/rimozione voci,
+     * modifica dati di viaggio, invio) solo negli stati "in_lavorazione" e
+     * "approfondimenti" — le uniche due condizioni non ancora inviate/chiuse.
+     */
+    public function modificabile(): bool
+    {
+        return in_array($this->stato, [StatoRimborso::InLavorazione, StatoRimborso::Approfondimenti], true);
+    }
 }

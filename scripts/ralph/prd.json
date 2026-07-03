@@ -280,8 +280,8 @@
         "Verify in browser using dev-browser skill"
       ],
       "priority": 19,
-      "passes": false,
-      "notes": ""
+      "passes": true,
+      "notes": "Nuovo `App\\Http\\Controllers\\VoceSpesaController` (`create`/`manualePlaceholder`/`kmPlaceholder`) su rotte `GET /rimborsi/{rimborso}/nuova-spesa{,/manuale,/km}`, tutte guardate dallo stesso metodo privato `autorizza()`: 403 se il rimborso non appartiene all'utente corrente, 404 se non è `modificabile()`. Nuovo helper riusabile `Rimborso::modificabile(): bool` (true solo per `in_lavorazione`/`approfondimenti`) estratto anche nel guard esistente di `DocumentoController::create()` (US-017, il gancio `?rimborso={id}`) per avere una sola fonte di verità sulla regola 'quando un rimborso è modificabile' invece di duplicarla. Vista `voci-spesa/scegli-modalita.blade.php` con le 3 opzioni: 'Da documento' collega al wizard già esistente (`documenti.create` con `?rimborso={id}`, gancio pronto da US-017), 'Manuale' e 'Chilometrico' portano a una vista placeholder condivisa (`voci-spesa/placeholder.blade.php`) che rimanda rispettivamente a US-021/US-022 (stesso pattern 'costruisci ora la destinazione' già usato per le viste placeholder di US-014/017). Aggiunto anche il pulsante 'Aggiungi spesa' nel Dettaglio rimborso (`rimborsi/show.blade.php`), visibile solo se `$rimborso->modificabile()`. Verificato end-to-end in Docker (skill verify): u1@caimilano.it vede il pulsante e le 3 opzioni sul suo rimborso in_lavorazione, i due placeholder rispondono 200 con i riferimenti a US-021/US-022, un rimborso inviata nasconde il pulsante e risponde 404 sulla scelta modalità, u2@caimilano.it (altro utente) riceve 403, il link 'Da documento' porta correttamente al source-picker con il contesto rimborso attivo. 125/125 test."
     },
     {
       "id": "US-020",
