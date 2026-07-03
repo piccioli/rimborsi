@@ -1,0 +1,76 @@
+# App Gestione Rimborsi — Montagna Servizi
+
+App web mobile-first per la gestione dei rimborsi spese dei volontari Montagna Servizi/CAI: creazione rimborso da documenti con estrazione AI (Claude API), workflow di approvazione a stati su 4 ruoli (Utente, Responsabile, Tesoriere, Admin), notifiche email automatiche ed export Excel sul modello ufficiale SOSEC.
+
+Stack: Laravel 13 (`^10.0`+) con Filament v3 per il back-office Admin, MySQL/MariaDB, ambiente interamente dockerizzato.
+
+Il PRD completo si trova in `tasks/prd-app-gestione-rimborsi.md`.
+
+## Requisiti
+
+- Docker e Docker Compose
+- Nessun requisito PHP/Composer/Node sull'host: tutto gira nei container
+
+## Avvio ambiente locale
+
+1. Copia il file di configurazione:
+
+   ```bash
+   cp .env.example .env
+   ```
+
+2. Avvia lo stack (app Laravel, MySQL/MariaDB, Mailpit):
+
+   ```bash
+   docker compose up -d --build
+   ```
+
+   Al primo avvio l'immagine `app` installa le dipendenze Composer, il container attende che il database sia pronto ed esegue automaticamente le migrazioni (`docker/entrypoint.sh`).
+
+3. Servizi disponibili:
+
+   | Servizio        | URL/porta locale                     |
+   |-----------------|---------------------------------------|
+   | App Laravel     | http://localhost:8000                 |
+   | Mailpit (UI)    | http://localhost:8025                 |
+   | MySQL/MariaDB   | localhost:3306 (utente/pw in `.env`)  |
+
+4. Comandi Artisan/Composer si eseguono dentro il container `app`:
+
+   ```bash
+   docker compose exec app php artisan migrate:fresh --seed
+   docker compose exec app composer require <pacchetto>
+   ```
+
+5. Per fermare lo stack:
+
+   ```bash
+   docker compose down
+   ```
+
+   I dati di MySQL persistono nel volume `db_data`; per ripartire da zero: `docker compose down -v`.
+
+## Variabili di configurazione (`.env`)
+
+Tutte le variabili di ambiente (database, mail, tariffa chilometrica, porte esposte) sono esternalizzate in `.env` (vedi `.env.example`), niente è hardcoded nel codice o nell'immagine Docker:
+
+- `DB_*`: connessione MySQL/MariaDB (host `db` all'interno dello stack Docker)
+- `MAIL_*`: instradamento email, di default verso Mailpit (`mailpit:1025`) in Locale/DEV/UAT; in PROD va configurato SMTP Gmail (vedi US-005)
+- `RIMBORSI_TARIFFA_KM_DEFAULT`: valore di bootstrap della tariffa €/km (default 0,42), aggiornabile da un admin via Filament (US-008)
+- `RIMBORSI_UPLOAD_MAX_MB`: dimensione massima dei documenti di spesa caricabili
+- `APP_PORT`, `DB_FORWARD_PORT`, `MAILPIT_UI_PORT`, `MAILPIT_SMTP_PORT`: porte esposte sull'host dallo stack Docker locale
+
+## Ambienti e branch
+
+- `main`: produzione (`rimborsi.montagneservizi.com`)
+- `uat`: collaudo (`rimborsi-uat.montagneservizi.com`)
+- `dev`: sviluppo condiviso (`rimborsi-dev.montagneservizi.com`)
+- Flusso di merge: `dev` → `uat` → `main`, nessun merge diretto in `main`
+
+## Struttura del repository
+
+- `app/`, `routes/`, `resources/`, `database/`, `config/`: applicazione Laravel
+- `docker/`: script di avvio container (`entrypoint.sh`)
+- `docs/`: materiale di partenza (nota strategica, design handoff, modello Excel ufficiale SOSEC)
+- `tasks/`: PRD del progetto
+- `scripts/ralph/`: agente autonomo di sviluppo (PRD in formato JSON, log di avanzamento)
