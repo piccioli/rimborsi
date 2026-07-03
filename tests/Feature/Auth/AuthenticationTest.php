@@ -138,4 +138,19 @@ class AuthenticationTest extends TestCase
         $this->actingAs($user)->get(route('approvazioni.index'))->assertForbidden();
         $this->actingAs($user)->get(route('pagamenti.index'))->assertForbidden();
     }
+
+    public function test_an_authenticated_user_can_logout(): void
+    {
+        $user = User::factory()->utente()->create();
+
+        $response = $this->actingAs($user)->post(route('logout'));
+
+        $this->assertGuest();
+        $response->assertRedirect(route('login'));
+    }
+
+    public function test_a_guest_cannot_logout(): void
+    {
+        $this->post(route('logout'))->assertRedirect(route('login'));
+    }
 }

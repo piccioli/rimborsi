@@ -35,7 +35,8 @@ class ProfiloTest extends TestCase
             ->assertSee('RSSMRA80A01H501U')
             ->assertSee('333123456')
             ->assertSee('Banca Esempio')
-            ->assertSee('DE89370400440532013000');
+            ->assertSee('DE89370400440532013000')
+            ->assertSee('Esci');
     }
 
     public function test_user_can_update_telefono_istituto_bancario_and_iban(): void

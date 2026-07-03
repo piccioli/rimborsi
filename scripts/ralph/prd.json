@@ -173,8 +173,8 @@
         "Verify in browser using dev-browser skill"
       ],
       "priority": 12,
-      "passes": false,
-      "notes": ""
+      "passes": true,
+      "notes": "Route POST /logout (nome logout) nel gruppo middleware auth esistente in routes/web.php; nuovo metodo destroy(Request) su App\\Http\\Controllers\\Auth\\AuthenticatedSessionController (Auth::guard('web')->logout() + session()->invalidate() + regenerateToken(), redirect verso login) - stesso controller gia usato da create()/store() per il login (US-009), nessun controller nuovo. Pulsante \"Esci\" (form POST con @csrf) aggiunto in fondo a resources/views/profilo/edit.blade.php come richiesto dall AC (non nell header di <x-app-layout>, per restare aderente alla acceptance criteria che lo vuole specificamente nella pagina Profilo). Test aggiunti in tests/Feature/Auth/AuthenticationTest.php (logout invalida la sessione e redirige a /login; un guest che chiama POST /logout viene rediretto a /login senza errori, dato che la route sta nel gruppo auth) e assertSee('Esci') aggiunto a tests/Feature/ProfiloTest.php. Verificato end-to-end in Docker via curl (login reale, GET /profilo mostra il pulsante Esci, POST /logout redirige a /login, successivo GET /profilo con lo stesso cookie di sessione ririnvia a /login confermando la sessione invalidata)."
     },
     {
       "id": "US-013",

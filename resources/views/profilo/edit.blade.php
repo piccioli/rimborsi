@@ -131,4 +131,13 @@
             </form>
         </details>
     </div>
+
+    <form method="POST" action="{{ route('logout') }}" class="mt-8">
+        @csrf
+
+        <button type="submit"
+            class="w-full rounded-md border border-red-300 px-4 py-2 text-sm font-medium text-red-700 hover:bg-red-50">
+            Esci
+        </button>
+    </form>
 </x-app-layout>

@@ -33,4 +33,6 @@ Route::middleware('auth')->group(function () {
     Route::put('/profilo', [ProfiloController::class, 'update'])->name('profilo.update');
 
     Route::post('/profilo/veicoli', [VeicoloController::class, 'store'])->name('veicoli.store');
+
+    Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
 });
