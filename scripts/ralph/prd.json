@@ -129,8 +129,8 @@
         "Verify in browser using dev-browser skill"
       ],
       "priority": 9,
-      "passes": false,
-      "notes": ""
+      "passes": true,
+      "notes": "Login standard Laravel (guardia rate-limit, sessione rigenerata) con redirect basato sul ruolo via App\\Support\\HomeRedirect + RuoloUtente::homeRouteName(): Utente -> /rimborsi ('I miei rimborsi'), Responsabile -> /approvazioni ('Da approvare'), Tesoriere -> /pagamenti ('In attesa di pagamento'), Admin -> /admin (Filament). Le tre Home sono placeholder (contenuto reale nelle story US-027/028/029), protette da un controllo di ruolo che risponde 403 se un utente prova la Home di un altro ruolo. Reset password con il flusso standard Laravel (token, Password::sendResetLink/reset) ma email brandizzata via ResetPassword::toMailUsing() + nuova App\\Mail\\ResetPasswordMail (stesso schema di EsempioLayoutMail/US-004). Verificato end-to-end in Docker+Mailpit: login con le 4 credenziali seed reali (redirect corretti), messaggio di errore generico identico per email inesistente/password errata/utente disattivato, rate limiting dopo 5 tentativi, intero flusso reset password (email ricevuta in Mailpit con branding corretto, link di reset funzionante, nuova password utilizzabile per login)."
     },
     {
       "id": "US-010",

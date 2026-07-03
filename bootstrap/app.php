@@ -1,5 +1,6 @@
 <?php
 
+use App\Support\HomeRedirect;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -12,7 +13,11 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        // Ospiti non autenticati che finiscono su una rotta 'auth' -> /login;
+        // utenti già autenticati che rivisitano una rotta 'guest' (es. /login)
+        // -> la loro Home in base al ruolo (US-009).
+        $middleware->redirectGuestsTo('/login');
+        $middleware->redirectUsersTo(fn (Request $request) => HomeRedirect::path($request->user()));
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(
