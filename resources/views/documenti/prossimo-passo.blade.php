@@ -1,8 +1,17 @@
 <x-app-layout title="Nuovo rimborso">
     @if ($aggiuntaARimborsoEsistente)
-        <div class="rounded-lg border border-gray-200 bg-white p-4 text-sm text-gray-700">
-            <p>Dati confermati. L'aggiunta della voce al rimborso esistente sarà completata da una prossima iterazione (US-020).</p>
-        </div>
+        <form method="POST" action="{{ route('documenti.aggiungi-spesa') }}" class="space-y-4">
+            @csrf
+
+            <div class="rounded-lg border border-gray-200 bg-white p-4 text-sm text-gray-700">
+                <p>Dati confermati. Aggiungi questa spesa al rimborso esistente.</p>
+            </div>
+
+            <button type="submit"
+                class="block w-full rounded-lg bg-emerald-600 px-4 py-3 text-center font-medium text-white shadow-sm hover:bg-emerald-700">
+                Aggiungi al rimborso
+            </button>
+        </form>
     @else
         <form method="POST" action="{{ route('documenti.crea-rimborso') }}" class="space-y-4">
             @csrf

@@ -651,4 +651,94 @@ class DocumentoTest extends TestCase
         $this->assertEquals(0, $voce->importo);
         $this->assertSame('Spesa da documento', $voce->descrizione);
     }
+
+    public function test_aggiungi_spesa_without_a_confirmed_extraction_redirects_to_the_picker(): void
+    {
+        $user = User::factory()->create();
+
+        $this->actingAs($user)->post(route('documenti.aggiungi-spesa'))
+            ->assertRedirect(route('documenti.create'));
+    }
+
+    public function test_aggiungi_spesa_is_forbidden_when_creating_a_new_rimborso(): void
+    {
+        Storage::fake('local');
+        $user = User::factory()->create();
+        $file = UploadedFile::fake()->image('ricevuta.jpg');
+
+        $this->actingAs($user)->post('/rimborsi/nuovo', ['documento' => $file]);
+        $this->actingAs($user)->post(route('documenti.analisi.esegui'));
+        $this->actingAs($user)->post(route('documenti.revisione.conferma'), []);
+
+        $this->actingAs($user)->post(route('documenti.aggiungi-spesa'))
+            ->assertNotFound();
+    }
+
+    public function test_aggiungi_spesa_adds_the_voce_to_the_existing_rimborso_and_redirects_to_the_detail_screen(): void
+    {
+        Storage::fake('local');
+        $user = User::factory()->create();
+        $rimborso = Rimborso::factory()->for($user)->create();
+        $file = UploadedFile::fake()->image('ricevuta.jpg');
+
+        $this->mock(ClienteEstrazioneDocumenti::class, function ($mock) {
+            $mock->shouldReceive('estrai')->once()->andReturn([
+                'categoria' => 'vitto',
+                'tipo_documento' => 'Scontrino ristorante',
+                'importo' => 18.4,
+                'data' => '2026-03-12',
+                'localita_partenza' => null,
+                'localita_arrivo' => null,
+                'affidabilita' => 0.8,
+            ]);
+        });
+
+        $this->actingAs($user)->get(route('documenti.create', ['rimborso' => $rimborso->id]));
+        $this->actingAs($user)->post('/rimborsi/nuovo', ['documento' => $file]);
+        $percorsoTemporaneo = session('documento_wizard')['path'];
+        $this->actingAs($user)->post(route('documenti.analisi.esegui'));
+        $this->actingAs($user)->post(route('documenti.revisione.conferma'), [
+            'categoria' => 'vitto',
+            'data' => '2026-03-12',
+            'importo' => 18.4,
+        ]);
+
+        $response = $this->actingAs($user)->post(route('documenti.aggiungi-spesa'));
+
+        $response->assertRedirect(route('rimborsi.show', $rimborso));
+        $response->assertSessionHas('status', 'Spesa aggiunta al rimborso');
+
+        $this->assertSame(1, $rimborso->vociSpesa()->count());
+        $voce = $rimborso->vociSpesa()->sole();
+        $this->assertSame('vitto', $voce->categoria->value);
+        $this->assertSame(OrigineSpesa::Ai, $voce->origine);
+        $this->assertSame('Scontrino ristorante', $voce->descrizione);
+        $this->assertEquals(18.4, $voce->importo);
+        $this->assertSame(80, $voce->affidabilita);
+        $this->assertNotSame($percorsoTemporaneo, $voce->giustificativo_path);
+
+        Storage::disk('local')->assertMissing($percorsoTemporaneo);
+        Storage::disk('local')->assertExists($voce->giustificativo_path);
+
+        $this->assertNull(session('documento_wizard'));
+        $this->assertNull(session('documento_wizard_estrazione'));
+        $this->assertNull(session('documento_wizard_rimborso_id'));
+    }
+
+    public function test_aggiungi_spesa_is_forbidden_for_a_rimborso_owned_by_another_user(): void
+    {
+        Storage::fake('local');
+        $owner = User::factory()->create();
+        $altroUtente = User::factory()->create();
+        $rimborso = Rimborso::factory()->for($owner)->create();
+        $file = UploadedFile::fake()->image('ricevuta.jpg');
+
+        $this->actingAs($owner)->get(route('documenti.create', ['rimborso' => $rimborso->id]));
+        $this->actingAs($owner)->post('/rimborsi/nuovo', ['documento' => $file]);
+        $this->actingAs($owner)->post(route('documenti.analisi.esegui'));
+        $this->actingAs($owner)->post(route('documenti.revisione.conferma'), []);
+
+        $this->actingAs($altroUtente)->post(route('documenti.aggiungi-spesa'))
+            ->assertForbidden();
+    }
 }

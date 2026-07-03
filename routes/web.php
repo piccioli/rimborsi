@@ -48,6 +48,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/rimborsi/nuovo/revisione', [DocumentoController::class, 'confermaRevisione'])->name('documenti.revisione.conferma');
     Route::get('/rimborsi/nuovo/prossimo-passo', [DocumentoController::class, 'prossimoPasso'])->name('documenti.prossimo-passo');
     Route::post('/rimborsi/nuovo/crea', [DocumentoController::class, 'creaRimborso'])->name('documenti.crea-rimborso');
+    Route::post('/rimborsi/nuovo/aggiungi-spesa', [DocumentoController::class, 'aggiungiSpesa'])->name('documenti.aggiungi-spesa');
 
     Route::get('/rimborsi/{rimborso}', [RimborsoController::class, 'show'])->whereNumber('rimborso')->name('rimborsi.show');
 

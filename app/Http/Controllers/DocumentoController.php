@@ -20,12 +20,11 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
  * Acquisizione di un documento di spesa (US-013/014/016/017): source picker
  * -> upload -> schermata di conferma -> analisi AI -> revisione dati
  * estratti -> conferma. Se la sessione contiene un `rimborso_id` (impostato
- * visitando il picker con `?rimborso={id}`) il flusso serve ad aggiungere
- * una spesa a un rimborso esistente (US-019/020, non ancora implementato);
- * altrimenti l'ultimo passo (US-018) crea il Rimborso e la sua prima
- * VoceSpesa a partire dai dati confermati in sessione. Fino a quel momento
- * il documento caricato e il risultato dell'estrazione AI restano in
- * sessione, non in DB.
+ * visitando il picker con `?rimborso={id}`) l'ultimo passo (US-020)
+ * aggiunge la voce di spesa al rimborso esistente; altrimenti l'ultimo
+ * passo (US-018) crea il Rimborso e la sua prima VoceSpesa a partire dai
+ * dati confermati in sessione. Fino a quel momento il documento caricato e
+ * il risultato dell'estrazione AI restano in sessione, non in DB.
  */
 class DocumentoController extends Controller
 {
@@ -249,7 +248,55 @@ class DocumentoController extends Controller
             'data_rientro' => $estrazione['data'] ?? null,
         ]);
 
-        $rimborso->vociSpesa()->create([
+        $rimborso->vociSpesa()->create(array_merge(
+            $this->voceSpesaAttributes($estrazione),
+            ['giustificativo_path' => $this->spostaGiustificativo($documento['path'], $rimborso->id)],
+        ));
+
+        $request->session()->forget([self::SESSION_KEY, self::SESSION_KEY_ESTRAZIONE, self::SESSION_KEY_RIMBORSO_ID]);
+
+        return redirect()->route('rimborsi.show', $rimborso)->with('status', 'Rimborso creato');
+    }
+
+    /**
+     * Aggiunge la voce di spesa acquisita a un rimborso esistente
+     * (US-020): riusa lo stesso wizard di acquisizione documento+AI di
+     * US-013/014/016/017, ma senza chiedere il "motivo" (già presente sul
+     * rimborso) e senza creare un nuovo Rimborso.
+     */
+    public function aggiungiSpesa(Request $request): RedirectResponse
+    {
+        if (! $request->session()->has(self::SESSION_KEY) || ! $request->session()->has(self::SESSION_KEY_ESTRAZIONE)) {
+            return redirect()->route('documenti.create');
+        }
+
+        abort_unless($request->session()->has(self::SESSION_KEY_RIMBORSO_ID), 404);
+
+        $rimborso = Rimborso::findOrFail($request->session()->get(self::SESSION_KEY_RIMBORSO_ID));
+
+        abort_unless($rimborso->user_id === $request->user()->id, 403);
+        abort_unless($rimborso->modificabile(), 404);
+
+        $documento = $request->session()->get(self::SESSION_KEY);
+        $estrazione = $request->session()->get(self::SESSION_KEY_ESTRAZIONE);
+
+        $rimborso->vociSpesa()->create(array_merge(
+            $this->voceSpesaAttributes($estrazione),
+            ['giustificativo_path' => $this->spostaGiustificativo($documento['path'], $rimborso->id)],
+        ));
+
+        $request->session()->forget([self::SESSION_KEY, self::SESSION_KEY_ESTRAZIONE, self::SESSION_KEY_RIMBORSO_ID]);
+
+        return redirect()->route('rimborsi.show', $rimborso)->with('status', 'Spesa aggiunta al rimborso');
+    }
+
+    /**
+     * @param  array{categoria: ?string, tipo_documento: ?string, importo: ?float, data: ?string, localita_partenza: ?string, localita_arrivo: ?string, affidabilita: ?float}  $estrazione
+     * @return array<string, mixed>
+     */
+    private function voceSpesaAttributes(array $estrazione): array
+    {
+        return [
             'categoria' => CategoriaSpesa::from($estrazione['categoria'] ?? CategoriaSpesa::Viaggio->value),
             'origine' => OrigineSpesa::Ai,
             'descrizione' => $estrazione['tipo_documento'] ?? 'Spesa da documento',
@@ -258,13 +305,8 @@ class DocumentoController extends Controller
             'tipo_documento' => $estrazione['tipo_documento'] ?? null,
             'localita_partenza' => $estrazione['localita_partenza'] ?? null,
             'localita_arrivo' => $estrazione['localita_arrivo'] ?? null,
-            'giustificativo_path' => $this->spostaGiustificativo($documento['path'], $rimborso->id),
             'affidabilita' => $estrazione['affidabilita'] !== null ? (int) round($estrazione['affidabilita'] * 100) : null,
-        ]);
-
-        $request->session()->forget([self::SESSION_KEY, self::SESSION_KEY_ESTRAZIONE, self::SESSION_KEY_RIMBORSO_ID]);
-
-        return redirect()->route('rimborsi.show', $rimborso)->with('status', 'Rimborso creato');
+        ];
     }
 
     /**
