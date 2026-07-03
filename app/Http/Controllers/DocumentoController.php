@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Enums\CategoriaSpesa;
+use App\Enums\OrigineSpesa;
 use App\Enums\StatoRimborso;
 use App\Models\Rimborso;
 use App\Services\Documenti\EstrazioneDocumentoService;
@@ -20,10 +21,11 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
  * -> upload -> schermata di conferma -> analisi AI -> revisione dati
  * estratti -> conferma. Se la sessione contiene un `rimborso_id` (impostato
  * visitando il picker con `?rimborso={id}`) il flusso serve ad aggiungere
- * una spesa a un rimborso esistente (US-019/020); altrimenti è la prima
- * spesa di un nuovo rimborso, che verrà creato solo in US-018 — fino a quel
- * momento il documento caricato e il risultato dell'estrazione AI sono
- * tenuti in sessione, non in DB.
+ * una spesa a un rimborso esistente (US-019/020, non ancora implementato);
+ * altrimenti l'ultimo passo (US-018) crea il Rimborso e la sua prima
+ * VoceSpesa a partire dai dati confermati in sessione. Fino a quel momento
+ * il documento caricato e il risultato dell'estrazione AI restano in
+ * sessione, non in DB.
  */
 class DocumentoController extends Controller
 {
@@ -205,9 +207,92 @@ class DocumentoController extends Controller
             return redirect()->route('documenti.create');
         }
 
+        $aggiuntaARimborsoEsistente = (bool) $request->session()->get(self::SESSION_KEY_RIMBORSO_ID);
+
         return view('documenti.prossimo-passo', [
-            'aggiuntaARimborsoEsistente' => (bool) $request->session()->get(self::SESSION_KEY_RIMBORSO_ID),
+            'aggiuntaARimborsoEsistente' => $aggiuntaARimborsoEsistente,
+            'motivoProposto' => $aggiuntaARimborsoEsistente
+                ? null
+                : $this->motivoProposto($request->session()->get(self::SESSION_KEY_ESTRAZIONE)),
         ]);
+    }
+
+    /**
+     * Crea il rimborso a partire dalla prima spesa acquisita (US-018): solo
+     * il "motivo" è chiesto esplicitamente all'utente, il resto (riferimento
+     * progressivo, stato, proprietario, gruppo, dati di viaggio e prima
+     * voce di spesa) è derivato dal documento/utente corrente.
+     */
+    public function creaRimborso(Request $request): RedirectResponse
+    {
+        if (! $request->session()->has(self::SESSION_KEY) || ! $request->session()->has(self::SESSION_KEY_ESTRAZIONE)) {
+            return redirect()->route('documenti.create');
+        }
+
+        abort_if($request->session()->has(self::SESSION_KEY_RIMBORSO_ID), 404);
+
+        $data = $request->validate([
+            'motivo' => ['required', 'string', 'max:255'],
+        ]);
+
+        $documento = $request->session()->get(self::SESSION_KEY);
+        $estrazione = $request->session()->get(self::SESSION_KEY_ESTRAZIONE);
+        $user = $request->user();
+
+        $rimborso = Rimborso::create([
+            'riferimento' => Rimborso::prossimoRiferimento(),
+            'motivo' => $data['motivo'],
+            'stato' => StatoRimborso::InLavorazione,
+            'user_id' => $user->id,
+            'gruppo_id' => $user->gruppo_id,
+            'localita' => $estrazione['localita_arrivo'] ?? $estrazione['localita_partenza'] ?? null,
+            'data_partenza' => $estrazione['data'] ?? null,
+            'data_rientro' => $estrazione['data'] ?? null,
+        ]);
+
+        $rimborso->vociSpesa()->create([
+            'categoria' => CategoriaSpesa::from($estrazione['categoria'] ?? CategoriaSpesa::Viaggio->value),
+            'origine' => OrigineSpesa::Ai,
+            'descrizione' => $estrazione['tipo_documento'] ?? 'Spesa da documento',
+            'data' => $estrazione['data'] ?? now()->toDateString(),
+            'importo' => $estrazione['importo'] ?? 0,
+            'tipo_documento' => $estrazione['tipo_documento'] ?? null,
+            'localita_partenza' => $estrazione['localita_partenza'] ?? null,
+            'localita_arrivo' => $estrazione['localita_arrivo'] ?? null,
+            'giustificativo_path' => $this->spostaGiustificativo($documento['path'], $rimborso->id),
+            'affidabilita' => $estrazione['affidabilita'] !== null ? (int) round($estrazione['affidabilita'] * 100) : null,
+        ]);
+
+        $request->session()->forget([self::SESSION_KEY, self::SESSION_KEY_ESTRAZIONE, self::SESSION_KEY_RIMBORSO_ID]);
+
+        return redirect()->route('rimborsi.show', $rimborso)->with('status', 'Rimborso creato');
+    }
+
+    /**
+     * Sposta il giustificativo dallo storage temporaneo (`documenti-temp/`,
+     * per-utente) a una posizione permanente legata al rimborso appena
+     * creato — il file temporaneo non deve sopravvivere oltre la sessione
+     * di acquisizione.
+     */
+    private function spostaGiustificativo(string $pathTemporaneo, int $rimborsoId): string
+    {
+        $nuovoPath = 'giustificativi/'.$rimborsoId.'/'.basename($pathTemporaneo);
+
+        Storage::disk('local')->move($pathTemporaneo, $nuovoPath);
+
+        return $nuovoPath;
+    }
+
+    /**
+     * @param  array{tipo_documento: ?string, localita_arrivo: ?string}  $estrazione
+     */
+    private function motivoProposto(array $estrazione): ?string
+    {
+        if (filled($estrazione['localita_arrivo'] ?? null)) {
+            return 'Trasferta a '.$estrazione['localita_arrivo'];
+        }
+
+        return $estrazione['tipo_documento'] ?? null;
     }
 
     /**

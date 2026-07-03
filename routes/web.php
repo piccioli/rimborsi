@@ -6,6 +6,7 @@ use App\Http\Controllers\Auth\PasswordResetLinkController;
 use App\Http\Controllers\DocumentoController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProfiloController;
+use App\Http\Controllers\RimborsoController;
 use App\Http\Controllers\VeicoloController;
 use App\Support\HomeRedirect;
 use Illuminate\Support\Facades\Route;
@@ -45,6 +46,9 @@ Route::middleware('auth')->group(function () {
     Route::get('/rimborsi/nuovo/revisione', [DocumentoController::class, 'revisione'])->name('documenti.revisione');
     Route::post('/rimborsi/nuovo/revisione', [DocumentoController::class, 'confermaRevisione'])->name('documenti.revisione.conferma');
     Route::get('/rimborsi/nuovo/prossimo-passo', [DocumentoController::class, 'prossimoPasso'])->name('documenti.prossimo-passo');
+    Route::post('/rimborsi/nuovo/crea', [DocumentoController::class, 'creaRimborso'])->name('documenti.crea-rimborso');
+
+    Route::get('/rimborsi/{rimborso}', [RimborsoController::class, 'show'])->whereNumber('rimborso')->name('rimborsi.show');
 
     Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
 });

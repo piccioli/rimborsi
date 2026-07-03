@@ -2,6 +2,8 @@
 
 namespace Tests\Feature;
 
+use App\Enums\OrigineSpesa;
+use App\Enums\StatoRimborso;
 use App\Models\Rimborso;
 use App\Models\User;
 use App\Services\Documenti\Contracts\ClienteEstrazioneDocumenti;
@@ -488,5 +490,165 @@ class DocumentoTest extends TestCase
         $this->actingAs($user)->get(route('documenti.prossimo-passo'))
             ->assertSuccessful()
             ->assertSee('rimborso esistente');
+    }
+
+    public function test_prossimo_passo_screen_shows_a_motivo_field_proposed_from_the_extracted_destination(): void
+    {
+        Storage::fake('local');
+        $user = User::factory()->create();
+        $file = UploadedFile::fake()->image('ricevuta.jpg');
+
+        $this->mock(ClienteEstrazioneDocumenti::class, function ($mock) {
+            $mock->shouldReceive('estrai')->once()->andReturn([
+                'categoria' => 'viaggio',
+                'tipo_documento' => 'treno',
+                'importo' => 45.5,
+                'data' => '2026-03-10',
+                'localita_partenza' => 'Milano',
+                'localita_arrivo' => 'Torino',
+                'affidabilita' => 0.92,
+            ]);
+        });
+
+        $this->actingAs($user)->post('/rimborsi/nuovo', ['documento' => $file]);
+        $this->actingAs($user)->post(route('documenti.analisi.esegui'));
+        $this->actingAs($user)->post(route('documenti.revisione.conferma'), [
+            'categoria' => 'viaggio',
+            'data' => '2026-03-10',
+            'importo' => 45.5,
+            'localita_partenza' => 'Milano',
+            'localita_arrivo' => 'Torino',
+        ]);
+
+        $this->actingAs($user)->get(route('documenti.prossimo-passo'))
+            ->assertSuccessful()
+            ->assertSee('Motivo del rimborso')
+            ->assertSee('Trasferta a Torino', false);
+    }
+
+    public function test_creating_a_rimborso_without_a_confirmed_extraction_redirects_to_the_picker(): void
+    {
+        $user = User::factory()->create();
+
+        $this->actingAs($user)->post(route('documenti.crea-rimborso'), ['motivo' => 'Corso di soccorso'])
+            ->assertRedirect(route('documenti.create'));
+    }
+
+    public function test_creating_a_rimborso_requires_a_motivo(): void
+    {
+        Storage::fake('local');
+        $user = User::factory()->create();
+        $file = UploadedFile::fake()->image('ricevuta.jpg');
+
+        $this->actingAs($user)->post('/rimborsi/nuovo', ['documento' => $file]);
+        $this->actingAs($user)->post(route('documenti.analisi.esegui'));
+        $this->actingAs($user)->post(route('documenti.revisione.conferma'), []);
+
+        $this->actingAs($user)->post(route('documenti.crea-rimborso'), [])
+            ->assertSessionHasErrors('motivo');
+
+        $this->assertSame(0, Rimborso::count());
+    }
+
+    public function test_creating_a_rimborso_is_forbidden_when_adding_to_an_existing_rimborso(): void
+    {
+        Storage::fake('local');
+        $user = User::factory()->create();
+        $rimborsoEsistente = Rimborso::factory()->for($user)->create();
+        $file = UploadedFile::fake()->image('ricevuta.jpg');
+
+        $this->actingAs($user)->get(route('documenti.create', ['rimborso' => $rimborsoEsistente->id]));
+        $this->actingAs($user)->post('/rimborsi/nuovo', ['documento' => $file]);
+        $this->actingAs($user)->post(route('documenti.analisi.esegui'));
+        $this->actingAs($user)->post(route('documenti.revisione.conferma'), []);
+
+        $this->actingAs($user)->post(route('documenti.crea-rimborso'), ['motivo' => 'Corso di soccorso'])
+            ->assertNotFound();
+    }
+
+    public function test_creating_a_rimborso_persists_it_with_its_first_voce_and_redirects_to_the_detail_screen(): void
+    {
+        Storage::fake('local');
+        $user = User::factory()->create();
+        $file = UploadedFile::fake()->image('ricevuta.jpg');
+
+        $this->mock(ClienteEstrazioneDocumenti::class, function ($mock) {
+            $mock->shouldReceive('estrai')->once()->andReturn([
+                'categoria' => 'viaggio',
+                'tipo_documento' => 'Biglietto treno',
+                'importo' => 45.5,
+                'data' => '2026-03-10',
+                'localita_partenza' => 'Milano',
+                'localita_arrivo' => 'Torino',
+                'affidabilita' => 0.92,
+            ]);
+        });
+
+        $this->actingAs($user)->post('/rimborsi/nuovo', ['documento' => $file]);
+        $percorsoTemporaneo = session('documento_wizard')['path'];
+        $this->actingAs($user)->post(route('documenti.analisi.esegui'));
+        $this->actingAs($user)->post(route('documenti.revisione.conferma'), [
+            'categoria' => 'viaggio',
+            'data' => '2026-03-10',
+            'importo' => 45.5,
+            'localita_partenza' => 'Milano',
+            'localita_arrivo' => 'Torino',
+        ]);
+
+        $response = $this->actingAs($user)->post(route('documenti.crea-rimborso'), [
+            'motivo' => 'Corso di soccorso alpino',
+        ]);
+
+        $this->assertSame(1, Rimborso::count());
+        $rimborso = Rimborso::sole();
+
+        $response->assertRedirect(route('rimborsi.show', $rimborso));
+        $response->assertSessionHas('status', 'Rimborso creato');
+
+        $this->assertSame('Corso di soccorso alpino', $rimborso->motivo);
+        $this->assertSame(StatoRimborso::InLavorazione, $rimborso->stato);
+        $this->assertSame($user->id, $rimborso->user_id);
+        $this->assertSame($user->gruppo_id, $rimborso->gruppo_id);
+        $this->assertSame('Torino', $rimborso->localita);
+        $this->assertStringStartsWith('RIM-', $rimborso->riferimento);
+
+        $this->assertSame(1, $rimborso->vociSpesa()->count());
+        $voce = $rimborso->vociSpesa()->sole();
+        $this->assertSame('viaggio', $voce->categoria->value);
+        $this->assertSame(OrigineSpesa::Ai, $voce->origine);
+        $this->assertSame('Biglietto treno', $voce->descrizione);
+        $this->assertEquals(45.5, $voce->importo);
+        $this->assertSame(92, $voce->affidabilita);
+        $this->assertNotSame($percorsoTemporaneo, $voce->giustificativo_path);
+
+        Storage::disk('local')->assertMissing($percorsoTemporaneo);
+        Storage::disk('local')->assertExists($voce->giustificativo_path);
+
+        $this->assertNull(session('documento_wizard'));
+        $this->assertNull(session('documento_wizard_estrazione'));
+    }
+
+    public function test_creating_a_rimborso_falls_back_to_sensible_defaults_when_extraction_has_no_data(): void
+    {
+        Storage::fake('local');
+        $user = User::factory()->create();
+        $file = UploadedFile::fake()->image('ricevuta.jpg');
+
+        $this->mock(ClienteEstrazioneDocumenti::class, function ($mock) {
+            $mock->shouldReceive('estrai')->once()->andThrow(new \RuntimeException('timeout di rete'));
+        });
+
+        $this->actingAs($user)->post('/rimborsi/nuovo', ['documento' => $file]);
+        $this->actingAs($user)->post(route('documenti.analisi.esegui'));
+        $this->actingAs($user)->post(route('documenti.revisione.conferma'), []);
+
+        $this->actingAs($user)->post(route('documenti.crea-rimborso'), [
+            'motivo' => 'Riunione di coordinamento',
+        ])->assertRedirect(route('rimborsi.show', Rimborso::sole()));
+
+        $voce = Rimborso::sole()->vociSpesa()->sole();
+        $this->assertSame('viaggio', $voce->categoria->value);
+        $this->assertEquals(0, $voce->importo);
+        $this->assertSame('Spesa da documento', $voce->descrizione);
     }
 }
