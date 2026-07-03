@@ -40,4 +40,21 @@ return [
         'logo_url' => env('RIMBORSI_BRAND_LOGO_URL'),
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Instradamento email per ambiente
+    |--------------------------------------------------------------------------
+    |
+    | Host/porta Mailpit usati da App\Support\MailRouter per forzare
+    | l'intercettazione delle email in Locale/DEV/UAT (US-005), a prescindere
+    | da cosa sia configurato in MAIL_HOST/MAIL_USERNAME/MAIL_PASSWORD.
+    | In PROD questi valori non vengono usati: si applica la configurazione
+    | SMTP Gmail definita dalle variabili MAIL_* standard.
+    |
+    */
+    'mail' => [
+        'mailpit_host' => env('MAIL_MAILPIT_HOST', 'mailpit'),
+        'mailpit_port' => (int) env('MAIL_MAILPIT_PORT', 1025),
+    ],
+
 ];

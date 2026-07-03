@@ -55,10 +55,17 @@ Il PRD completo si trova in `tasks/prd-app-gestione-rimborsi.md`.
 Tutte le variabili di ambiente (database, mail, tariffa chilometrica, porte esposte) sono esternalizzate in `.env` (vedi `.env.example`), niente è hardcoded nel codice o nell'immagine Docker:
 
 - `DB_*`: connessione MySQL/MariaDB (host `db` all'interno dello stack Docker)
-- `MAIL_*`: instradamento email, di default verso Mailpit (`mailpit:1025`) in Locale/DEV/UAT; in PROD va configurato SMTP Gmail (vedi US-005)
+- `MAIL_*`: instradamento email verso Mailpit (`mailpit:1025`) in Locale/DEV/UAT; in PROD va configurato SMTP Gmail (vedi sezione "Instradamento email per ambiente")
 - `RIMBORSI_TARIFFA_KM_DEFAULT`: valore di bootstrap della tariffa €/km (default 0,42), aggiornabile da un admin via Filament (US-008)
 - `RIMBORSI_UPLOAD_MAX_MB`: dimensione massima dei documenti di spesa caricabili
 - `APP_PORT`, `DB_FORWARD_PORT`, `MAILPIT_UI_PORT`, `MAILPIT_SMTP_PORT`: porte esposte sull'host dallo stack Docker locale
+
+## Instradamento email per ambiente
+
+`App\Support\MailRouter` (invocato da `AppServiceProvider::boot()`) è l'unico punto del codice che decide dove vengono instradate le email, in base ad `APP_ENV`:
+
+- **Locale, DEV, UAT** (`APP_ENV=local|dev|uat`): il mailer `smtp` viene sempre forzato verso Mailpit (`MAIL_MAILPIT_HOST`/`MAIL_MAILPIT_PORT`, default `mailpit:1025`), azzerando `MAIL_HOST`/`MAIL_USERNAME`/`MAIL_PASSWORD` letti da `.env`. Nessun invio esterno è possibile in questi ambienti anche in caso di errore di configurazione.
+- **PROD** (`APP_ENV=production`): `MailRouter` non interviene, quindi si applicano `MAIL_HOST`/`MAIL_PORT`/`MAIL_USERNAME`/`MAIL_PASSWORD` da `.env`, da valorizzare con l'account Gmail SMTP dedicato (es. `MAIL_HOST=smtp.gmail.com`, `MAIL_PORT=587`, `MAIL_USERNAME=<indirizzo Gmail>`, `MAIL_PASSWORD=<app password Gmail>`).
 
 ## Ambienti e branch
 

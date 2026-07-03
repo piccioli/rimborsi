@@ -72,8 +72,8 @@
         "Typecheck passes"
       ],
       "priority": 5,
-      "passes": false,
-      "notes": ""
+      "passes": true,
+      "notes": "Instradamento centralizzato in App\\Support\\MailRouter, invocato da AppServiceProvider::boot() con l'ambiente corrente (app()->environment()): in local/dev/uat forza sempre il mailer smtp verso Mailpit (config('rimborsi.mail.mailpit_host'/'mailpit_port'), da MAIL_MAILPIT_HOST/MAIL_MAILPIT_PORT, default mailpit:1025), azzerando MAIL_HOST/MAIL_USERNAME/MAIL_PASSWORD; in production non interviene, quindi si applicano i MAIL_* standard (da configurare con SMTP Gmail dedicato). Verificato sia con test automatici (tests/Feature/MailRoutingTest.php) sia manualmente via tinker in locale (APP_ENV=local -> forzato su mailpit:1025) e simulando APP_ENV=production con credenziali Gmail fittizie (non sovrascritte)."
     },
     {
       "id": "US-006",
