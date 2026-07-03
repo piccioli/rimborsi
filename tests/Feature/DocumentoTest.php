@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\User;
+use App\Services\Documenti\Contracts\ClienteEstrazioneDocumenti;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
@@ -195,5 +196,162 @@ class DocumentoTest extends TestCase
         $user = User::factory()->create();
 
         $this->actingAs($user)->get(route('documenti.anteprima'))->assertNotFound();
+    }
+
+    public function test_running_the_extraction_without_a_pending_upload_redirects_to_the_picker(): void
+    {
+        $user = User::factory()->create();
+
+        $this->actingAs($user)->post(route('documenti.analisi.esegui'))
+            ->assertRedirect(route('documenti.create'));
+    }
+
+    public function test_running_the_extraction_redirects_to_the_review_screen(): void
+    {
+        Storage::fake('local');
+        $user = User::factory()->create();
+        $file = UploadedFile::fake()->image('ricevuta.jpg');
+
+        $this->mock(ClienteEstrazioneDocumenti::class, function ($mock) {
+            $mock->shouldReceive('estrai')->once()->andReturn([
+                'categoria' => 'viaggio',
+                'tipo_documento' => 'treno',
+                'importo' => 45.5,
+                'data' => '2026-03-10',
+                'localita_partenza' => 'Milano',
+                'localita_arrivo' => 'Torino',
+                'affidabilita' => 0.92,
+            ]);
+        });
+
+        $this->actingAs($user)->post('/rimborsi/nuovo', ['documento' => $file]);
+
+        $this->actingAs($user)->post(route('documenti.analisi.esegui'))
+            ->assertRedirect(route('documenti.revisione'));
+    }
+
+    public function test_review_screen_without_a_pending_upload_redirects_to_the_picker(): void
+    {
+        $user = User::factory()->create();
+
+        $this->actingAs($user)->get(route('documenti.revisione'))
+            ->assertRedirect(route('documenti.create'));
+    }
+
+    public function test_review_screen_without_a_completed_extraction_redirects_to_the_confirmation_screen(): void
+    {
+        Storage::fake('local');
+        $user = User::factory()->create();
+        $file = UploadedFile::fake()->image('ricevuta.jpg');
+
+        $this->actingAs($user)->post('/rimborsi/nuovo', ['documento' => $file]);
+
+        $this->actingAs($user)->get(route('documenti.revisione'))
+            ->assertRedirect(route('documenti.conferma'));
+    }
+
+    public function test_review_screen_shows_the_extracted_fields_when_reliable(): void
+    {
+        Storage::fake('local');
+        $user = User::factory()->create();
+        $file = UploadedFile::fake()->image('ricevuta.jpg');
+
+        $this->mock(ClienteEstrazioneDocumenti::class, function ($mock) {
+            $mock->shouldReceive('estrai')->once()->andReturn([
+                'categoria' => 'viaggio',
+                'tipo_documento' => 'treno',
+                'importo' => 45.5,
+                'data' => '2026-03-10',
+                'localita_partenza' => 'Milano',
+                'localita_arrivo' => 'Torino',
+                'affidabilita' => 0.92,
+            ]);
+        });
+
+        $this->actingAs($user)->post('/rimborsi/nuovo', ['documento' => $file]);
+        $this->actingAs($user)->post(route('documenti.analisi.esegui'));
+
+        $this->actingAs($user)->get(route('documenti.revisione'))
+            ->assertSuccessful()
+            ->assertSee('Milano')
+            ->assertSee('Torino')
+            ->assertSee('45.5', false)
+            ->assertSee('>AI<', false);
+    }
+
+    public function test_review_screen_shows_empty_fields_when_the_extraction_fails(): void
+    {
+        Storage::fake('local');
+        $user = User::factory()->create();
+        $file = UploadedFile::fake()->image('ricevuta.jpg');
+
+        $this->mock(ClienteEstrazioneDocumenti::class, function ($mock) {
+            $mock->shouldReceive('estrai')->once()->andThrow(new \RuntimeException('timeout di rete'));
+        });
+
+        $this->actingAs($user)->post('/rimborsi/nuovo', ['documento' => $file]);
+        $this->actingAs($user)->post(route('documenti.analisi.esegui'));
+
+        $response = $this->actingAs($user)->get(route('documenti.revisione'))
+            ->assertSuccessful();
+
+        $response->assertDontSee('>AI<', false);
+        $response->assertDontSee('Milano');
+    }
+
+    public function test_review_screen_shows_empty_fields_when_reliability_is_below_the_threshold(): void
+    {
+        Storage::fake('local');
+        $user = User::factory()->create();
+        $file = UploadedFile::fake()->image('ricevuta.jpg');
+
+        $this->mock(ClienteEstrazioneDocumenti::class, function ($mock) {
+            $mock->shouldReceive('estrai')->once()->andReturn([
+                'categoria' => 'viaggio',
+                'tipo_documento' => 'treno',
+                'importo' => 45.5,
+                'data' => '2026-03-10',
+                'localita_partenza' => 'Milano',
+                'localita_arrivo' => 'Torino',
+                'affidabilita' => 0.1,
+            ]);
+        });
+
+        $this->actingAs($user)->post('/rimborsi/nuovo', ['documento' => $file]);
+        $this->actingAs($user)->post(route('documenti.analisi.esegui'));
+
+        $response = $this->actingAs($user)->get(route('documenti.revisione'))
+            ->assertSuccessful();
+
+        $response->assertDontSee('>AI<', false);
+        $response->assertDontSee('Milano');
+    }
+
+    public function test_uploading_a_new_document_clears_a_previous_extraction_result(): void
+    {
+        Storage::fake('local');
+        $user = User::factory()->create();
+        $file = UploadedFile::fake()->image('ricevuta.jpg');
+
+        $this->mock(ClienteEstrazioneDocumenti::class, function ($mock) {
+            $mock->shouldReceive('estrai')->once()->andReturn([
+                'categoria' => 'viaggio',
+                'tipo_documento' => 'treno',
+                'importo' => 45.5,
+                'data' => '2026-03-10',
+                'localita_partenza' => 'Milano',
+                'localita_arrivo' => 'Torino',
+                'affidabilita' => 0.92,
+            ]);
+        });
+
+        $this->actingAs($user)->post('/rimborsi/nuovo', ['documento' => $file]);
+        $this->actingAs($user)->post(route('documenti.analisi.esegui'));
+
+        $altroFile = UploadedFile::fake()->image('altra-ricevuta.jpg');
+        $this->actingAs($user)->post('/rimborsi/nuovo', ['documento' => $altroFile]);
+
+        $this->actingAs($user)->get(route('documenti.revisione'))
+            ->assertRedirect(route('documenti.conferma'));
     }
 }

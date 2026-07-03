@@ -24,6 +24,18 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Affidabilità minima estrazione AI documenti (US-016)
+    |--------------------------------------------------------------------------
+    |
+    | Soglia (0-1) sotto la quale un'estrazione AI riuscita viene comunque
+    | trattata come non attendibile: la schermata di revisione dati mostra i
+    | campi vuoti/editabili invece di precompilarli con un valore incerto.
+    |
+    */
+    'affidabilita_minima' => (float) env('RIMBORSI_AFFIDABILITA_MINIMA', 0.5),
+
+    /*
+    |--------------------------------------------------------------------------
     | Brand Montagna Servizi (header/footer email)
     |--------------------------------------------------------------------------
     |

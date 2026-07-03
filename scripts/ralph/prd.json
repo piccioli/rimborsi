@@ -235,8 +235,8 @@
         "Verify in browser using dev-browser skill"
       ],
       "priority": 16,
-      "passes": false,
-      "notes": ""
+      "passes": true,
+      "notes": "Estesa la schermata placeholder di US-014 (`documenti/analisi.blade.php`) con un feedback di avanzamento statico a 2 step (Classificazione/Estrazione) e un form nascosto auto-sottomesso via `<script>` verso una nuova rotta POST `documenti.analisi.esegui` (`DocumentoController::eseguiAnalisi`): il browser mostra la UI di progresso per tutta la durata della richiesta POST sincrona (nessuna coda/job/websocket nel progetto), che chiama `EstrazioneDocumentoService::estrai()` (US-015) e salva il risultato come array di soli tipi primitivi in una nuova chiave di sessione `documento_wizard_estrazione`, poi redirige a GET `documenti.revisione` (nuova vista `documenti/revisione.blade.php`: anteprima documento, badge 'AI' solo se il risultato è affidabile, campi categoria/data/importo/località come select/input editabili — precompilati o vuoti). Nuova soglia `config('rimborsi.affidabilita_minima')` (`RIMBORSI_AFFIDABILITA_MINIMA`, default 0.5): un'estrazione riuscita ma sotto soglia è trattata come i campi vuoti, stesso trattamento di un'estrazione fallita/eccezione — in nessuno dei due casi il flusso si blocca. `DocumentoController::store()` ora pulisce anche la chiave di sessione dell'estrazione a ogni nuovo upload (cambio documento non deve far sopravvivere un vecchio risultato). La schermata di revisione è volutamente minima (nessun pulsante Continua/Aggiungi, nessun badge per-campo): US-017 la completerà. Verificato end-to-end in Docker: senza ANTHROPIC_API_KEY reale il client Claude fallisce, riproducendo esattamente lo scenario 'estrazione fallita' dell'AC, e la revisione mostra correttamente campi vuoti/editabili senza bloccare il flusso; i rami 'estrazione riuscita affidabile/non affidabile' sono coperti dai 9 nuovi test automatici con `ClienteEstrazioneDocumenti` mockato (99/99 test totali)."
     },
     {
       "id": "US-017",
