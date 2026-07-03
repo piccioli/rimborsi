@@ -113,8 +113,8 @@
         "Typecheck passes"
       ],
       "priority": 8,
-      "passes": false,
-      "notes": ""
+      "passes": true,
+      "notes": "Nuova tabella `impostazioni` (chiave/valore) + modello `App\\Models\\Impostazione` con helper statici `get()/set()/tariffaKm()` (fallback su `config('rimborsi.tariffa_km_default')` = 0.42 se non ancora configurata). Pagina Filament custom `App\\Filament\\Pages\\Impostazioni` (auto-discovered, slug `/admin/impostazioni`, admin-only via il gate panel-wide esistente) con un TextInput numerico per la tariffa €/km; `save()` scrive su `Impostazione::set('tariffa_km', ...)` e mostra una notifica di successo. Le voci di spesa chilometriche già create (US-003 seeder/futuro US-022) salvano un importo fisso calcolato al momento della creazione, quindi cambiare la tariffa non le ricalcola retroattivamente (verificato con test dedicato)."
     },
     {
       "id": "US-009",
