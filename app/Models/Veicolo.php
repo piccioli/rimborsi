@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\Alimentazione;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -13,6 +14,13 @@ class Veicolo extends Model
     use HasFactory;
 
     protected $table = 'veicoli';
+
+    protected function casts(): array
+    {
+        return [
+            'alimentazione' => Alimentazione::class,
+        ];
+    }
 
     public function user(): BelongsTo
     {

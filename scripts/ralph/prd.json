@@ -160,8 +160,8 @@
         "Verify in browser using dev-browser skill"
       ],
       "priority": 11,
-      "passes": false,
-      "notes": ""
+      "passes": true,
+      "notes": "Nuovo `App\\Enums\\Alimentazione` (backed string enum con HasLabel: benzina/diesel/gpl/metano/ibrido/elettrico) + cast su `Veicolo::alimentazione` (colonna gia' esistente dalla migrazione US-003). `App\\Http\\Controllers\\VeicoloController@store` (POST /profilo/veicoli, nome veicoli.store) valida targa/modello/alimentazione (required) e crea il veicolo su `$request->user()->veicoli()`, nessun limite massimo. `ProfiloController@edit` passa i veicoli dell'utente alla vista; `resources/views/profilo/edit.blade.php` mostra l'elenco (targa, modello, alimentazione) e un form 'Aggiungi auto' dentro un <details>/<summary> nativo (nessun Livewire su questa pagina), che si riapre automaticamente in caso di errori di validazione. Scoperto e corretto un bug pre-esistente repo-wide durante la verifica in Docker: APP_LOCALE=it senza alcun file lang/it/*, che mostrava le chiavi di validazione grezze (es. 'validation.required') invece di messaggi leggibili; risolto con `php artisan lang:publish` + nuovi lang/it/{validation,auth,passwords,pagination}.php tradotti, beneficio per tutti i form esistenti e futuri. Verificato end-to-end in Docker: elenco veicoli filtrato per utente, aggiunta con successo, validazione required e enum non valido con messaggi in italiano corretti, nessun limite al numero di veicoli (testato aggiungendo piu' veicoli allo stesso utente)."
     },
     {
       "id": "US-012",

@@ -11,7 +11,10 @@ class ProfiloController extends Controller
 {
     public function edit(Request $request): View
     {
-        return view('profilo.edit', ['user' => $request->user()]);
+        return view('profilo.edit', [
+            'user' => $request->user(),
+            'veicoli' => $request->user()->veicoli()->latest()->get(),
+        ]);
     }
 
     public function update(Request $request): RedirectResponse
