@@ -2,8 +2,11 @@
 
 namespace App\Providers;
 
+use Anthropic\Client as AnthropicClient;
 use App\Mail\ResetPasswordMail;
 use App\Models\User;
+use App\Services\Documenti\ClaudeClienteEstrazioneDocumenti;
+use App\Services\Documenti\Contracts\ClienteEstrazioneDocumenti;
 use App\Support\MailRouter;
 use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Support\ServiceProvider;
@@ -15,7 +18,14 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        // Servizio di estrazione AI dei documenti di spesa (US-015): il
+        // binding sull'interfaccia permette ai test di sostituire il client
+        // Claude reale con un mock, senza toccare EstrazioneDocumentoService.
+        $this->app->bind(ClienteEstrazioneDocumenti::class, function () {
+            $client = new AnthropicClient(apiKey: config('services.anthropic.api_key'));
+
+            return new ClaudeClienteEstrazioneDocumenti($client, config('services.anthropic.model'));
+        });
     }
 
     /**
