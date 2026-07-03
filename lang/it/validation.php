@@ -175,6 +175,10 @@ return [
         'data' => 'data',
         'importo' => 'importo',
         'giustificativo' => 'giustificativo',
+        'veicolo_id' => 'veicolo',
+        'localita_partenza' => 'località di partenza',
+        'localita_arrivo' => 'località di arrivo',
+        'km' => 'distanza percorsa',
     ],
 
 ];

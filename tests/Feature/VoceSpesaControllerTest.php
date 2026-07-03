@@ -5,8 +5,10 @@ namespace Tests\Feature;
 use App\Enums\CategoriaSpesa;
 use App\Enums\OrigineSpesa;
 use App\Enums\StatoRimborso;
+use App\Models\Impostazione;
 use App\Models\Rimborso;
 use App\Models\User;
+use App\Models\Veicolo;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
@@ -214,18 +216,146 @@ class VoceSpesaControllerTest extends TestCase
         ])->assertNotFound();
     }
 
-    public function test_km_placeholder_is_reachable_and_guarded_the_same_way(): void
+    public function test_km_form_is_reachable_and_guarded_the_same_way(): void
+    {
+        $user = User::factory()->create();
+        $veicolo = Veicolo::factory()->for($user)->create(['targa' => 'AB123CD']);
+        $rimborso = Rimborso::factory()->for($user)->create();
+
+        $this->actingAs($user)->get(route('voci-spesa.km', $rimborso))
+            ->assertSuccessful()
+            ->assertSee('AB123CD');
+
+        $rimborso->update(['stato' => StatoRimborso::Approvata]);
+
+        $this->actingAs($user)->get(route('voci-spesa.km', $rimborso))
+            ->assertNotFound();
+
+        $altroUtente = User::factory()->create();
+        $rimborso->update(['stato' => StatoRimborso::InLavorazione]);
+        $this->actingAs($altroUtente)->get(route('voci-spesa.km', $rimborso))
+            ->assertForbidden();
+    }
+
+    public function test_km_form_shows_a_message_when_the_user_has_no_vehicles(): void
     {
         $user = User::factory()->create();
         $rimborso = Rimborso::factory()->for($user)->create();
 
         $this->actingAs($user)->get(route('voci-spesa.km', $rimborso))
             ->assertSuccessful()
-            ->assertSee('US-022', false);
+            ->assertSee('Non hai ancora registrato nessun veicolo');
+    }
 
+    public function test_user_can_add_a_km_expense(): void
+    {
+        $user = User::factory()->create();
+        $veicolo = Veicolo::factory()->for($user)->create(['targa' => 'AB123CD']);
+        $rimborso = Rimborso::factory()->for($user)->create();
+        Impostazione::set('tariffa_km', '0.50');
+
+        $response = $this->actingAs($user)->post(route('voci-spesa.km.store', $rimborso), [
+            'veicolo_id' => $veicolo->id,
+            'localita_partenza' => 'Milano',
+            'localita_arrivo' => 'Bergamo',
+            'km' => '100',
+        ]);
+
+        $response->assertRedirect(route('rimborsi.show', $rimborso));
+        $response->assertSessionHas('status', 'Spesa aggiunta al rimborso');
+
+        $this->assertDatabaseHas('voci_spesa', [
+            'rimborso_id' => $rimborso->id,
+            'categoria' => CategoriaSpesa::Viaggio->value,
+            'origine' => OrigineSpesa::Km->value,
+            'descrizione' => 'Milano → Bergamo (AB123CD)',
+            'localita_partenza' => 'Milano',
+            'localita_arrivo' => 'Bergamo',
+            'veicolo_id' => $veicolo->id,
+            'km' => 100,
+            'importo' => 50,
+        ]);
+    }
+
+    public function test_km_expense_amount_is_recalculated_server_side_regardless_of_client_input(): void
+    {
+        $user = User::factory()->create();
+        $veicolo = Veicolo::factory()->for($user)->create();
+        $rimborso = Rimborso::factory()->for($user)->create();
+        Impostazione::set('tariffa_km', '0.42');
+
+        $this->actingAs($user)->post(route('voci-spesa.km.store', $rimborso), [
+            'veicolo_id' => $veicolo->id,
+            'localita_partenza' => 'Milano',
+            'localita_arrivo' => 'Torino',
+            'km' => '200',
+        ]);
+
+        $voce = $rimborso->vociSpesa()->sole();
+
+        $this->assertEquals(84.0, (float) $voce->importo);
+    }
+
+    public function test_km_expense_requires_distance_within_range(): void
+    {
+        $user = User::factory()->create();
+        $veicolo = Veicolo::factory()->for($user)->create();
+        $rimborso = Rimborso::factory()->for($user)->create();
+
+        $this->actingAs($user)->post(route('voci-spesa.km.store', $rimborso), [
+            'veicolo_id' => $veicolo->id,
+            'localita_partenza' => 'Milano',
+            'localita_arrivo' => 'Torino',
+            'km' => '401',
+        ])->assertSessionHasErrors('km');
+
+        $this->assertDatabaseCount('voci_spesa', 0);
+    }
+
+    public function test_km_expense_cannot_use_a_vehicle_belonging_to_another_user(): void
+    {
+        $user = User::factory()->create();
         $altroUtente = User::factory()->create();
-        $this->actingAs($altroUtente)->get(route('voci-spesa.km', $rimborso))
-            ->assertForbidden();
+        $veicoloAltrui = Veicolo::factory()->for($altroUtente)->create();
+        $rimborso = Rimborso::factory()->for($user)->create();
+
+        $this->actingAs($user)->post(route('voci-spesa.km.store', $rimborso), [
+            'veicolo_id' => $veicoloAltrui->id,
+            'localita_partenza' => 'Milano',
+            'localita_arrivo' => 'Torino',
+            'km' => '50',
+        ])->assertSessionHasErrors('veicolo_id');
+
+        $this->assertDatabaseCount('voci_spesa', 0);
+    }
+
+    public function test_another_user_cannot_store_a_km_expense(): void
+    {
+        $owner = User::factory()->create();
+        $altroUtente = User::factory()->create();
+        $veicolo = Veicolo::factory()->for($altroUtente)->create();
+        $rimborso = Rimborso::factory()->for($owner)->create();
+
+        $this->actingAs($altroUtente)->post(route('voci-spesa.km.store', $rimborso), [
+            'veicolo_id' => $veicolo->id,
+            'localita_partenza' => 'Milano',
+            'localita_arrivo' => 'Torino',
+            'km' => '50',
+        ])->assertForbidden();
+    }
+
+    public function test_km_expense_cannot_be_stored_on_a_non_modificabile_rimborso(): void
+    {
+        $user = User::factory()->create();
+        $veicolo = Veicolo::factory()->for($user)->create();
+        $rimborso = Rimborso::factory()->for($user)->inviata()->create();
+
+        $this->actingAs($user)->post(route('voci-spesa.km.store', $rimborso), [
+            'veicolo_id' => $veicolo->id,
+            'localita_partenza' => 'Milano',
+            'localita_arrivo' => 'Torino',
+            'km' => '50',
+        ])->assertNotFound();
     }
 
     public function test_the_detail_page_shows_the_add_expense_button_only_when_modificabile(): void

@@ -4,9 +4,11 @@ namespace App\Http\Controllers;
 
 use App\Enums\CategoriaSpesa;
 use App\Enums\OrigineSpesa;
+use App\Models\Impostazione;
 use App\Models\Rimborso;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Enum;
 use Illuminate\View\View;
 
@@ -14,9 +16,8 @@ use Illuminate\View\View;
  * Scelta della modalità di aggiunta di una nuova voce di spesa a un
  * rimborso esistente (US-019): Da documento (riusa il wizard di
  * US-013/014/016/017/020 via `documenti.create?rimborso={id}`), Manuale
- * (US-021) e Chilometrico (US-022, per ora placeholder). Disponibile solo
- * al proprietario di un rimborso modificabile — vedi
- * `Rimborso::modificabile()`.
+ * (US-021) e Chilometrico (US-022). Disponibile solo al proprietario di un
+ * rimborso modificabile — vedi `Rimborso::modificabile()`.
  */
 class VoceSpesaController extends Controller
 {
@@ -87,15 +88,50 @@ class VoceSpesaController extends Controller
         return $rimborso->data_rientro?->toDateString() ?? now()->toDateString();
     }
 
-    public function kmPlaceholder(Request $request, Rimborso $rimborso): View
+    public function km(Request $request, Rimborso $rimborso): View
     {
         $this->autorizza($request, $rimborso);
 
-        return view('voci-spesa.placeholder', [
+        return view('voci-spesa.km', [
             'rimborso' => $rimborso,
-            'titolo' => 'Aggiunta spesa chilometrica',
-            'messaggio' => 'Il calcolo del rimborso chilometrico sarà disponibile a breve (US-022).',
+            'veicoli' => $request->user()->veicoli,
+            'tariffaKm' => Impostazione::tariffaKm(),
         ]);
+    }
+
+    /**
+     * Crea la voce di spesa chilometrica (US-022): l'importo è sempre
+     * ricalcolato server-side come km × tariffa corrente (US-008), mai
+     * fidandosi di un valore inviato dal client, e la targa del veicolo
+     * scelto compare nell'etichetta (descrizione) della voce.
+     */
+    public function storeKm(Request $request, Rimborso $rimborso): RedirectResponse
+    {
+        $this->autorizza($request, $rimborso);
+
+        $data = $request->validate([
+            'veicolo_id' => ['required', Rule::exists('veicoli', 'id')->where('user_id', $request->user()->id)],
+            'localita_partenza' => ['required', 'string', 'max:255'],
+            'localita_arrivo' => ['required', 'string', 'max:255'],
+            'km' => ['required', 'integer', 'between:0,400'],
+        ]);
+
+        $veicolo = $request->user()->veicoli()->findOrFail($data['veicolo_id']);
+        $importo = round($data['km'] * Impostazione::tariffaKm(), 2);
+
+        $rimborso->vociSpesa()->create([
+            'categoria' => CategoriaSpesa::Viaggio,
+            'origine' => OrigineSpesa::Km,
+            'descrizione' => "{$data['localita_partenza']} → {$data['localita_arrivo']} ({$veicolo->targa})",
+            'data' => now()->toDateString(),
+            'importo' => $importo,
+            'localita_partenza' => $data['localita_partenza'],
+            'localita_arrivo' => $data['localita_arrivo'],
+            'veicolo_id' => $veicolo->id,
+            'km' => $data['km'],
+        ]);
+
+        return redirect()->route('rimborsi.show', $rimborso)->with('status', 'Spesa aggiunta al rimborso');
     }
 
     private function autorizza(Request $request, Rimborso $rimborso): void
