@@ -40,68 +40,20 @@ class RimborsiDemoSeeder extends Seeder
             'email' => 't@cai.it',
         ]);
 
-        $gruppi = [
-            'Gruppo Como' => 'u@caicomo.it',
-            'Gruppo Lecco' => 'u@cailecco.it',
-            'Gruppo Pisa' => 'u@caipisa.it',
-        ];
-
-        $primoGruppo = true;
-
-        foreach ($gruppi as $nomeGruppo => $emailUtente) {
-            $gruppo = Gruppo::factory()->create(['nome' => $nomeGruppo]);
-
-            if ($primoGruppo) {
-                $responsabile = User::factory()->responsabile()->create([
-                    'gruppo_id' => $gruppo->id,
-                    'email' => 'r@cai.it',
-                ]);
-                $primoGruppo = false;
-            }
-
-            $utente = User::factory()->utente()->create([
-                'gruppo_id' => $gruppo->id,
-                'email' => $emailUtente,
-            ]);
-
-            Veicolo::factory()->for($utente)->create();
-
-            $statiDaCreare = [
-                StatoRimborso::InLavorazione,
-                StatoRimborso::Inviata,
-                StatoRimborso::Approvata,
-                StatoRimborso::Chiusa,
-                StatoRimborso::Approfondimenti,
-            ];
-
-            foreach ($statiDaCreare as $stato) {
-                $rimborso = Rimborso::factory()
-                    ->state(['stato' => $stato->value])
-                    ->when($stato === StatoRimborso::Inviata, fn ($factory) => $factory->inviata())
-                    ->when($stato === StatoRimborso::Approvata, fn ($factory) => $factory->approvata())
-                    ->when($stato === StatoRimborso::Chiusa, fn ($factory) => $factory->chiusa())
-                    ->when($stato === StatoRimborso::Approfondimenti, fn ($factory) => $factory->approfondimenti())
-                    ->for($utente)
-                    ->create(['gruppo_id' => $gruppo->id]);
-
-                VoceSpesa::factory()->for($rimborso)->daAi()->create();
-                VoceSpesa::factory()->for($rimborso)->vitto()->create();
-
-                if ($stato === StatoRimborso::Chiusa) {
-                    $veicolo = $utente->veicoli()->first();
-                    VoceSpesa::factory()->for($rimborso)->km()->create(['veicolo_id' => $veicolo?->id]);
-                }
-            }
-        }
-
         $this->seedUtentiGruppiCaiReali();
     }
 
     /**
-     * Attiva un Responsabile e un Tesoriere di test su una selezione di gruppi CAI reali
-     * (importati da GruppiCaiSeeder): due Sezioni, una Sottosezione (figlia di una delle due
-     * Sezioni), un Gruppo Regionale, un Organo Tecnico Centrale — per verificare manualmente
-     * il funzionamento dell'app sulla gerarchia reale, non solo sui 3 gruppi fittizi sopra.
+     * Attiva Responsabile, Tesoriere e due Utenti (u1/u2) di test su una selezione di gruppi
+     * CAI reali (importati da GruppiCaiSeeder): due Sezioni, una Sottosezione (figlia di una
+     * delle due Sezioni), un Gruppo Regionale, un Organo Tecnico Centrale — per verificare
+     * manualmente il funzionamento dell'app sulla gerarchia reale.
+     *
+     * Il primo Utente (u1) di ciascun gruppo possiede anche un veicolo e un rimborso per
+     * ciascuno stato del workflow (in_lavorazione/inviata/approvata/chiusa/approfondimenti),
+     * per testare il flusso completo di un rimborso — prima questo dato viveva su 3 gruppi
+     * fittizi separati (Como/Lecco/Pisa, ora rimossi), spostato qui per testare lo stesso
+     * flusso direttamente sulla gerarchia CAI reale.
      */
     private function seedUtentiGruppiCaiReali(): void
     {
@@ -118,6 +70,14 @@ class RimborsiDemoSeeder extends Seeder
             ['nome' => 'SOSEC', 'tipo' => TipoGruppo::OrganoTecnicoCentrale, 'slug' => 'caisosec'],
         ];
 
+        $statiDaCreare = [
+            StatoRimborso::InLavorazione,
+            StatoRimborso::Inviata,
+            StatoRimborso::Approvata,
+            StatoRimborso::Chiusa,
+            StatoRimborso::Approfondimenti,
+        ];
+
         foreach ($gruppiTarget as $target) {
             $gruppo = isset($target['codiceCai'])
                 ? Gruppo::where('codice_cai', $target['codiceCai'])->firstOrFail()
@@ -132,6 +92,37 @@ class RimborsiDemoSeeder extends Seeder
                 'gruppo_id' => $gruppo->id,
                 'email' => "t@{$target['slug']}.it",
             ]);
+
+            $u1 = User::factory()->utente()->create([
+                'gruppo_id' => $gruppo->id,
+                'email' => "u1@{$target['slug']}.it",
+            ]);
+
+            User::factory()->utente()->create([
+                'gruppo_id' => $gruppo->id,
+                'email' => "u2@{$target['slug']}.it",
+            ]);
+
+            Veicolo::factory()->for($u1)->create();
+
+            foreach ($statiDaCreare as $stato) {
+                $rimborso = Rimborso::factory()
+                    ->state(['stato' => $stato->value])
+                    ->when($stato === StatoRimborso::Inviata, fn ($factory) => $factory->inviata())
+                    ->when($stato === StatoRimborso::Approvata, fn ($factory) => $factory->approvata())
+                    ->when($stato === StatoRimborso::Chiusa, fn ($factory) => $factory->chiusa())
+                    ->when($stato === StatoRimborso::Approfondimenti, fn ($factory) => $factory->approfondimenti())
+                    ->for($u1)
+                    ->create(['gruppo_id' => $gruppo->id]);
+
+                VoceSpesa::factory()->for($rimborso)->daAi()->create();
+                VoceSpesa::factory()->for($rimborso)->vitto()->create();
+
+                if ($stato === StatoRimborso::Chiusa) {
+                    $veicolo = $u1->veicoli()->first();
+                    VoceSpesa::factory()->for($rimborso)->km()->create(['veicolo_id' => $veicolo?->id]);
+                }
+            }
         }
     }
 }

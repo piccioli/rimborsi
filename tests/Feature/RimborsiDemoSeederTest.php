@@ -48,7 +48,7 @@ class RimborsiDemoSeederTest extends TestCase
         }
     }
 
-    public function test_seeds_a_responsabile_and_a_tesoriere_for_a_selection_of_real_cai_gruppi(): void
+    public function test_seeds_a_responsabile_tesoriere_e_due_utenti_per_ciascun_gruppo_cai_reale_selezionato(): void
     {
         (new RimborsiDemoSeeder)->run();
 
@@ -60,11 +60,31 @@ class RimborsiDemoSeederTest extends TestCase
         foreach (['caimilano', 'caitorino', 'caicassadirisparmio', 'caigrtoscana', 'caisosec'] as $slug) {
             $responsabile = User::where('email', "r@{$slug}.it")->firstOrFail();
             $tesoriere = User::where('email', "t@{$slug}.it")->firstOrFail();
+            $u1 = User::where('email', "u1@{$slug}.it")->firstOrFail();
+            $u2 = User::where('email', "u2@{$slug}.it")->firstOrFail();
 
             $this->assertSame(RuoloUtente::Responsabile, $responsabile->role);
             $this->assertSame(RuoloUtente::Tesoriere, $tesoriere->role);
+            $this->assertSame(RuoloUtente::Utente, $u1->role);
+            $this->assertSame(RuoloUtente::Utente, $u2->role);
             $this->assertNotNull($responsabile->gruppo_id);
             $this->assertSame($responsabile->gruppo_id, $tesoriere->gruppo_id);
+            $this->assertSame($responsabile->gruppo_id, $u1->gruppo_id);
+            $this->assertSame($responsabile->gruppo_id, $u2->gruppo_id);
+            $this->assertGreaterThan(0, $u1->veicoli()->count());
         }
+    }
+
+    public function test_no_longer_seeds_the_fictional_como_lecco_pisa_gruppi(): void
+    {
+        (new RimborsiDemoSeeder)->run();
+
+        $this->assertDatabaseMissing('gruppi', ['nome' => 'Gruppo Como']);
+        $this->assertDatabaseMissing('gruppi', ['nome' => 'Gruppo Lecco']);
+        $this->assertDatabaseMissing('gruppi', ['nome' => 'Gruppo Pisa']);
+        $this->assertDatabaseMissing('users', ['email' => 'u@caicomo.it']);
+        $this->assertDatabaseMissing('users', ['email' => 'u@cailecco.it']);
+        $this->assertDatabaseMissing('users', ['email' => 'u@caipisa.it']);
+        $this->assertDatabaseMissing('users', ['email' => 'r@cai.it']);
     }
 }
