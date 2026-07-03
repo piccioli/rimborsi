@@ -170,6 +170,11 @@ return [
         'email' => 'email',
         'password' => 'password',
         'documento' => 'documento',
+        'categoria' => 'categoria',
+        'descrizione' => 'descrizione',
+        'data' => 'data',
+        'importo' => 'importo',
+        'giustificativo' => 'giustificativo',
     ],
 
 ];

@@ -53,7 +53,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/rimborsi/{rimborso}', [RimborsoController::class, 'show'])->whereNumber('rimborso')->name('rimborsi.show');
 
     Route::get('/rimborsi/{rimborso}/nuova-spesa', [VoceSpesaController::class, 'create'])->whereNumber('rimborso')->name('voci-spesa.scegli-modalita');
-    Route::get('/rimborsi/{rimborso}/nuova-spesa/manuale', [VoceSpesaController::class, 'manualePlaceholder'])->whereNumber('rimborso')->name('voci-spesa.manuale');
+    Route::get('/rimborsi/{rimborso}/nuova-spesa/manuale', [VoceSpesaController::class, 'manuale'])->whereNumber('rimborso')->name('voci-spesa.manuale');
+    Route::post('/rimborsi/{rimborso}/nuova-spesa/manuale', [VoceSpesaController::class, 'storeManuale'])->whereNumber('rimborso')->name('voci-spesa.manuale.store');
     Route::get('/rimborsi/{rimborso}/nuova-spesa/km', [VoceSpesaController::class, 'kmPlaceholder'])->whereNumber('rimborso')->name('voci-spesa.km');
 
     Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
