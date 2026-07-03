@@ -28,35 +28,40 @@ class RimborsiDemoSeeder extends Seeder
         $admin = User::factory()->admin()->create([
             'nome' => 'Anna',
             'cognome' => 'Admin',
-            'email' => 'admin@montagnaservizi.it',
+            'email' => 'a@ms.it',
         ]);
 
         $tesoriere = User::factory()->tesoriere()->create([
             'nome' => 'Tommaso',
             'cognome' => 'Tesoriere',
-            'email' => 'tesoriere@montagnaservizi.it',
+            'email' => 't@cai.it',
         ]);
 
-        foreach (['Gruppo Como', 'Gruppo Lecco', 'Gruppo Sondrio'] as $nomeGruppo) {
+        $gruppi = [
+            'Gruppo Como' => 'u@caicomo.it',
+            'Gruppo Lecco' => 'u@cailecco.it',
+            'Gruppo Pisa' => 'u@caipisa.it',
+        ];
+
+        $primoGruppo = true;
+
+        foreach ($gruppi as $nomeGruppo => $emailUtente) {
             $gruppo = Gruppo::factory()->create(['nome' => $nomeGruppo]);
 
-            $responsabile = User::factory()->responsabile()->create([
+            if ($primoGruppo) {
+                $responsabile = User::factory()->responsabile()->create([
+                    'gruppo_id' => $gruppo->id,
+                    'email' => 'r@cai.it',
+                ]);
+                $primoGruppo = false;
+            }
+
+            $utente = User::factory()->utente()->create([
                 'gruppo_id' => $gruppo->id,
-                'email' => 'responsabile.'.str($nomeGruppo)->slug().'@montagnaservizi.it',
+                'email' => $emailUtente,
             ]);
 
-            $utenti = User::factory()
-                ->utente()
-                ->count(3)
-                ->sequence(fn ($sequence) => [
-                    'gruppo_id' => $gruppo->id,
-                    'email' => 'utente'.($sequence->index + 1).'.'.str($nomeGruppo)->slug().'@montagnaservizi.it',
-                ])
-                ->create();
-
-            foreach ($utenti as $utente) {
-                Veicolo::factory()->for($utente)->create();
-            }
+            Veicolo::factory()->for($utente)->create();
 
             $statiDaCreare = [
                 StatoRimborso::InLavorazione,
@@ -66,23 +71,21 @@ class RimborsiDemoSeeder extends Seeder
                 StatoRimborso::Approfondimenti,
             ];
 
-            foreach ($statiDaCreare as $index => $stato) {
-                $proprietario = $utenti[$index % $utenti->count()];
-
+            foreach ($statiDaCreare as $stato) {
                 $rimborso = Rimborso::factory()
                     ->state(['stato' => $stato->value])
                     ->when($stato === StatoRimborso::Inviata, fn ($factory) => $factory->inviata())
                     ->when($stato === StatoRimborso::Approvata, fn ($factory) => $factory->approvata())
                     ->when($stato === StatoRimborso::Chiusa, fn ($factory) => $factory->chiusa())
                     ->when($stato === StatoRimborso::Approfondimenti, fn ($factory) => $factory->approfondimenti())
-                    ->for($proprietario)
+                    ->for($utente)
                     ->create(['gruppo_id' => $gruppo->id]);
 
                 VoceSpesa::factory()->for($rimborso)->daAi()->create();
                 VoceSpesa::factory()->for($rimborso)->vitto()->create();
 
                 if ($stato === StatoRimborso::Chiusa) {
-                    $veicolo = $proprietario->veicoli()->first();
+                    $veicolo = $utente->veicoli()->first();
                     VoceSpesa::factory()->for($rimborso)->km()->create(['veicolo_id' => $veicolo?->id]);
                 }
             }
