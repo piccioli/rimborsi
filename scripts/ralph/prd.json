@@ -44,8 +44,8 @@
         "Typecheck passes"
       ],
       "priority": 3,
-      "passes": false,
-      "notes": ""
+      "passes": true,
+      "notes": "Introdotto lo schema di dominio necessario (nessuna story precedente lo copriva): tabelle gruppi, veicoli, rimborsi, voci_spesa + estensione users (role, gruppo_id, dati anagrafici) con enum PHP (RuoloUtente, StatoRimborso, CategoriaSpesa, OrigineSpesa) e modelli/factory Eloquent. RimborsiDemoSeeder crea 3 gruppi, utenti nei 4 ruoli, veicoli, e per ogni gruppo un rimborso in ciascuno dei 5 stati con relative voci di spesa (AI/manuale/km). Guardia esplicita: lancia RuntimeException se app()->environment('production'). Verificato end-to-end con `docker compose exec app php artisan migrate:fresh --seed` su MariaDB reale (3 gruppi, 14 utenti nei 4 ruoli, 9 veicoli, 15 rimborsi con tutti i 5 stati rappresentati, 33 voci di spesa, riferimenti RIM-AAAA-NNN progressivi)."
     },
     {
       "id": "US-004",
