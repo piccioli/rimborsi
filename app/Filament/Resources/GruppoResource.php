@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources;
 
+use App\Enums\TipoGruppo;
 use App\Filament\Resources\GruppoResource\Pages;
 use App\Models\Gruppo;
 use Filament\Forms;
@@ -29,6 +30,21 @@ class GruppoResource extends Resource
                 Forms\Components\TextInput::make('nome')
                     ->required()
                     ->maxLength(255),
+                Forms\Components\Select::make('tipo')
+                    ->options(TipoGruppo::class)
+                    ->required(),
+                Forms\Components\TextInput::make('codice_cai')
+                    ->label('Codice CAI')
+                    ->maxLength(255),
+                Forms\Components\TextInput::make('regione')
+                    ->maxLength(255),
+                Forms\Components\TextInput::make('provincia')
+                    ->maxLength(255),
+                Forms\Components\Select::make('gruppo_padre_id')
+                    ->label('Gruppo padre')
+                    ->relationship('padre', 'nome')
+                    ->searchable()
+                    ->preload(),
             ]);
     }
 
@@ -39,6 +55,16 @@ class GruppoResource extends Resource
                 Tables\Columns\TextColumn::make('nome')
                     ->searchable()
                     ->sortable(),
+                Tables\Columns\TextColumn::make('tipo')
+                    ->badge()
+                    ->sortable(),
+                Tables\Columns\TextColumn::make('regione')
+                    ->searchable()
+                    ->sortable()
+                    ->toggleable(),
+                Tables\Columns\TextColumn::make('padre.nome')
+                    ->label('Gruppo padre')
+                    ->toggleable(),
                 Tables\Columns\TextColumn::make('created_at')
                     ->label('Creato il')
                     ->dateTime('d/m/Y H:i')
@@ -46,7 +72,8 @@ class GruppoResource extends Resource
                     ->toggleable(isToggledHiddenByDefault: true),
             ])
             ->filters([
-                //
+                Tables\Filters\SelectFilter::make('tipo')
+                    ->options(TipoGruppo::class),
             ])
             ->actions([
                 Tables\Actions\EditAction::make(),

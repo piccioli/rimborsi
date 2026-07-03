@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Enums\TipoGruppo;
 use App\Models\Gruppo;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
@@ -16,6 +17,11 @@ class GruppoFactory extends Factory
     {
         return [
             'nome' => 'Gruppo '.fake()->unique()->city(),
+            'tipo' => TipoGruppo::Sezione,
+            'codice_cai' => null,
+            'regione' => null,
+            'provincia' => null,
+            'gruppo_padre_id' => null,
         ];
     }
 }

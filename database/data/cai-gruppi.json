@@ -1,0 +1,5374 @@
+{
+    "sezioni": [
+        {
+            "codice": "9234026",
+            "nome": "SEZ. ARSITA",
+            "regione": "ABRUZZO",
+            "provincia": "TE"
+        },
+        {
+            "codice": "9234011",
+            "nome": "SEZ. ATESSA",
+            "regione": "ABRUZZO",
+            "provincia": "CH"
+        },
+        {
+            "codice": "9234013",
+            "nome": "SEZ. AVEZZANO",
+            "regione": "ABRUZZO",
+            "provincia": "AQ"
+        },
+        {
+            "codice": "9234024",
+            "nome": "SEZ. CARSOLI",
+            "regione": "ABRUZZO",
+            "provincia": "AQ"
+        },
+        {
+            "codice": "9234015",
+            "nome": "SEZ. CASTEL DI SANGRO",
+            "regione": "ABRUZZO",
+            "provincia": "AQ"
+        },
+        {
+            "codice": "9234010",
+            "nome": "SEZ. CASTELLI",
+            "regione": "ABRUZZO",
+            "provincia": "TE"
+        },
+        {
+            "codice": "9234001",
+            "nome": "SEZ. CHIETI",
+            "regione": "ABRUZZO",
+            "provincia": "CH"
+        },
+        {
+            "codice": "9234012",
+            "nome": "SEZ. FARA S.MARTINO",
+            "regione": "ABRUZZO",
+            "provincia": "CH"
+        },
+        {
+            "codice": "9234008",
+            "nome": "SEZ. FARINDOLA",
+            "regione": "ABRUZZO",
+            "provincia": "PE"
+        },
+        {
+            "codice": "9234007",
+            "nome": "SEZ. GUARDIAGRELE",
+            "regione": "ABRUZZO",
+            "provincia": "CH"
+        },
+        {
+            "codice": "9234018",
+            "nome": "SEZ. ISOLA DEL GRAN SASSO",
+            "regione": "ABRUZZO",
+            "provincia": "TE"
+        },
+        {
+            "codice": "9234002",
+            "nome": "SEZ. L'AQUILA",
+            "regione": "ABRUZZO",
+            "provincia": "AQ"
+        },
+        {
+            "codice": "9234017",
+            "nome": "SEZ. LANCIANO",
+            "regione": "ABRUZZO",
+            "provincia": "CH"
+        },
+        {
+            "codice": "9234023",
+            "nome": "SEZ. LORETO APRUTINO",
+            "regione": "ABRUZZO",
+            "provincia": "PE"
+        },
+        {
+            "codice": "9234020",
+            "nome": "SEZ. ORTONA",
+            "regione": "ABRUZZO",
+            "provincia": "CH"
+        },
+        {
+            "codice": "9234006",
+            "nome": "SEZ. PENNE",
+            "regione": "ABRUZZO",
+            "provincia": "PE"
+        },
+        {
+            "codice": "9234005",
+            "nome": "SEZ. PESCARA",
+            "regione": "ABRUZZO",
+            "provincia": "PE"
+        },
+        {
+            "codice": "9234016",
+            "nome": "SEZ. POPOLI",
+            "regione": "ABRUZZO",
+            "provincia": "PE"
+        },
+        {
+            "codice": "9234004",
+            "nome": "SEZ. SULMONA",
+            "regione": "ABRUZZO",
+            "provincia": "AQ"
+        },
+        {
+            "codice": "9234003",
+            "nome": "SEZ. TERAMO",
+            "regione": "ABRUZZO",
+            "provincia": "TE"
+        },
+        {
+            "codice": "9234027",
+            "nome": "SEZ. VAL VIBRATA (MONTI GEMELLI)",
+            "regione": "ABRUZZO",
+            "provincia": "TE"
+        },
+        {
+            "codice": "9234019",
+            "nome": "SEZ. VALLE ROVETO",
+            "regione": "ABRUZZO",
+            "provincia": "AQ"
+        },
+        {
+            "codice": "9234025",
+            "nome": "SEZ. VALLELONGA - COPPO DELL'ORSO",
+            "regione": "ABRUZZO",
+            "provincia": "AQ"
+        },
+        {
+            "codice": "9234022",
+            "nome": "SEZ. VASTO",
+            "regione": "ABRUZZO",
+            "provincia": "CH"
+        },
+        {
+            "codice": "9242002",
+            "nome": "SEZ. LAGONEGRO",
+            "regione": "BASILICATA",
+            "provincia": "PZ"
+        },
+        {
+            "codice": "9242004",
+            "nome": "SEZ. MATERA",
+            "regione": "BASILICATA",
+            "provincia": "MT"
+        },
+        {
+            "codice": "9242003",
+            "nome": "SEZ. MELFI",
+            "regione": "BASILICATA",
+            "provincia": "PZ"
+        },
+        {
+            "codice": "9242001",
+            "nome": "SEZ. POTENZA",
+            "regione": "BASILICATA",
+            "provincia": "PZ"
+        },
+        {
+            "codice": "9244005",
+            "nome": "SEZ. CASTROVILLARI",
+            "regione": "CALABRIA",
+            "provincia": "CS"
+        },
+        {
+            "codice": "9244004",
+            "nome": "SEZ. CATANZARO",
+            "regione": "CALABRIA",
+            "provincia": "CZ"
+        },
+        {
+            "codice": "9244002",
+            "nome": "SEZ. COSENZA",
+            "regione": "CALABRIA",
+            "provincia": "CS"
+        },
+        {
+            "codice": "9244001",
+            "nome": "SEZ. REGGIO CALABRIA",
+            "regione": "CALABRIA",
+            "provincia": "RC"
+        },
+        {
+            "codice": "9244006",
+            "nome": "SEZ. VERBICARO",
+            "regione": "CALABRIA",
+            "provincia": "CS"
+        },
+        {
+            "codice": "9238004",
+            "nome": "SEZ. AVELLINO",
+            "regione": "CAMPANIA",
+            "provincia": "AV"
+        },
+        {
+            "codice": "9238008",
+            "nome": "SEZ. BENEVENTO",
+            "regione": "CAMPANIA",
+            "provincia": "BN"
+        },
+        {
+            "codice": "9238006",
+            "nome": "SEZ. CASERTA",
+            "regione": "CAMPANIA",
+            "provincia": "CE"
+        },
+        {
+            "codice": "9238009",
+            "nome": "SEZ. CASTELLAMMARE DI STABIA",
+            "regione": "CAMPANIA",
+            "provincia": "NA"
+        },
+        {
+            "codice": "9238002",
+            "nome": "SEZ. CAVA DEI TIRRENI",
+            "regione": "CAMPANIA",
+            "provincia": "SA"
+        },
+        {
+            "codice": "9238010",
+            "nome": "SEZ. MONTE BULGHERIA",
+            "regione": "CAMPANIA",
+            "provincia": "SA"
+        },
+        {
+            "codice": "9238001",
+            "nome": "SEZ. NAPOLI",
+            "regione": "CAMPANIA",
+            "provincia": "NA"
+        },
+        {
+            "codice": "9238005",
+            "nome": "SEZ. PIEDIMONTE MATESE",
+            "regione": "CAMPANIA",
+            "provincia": "CE"
+        },
+        {
+            "codice": "9238003",
+            "nome": "SEZ. SALERNO",
+            "regione": "CAMPANIA",
+            "provincia": "SA"
+        },
+        {
+            "codice": "9224016",
+            "nome": "SEZ. ARGENTA",
+            "regione": "EMILIA-ROMAGNA",
+            "provincia": "FE"
+        },
+        {
+            "codice": "9224002",
+            "nome": "SEZ. BOLOGNA",
+            "regione": "EMILIA-ROMAGNA",
+            "provincia": "BO"
+        },
+        {
+            "codice": "9224010",
+            "nome": "SEZ. CARPI",
+            "regione": "EMILIA-ROMAGNA",
+            "provincia": "MO"
+        },
+        {
+            "codice": "9224017",
+            "nome": "SEZ. CASTELFRANCO EMILIA",
+            "regione": "EMILIA-ROMAGNA",
+            "provincia": "MO"
+        },
+        {
+            "codice": "9224013",
+            "nome": "SEZ. CASTELNOVO NE' MONTI",
+            "regione": "EMILIA-ROMAGNA",
+            "provincia": "RE"
+        },
+        {
+            "codice": "9224012",
+            "nome": "SEZ. CESENA",
+            "regione": "EMILIA-ROMAGNA",
+            "provincia": "FC"
+        },
+        {
+            "codice": "9224011",
+            "nome": "SEZ. FAENZA",
+            "regione": "EMILIA-ROMAGNA",
+            "provincia": "RA"
+        },
+        {
+            "codice": "9224006",
+            "nome": "SEZ. FERRARA",
+            "regione": "EMILIA-ROMAGNA",
+            "provincia": "FE"
+        },
+        {
+            "codice": "9224004",
+            "nome": "SEZ. FORLI'",
+            "regione": "EMILIA-ROMAGNA",
+            "provincia": "FC"
+        },
+        {
+            "codice": "9224005",
+            "nome": "SEZ. IMOLA",
+            "regione": "EMILIA-ROMAGNA",
+            "provincia": "BO"
+        },
+        {
+            "codice": "9224019",
+            "nome": "SEZ. LUGO",
+            "regione": "EMILIA-ROMAGNA",
+            "provincia": "RA"
+        },
+        {
+            "codice": "9224003",
+            "nome": "SEZ. MODENA",
+            "regione": "EMILIA-ROMAGNA",
+            "provincia": "MO"
+        },
+        {
+            "codice": "9224001",
+            "nome": "SEZ. PARMA",
+            "regione": "EMILIA-ROMAGNA",
+            "provincia": "PR"
+        },
+        {
+            "codice": "9224020",
+            "nome": "SEZ. PAVULLO NEL FRIGNANO",
+            "regione": "EMILIA-ROMAGNA",
+            "provincia": "MO"
+        },
+        {
+            "codice": "9224007",
+            "nome": "SEZ. PIACENZA",
+            "regione": "EMILIA-ROMAGNA",
+            "provincia": "PC"
+        },
+        {
+            "codice": "9224018",
+            "nome": "SEZ. PORRETTA TERME",
+            "regione": "EMILIA-ROMAGNA",
+            "provincia": "BO"
+        },
+        {
+            "codice": "9224014",
+            "nome": "SEZ. RAVENNA",
+            "regione": "EMILIA-ROMAGNA",
+            "provincia": "RA"
+        },
+        {
+            "codice": "9224008",
+            "nome": "SEZ. REGGIO EMILIA",
+            "regione": "EMILIA-ROMAGNA",
+            "provincia": "RE"
+        },
+        {
+            "codice": "9224009",
+            "nome": "SEZ. RIMINI",
+            "regione": "EMILIA-ROMAGNA",
+            "provincia": "RN"
+        },
+        {
+            "codice": "9224015",
+            "nome": "SEZ. SASSUOLO",
+            "regione": "EMILIA-ROMAGNA",
+            "provincia": "MO"
+        },
+        {
+            "codice": "9200002",
+            "nome": "ASSOC.GUIDE ALPINE ITAL.",
+            "regione": "EXTRA REGIONE",
+            "provincia": "MI"
+        },
+        {
+            "codice": "9200001",
+            "nome": "SEZ. C.A.A.I.",
+            "regione": "EXTRA REGIONE",
+            "provincia": "MI"
+        },
+        {
+            "codice": "9200003",
+            "nome": "SEZ. C.N.S.A.S.",
+            "regione": "EXTRA REGIONE",
+            "provincia": "MI"
+        },
+        {
+            "codice": "9222026",
+            "nome": "SEZ. CERVIGNANO DEL FRIULI",
+            "regione": "FRIULI-VENEZIA GIULIA",
+            "provincia": "UD"
+        },
+        {
+            "codice": "9222016",
+            "nome": "SEZ. CIMOLAIS",
+            "regione": "FRIULI-VENEZIA GIULIA",
+            "provincia": "PN"
+        },
+        {
+            "codice": "9222014",
+            "nome": "SEZ. CIVIDALE DEL FRIULI",
+            "regione": "FRIULI-VENEZIA GIULIA",
+            "provincia": "UD"
+        },
+        {
+            "codice": "9222015",
+            "nome": "SEZ. CLAUT",
+            "regione": "FRIULI-VENEZIA GIULIA",
+            "provincia": "PN"
+        },
+        {
+            "codice": "9222027",
+            "nome": "SEZ. CODROIPO",
+            "regione": "FRIULI-VENEZIA GIULIA",
+            "provincia": "UD"
+        },
+        {
+            "codice": "9222022",
+            "nome": "SEZ. FORNI AVOLTRI",
+            "regione": "FRIULI-VENEZIA GIULIA",
+            "provincia": "UD"
+        },
+        {
+            "codice": "9222021",
+            "nome": "SEZ. FORNI DI SOPRA",
+            "regione": "FRIULI-VENEZIA GIULIA",
+            "provincia": "UD"
+        },
+        {
+            "codice": "9222007",
+            "nome": "SEZ. GEMONA DEL FRIULI",
+            "regione": "FRIULI-VENEZIA GIULIA",
+            "provincia": "UD"
+        },
+        {
+            "codice": "9222005",
+            "nome": "SEZ. GORIZIA",
+            "regione": "FRIULI-VENEZIA GIULIA",
+            "provincia": "GO"
+        },
+        {
+            "codice": "9222008",
+            "nome": "SEZ. MANIAGO",
+            "regione": "FRIULI-VENEZIA GIULIA",
+            "provincia": "PN"
+        },
+        {
+            "codice": "9222025",
+            "nome": "SEZ. MANZANO",
+            "regione": "FRIULI-VENEZIA GIULIA",
+            "provincia": "UD"
+        },
+        {
+            "codice": "9222013",
+            "nome": "SEZ. MOGGIO UDINESE",
+            "regione": "FRIULI-VENEZIA GIULIA",
+            "provincia": "UD"
+        },
+        {
+            "codice": "9222012",
+            "nome": "SEZ. MONFALCONE",
+            "regione": "FRIULI-VENEZIA GIULIA",
+            "provincia": "GO"
+        },
+        {
+            "codice": "9222023",
+            "nome": "SEZ. PONTEBBA",
+            "regione": "FRIULI-VENEZIA GIULIA",
+            "provincia": "UD"
+        },
+        {
+            "codice": "9222006",
+            "nome": "SEZ. PORDENONE",
+            "regione": "FRIULI-VENEZIA GIULIA",
+            "provincia": "PN"
+        },
+        {
+            "codice": "9222020",
+            "nome": "SEZ. RAVASCLETTO",
+            "regione": "FRIULI-VENEZIA GIULIA",
+            "provincia": "UD"
+        },
+        {
+            "codice": "9222003",
+            "nome": "SEZ. S.A.F.- UDINE",
+            "regione": "FRIULI-VENEZIA GIULIA",
+            "provincia": "UD"
+        },
+        {
+            "codice": "9222001",
+            "nome": "SEZ. S.A.G.- TRIESTE",
+            "regione": "FRIULI-VENEZIA GIULIA",
+            "provincia": "TS"
+        },
+        {
+            "codice": "9222019",
+            "nome": "SEZ. S.VITO AL TAGLIAMENTO",
+            "regione": "FRIULI-VENEZIA GIULIA",
+            "provincia": "PN"
+        },
+        {
+            "codice": "9222024",
+            "nome": "SEZ. SACILE",
+            "regione": "FRIULI-VENEZIA GIULIA",
+            "provincia": "PN"
+        },
+        {
+            "codice": "9220033",
+            "nome": "SEZ. SAPPADA",
+            "regione": "FRIULI-VENEZIA GIULIA",
+            "provincia": "UD"
+        },
+        {
+            "codice": "9222018",
+            "nome": "SEZ. SPILIMBERGO",
+            "regione": "FRIULI-VENEZIA GIULIA",
+            "provincia": "PN"
+        },
+        {
+            "codice": "9222010",
+            "nome": "SEZ. TARVISIO",
+            "regione": "FRIULI-VENEZIA GIULIA",
+            "provincia": "UD"
+        },
+        {
+            "codice": "9222002",
+            "nome": "SEZ. TOLMEZZO",
+            "regione": "FRIULI-VENEZIA GIULIA",
+            "provincia": "UD"
+        },
+        {
+            "codice": "9222029",
+            "nome": "SEZ. TRICESIMO",
+            "regione": "FRIULI-VENEZIA GIULIA",
+            "provincia": "UD"
+        },
+        {
+            "codice": "9222028",
+            "nome": "SEZ. VAL NATISONE",
+            "regione": "FRIULI-VENEZIA GIULIA",
+            "provincia": "UD"
+        },
+        {
+            "codice": "9222011",
+            "nome": "SEZ. XXX OTTOBRE",
+            "regione": "FRIULI-VENEZIA GIULIA",
+            "provincia": "TS"
+        },
+        {
+            "codice": "9232010",
+            "nome": "SEZ. ALATRI",
+            "regione": "LAZIO",
+            "provincia": "FR"
+        },
+        {
+            "codice": "9232019",
+            "nome": "SEZ. AMATRICE",
+            "regione": "LAZIO",
+            "provincia": "RI"
+        },
+        {
+            "codice": "9232020",
+            "nome": "SEZ. ANTRODOCO",
+            "regione": "LAZIO",
+            "provincia": "RI"
+        },
+        {
+            "codice": "9232021",
+            "nome": "SEZ. APRILIA",
+            "regione": "LAZIO",
+            "provincia": "LT"
+        },
+        {
+            "codice": "9232009",
+            "nome": "SEZ. CASSINO",
+            "regione": "LAZIO",
+            "provincia": "FR"
+        },
+        {
+            "codice": "9232018",
+            "nome": "SEZ. COLLEFERRO",
+            "regione": "LAZIO",
+            "provincia": "RM"
+        },
+        {
+            "codice": "9232013",
+            "nome": "SEZ. ESPERIA",
+            "regione": "LAZIO",
+            "provincia": "FR"
+        },
+        {
+            "codice": "9232012",
+            "nome": "SEZ. FRASCATI",
+            "regione": "LAZIO",
+            "provincia": "RM"
+        },
+        {
+            "codice": "9232003",
+            "nome": "SEZ. FROSINONE",
+            "regione": "LAZIO",
+            "provincia": "FR"
+        },
+        {
+            "codice": "9232015",
+            "nome": "SEZ. GALLINARO",
+            "regione": "LAZIO",
+            "provincia": "FR"
+        },
+        {
+            "codice": "9232006",
+            "nome": "SEZ. LATINA",
+            "regione": "LAZIO",
+            "provincia": "LT"
+        },
+        {
+            "codice": "9232022",
+            "nome": "SEZ. LEONESSA",
+            "regione": "LAZIO",
+            "provincia": "RI"
+        },
+        {
+            "codice": "9232023",
+            "nome": "SEZ. MONTEROTONDO",
+            "regione": "LAZIO",
+            "provincia": "RM"
+        },
+        {
+            "codice": "9232011",
+            "nome": "SEZ. PALESTRINA",
+            "regione": "LAZIO",
+            "provincia": "RM"
+        },
+        {
+            "codice": "9232004",
+            "nome": "SEZ. RIETI",
+            "regione": "LAZIO",
+            "provincia": "RI"
+        },
+        {
+            "codice": "9232001",
+            "nome": "SEZ. ROMA",
+            "regione": "LAZIO",
+            "provincia": "RM"
+        },
+        {
+            "codice": "9232002",
+            "nome": "SEZ. SORA",
+            "regione": "LAZIO",
+            "provincia": "FR"
+        },
+        {
+            "codice": "9232014",
+            "nome": "SEZ. TIVOLI",
+            "regione": "LAZIO",
+            "provincia": "RM"
+        },
+        {
+            "codice": "9232005",
+            "nome": "SEZ. VITERBO",
+            "regione": "LAZIO",
+            "provincia": "VT"
+        },
+        {
+            "codice": "9210013",
+            "nome": "SEZ. ALBENGA",
+            "regione": "LIGURIA",
+            "provincia": "SV"
+        },
+        {
+            "codice": "9210014",
+            "nome": "SEZ. ALTARE",
+            "regione": "LIGURIA",
+            "provincia": "SV"
+        },
+        {
+            "codice": "9210018",
+            "nome": "SEZ. BOLZANETO",
+            "regione": "LIGURIA",
+            "provincia": "GE"
+        },
+        {
+            "codice": "9210011",
+            "nome": "SEZ. BORDIGHERA",
+            "regione": "LIGURIA",
+            "provincia": "IM"
+        },
+        {
+            "codice": "9210012",
+            "nome": "SEZ. CHIAVARI",
+            "regione": "LIGURIA",
+            "provincia": "GE"
+        },
+        {
+            "codice": "9210016",
+            "nome": "SEZ. FINALE LIGURE",
+            "regione": "LIGURIA",
+            "provincia": "SV"
+        },
+        {
+            "codice": "9210002",
+            "nome": "SEZ. IMPERIA",
+            "regione": "LIGURIA",
+            "provincia": "IM"
+        },
+        {
+            "codice": "9210004",
+            "nome": "SEZ. LA SPEZIA",
+            "regione": "LIGURIA",
+            "provincia": "SP"
+        },
+        {
+            "codice": "9210001",
+            "nome": "SEZ. LIGURE-GENOVA",
+            "regione": "LIGURIA",
+            "provincia": "GE"
+        },
+        {
+            "codice": "9210015",
+            "nome": "SEZ. LOANO",
+            "regione": "LIGURIA",
+            "provincia": "SV"
+        },
+        {
+            "codice": "9210017",
+            "nome": "SEZ. RAPALLO",
+            "regione": "LIGURIA",
+            "provincia": "GE"
+        },
+        {
+            "codice": "9210019",
+            "nome": "SEZ. SAMPIERDARENA",
+            "regione": "LIGURIA",
+            "provincia": "GE"
+        },
+        {
+            "codice": "9210006",
+            "nome": "SEZ. SANREMO",
+            "regione": "LIGURIA",
+            "provincia": "IM"
+        },
+        {
+            "codice": "9210009",
+            "nome": "SEZ. SARZANA",
+            "regione": "LIGURIA",
+            "provincia": "SP"
+        },
+        {
+            "codice": "9210003",
+            "nome": "SEZ. SAVONA",
+            "regione": "LIGURIA",
+            "provincia": "SV"
+        },
+        {
+            "codice": "9210020",
+            "nome": "SEZ. SESTRI PONENTE",
+            "regione": "LIGURIA",
+            "provincia": "GE"
+        },
+        {
+            "codice": "9210005",
+            "nome": "SEZ. U.L.E. GENOVA",
+            "regione": "LIGURIA",
+            "provincia": "GE"
+        },
+        {
+            "codice": "9210007",
+            "nome": "SEZ. VARAZZE",
+            "regione": "LIGURIA",
+            "provincia": "SV"
+        },
+        {
+            "codice": "9210008",
+            "nome": "SEZ. VENTIMIGLIA",
+            "regione": "LIGURIA",
+            "provincia": "IM"
+        },
+        {
+            "codice": "9216049",
+            "nome": "SEZ. ABBIATEGRASSO",
+            "regione": "LOMBARDIA",
+            "provincia": "MI"
+        },
+        {
+            "codice": "9216107",
+            "nome": "SEZ. ALBIATE",
+            "regione": "LOMBARDIA",
+            "provincia": "MB"
+        },
+        {
+            "codice": "9216127",
+            "nome": "SEZ. APRICA",
+            "regione": "LOMBARDIA",
+            "provincia": "SO"
+        },
+        {
+            "codice": "9216153",
+            "nome": "SEZ. ARSAGO SEPRIO",
+            "regione": "LOMBARDIA",
+            "provincia": "VA"
+        },
+        {
+            "codice": "9216069",
+            "nome": "SEZ. ASSO",
+            "regione": "LOMBARDIA",
+            "provincia": "CO"
+        },
+        {
+            "codice": "9216090",
+            "nome": "SEZ. BARLASSINA",
+            "regione": "LOMBARDIA",
+            "provincia": "MB"
+        },
+        {
+            "codice": "9216117",
+            "nome": "SEZ. BARZANO'",
+            "regione": "LOMBARDIA",
+            "provincia": "LC"
+        },
+        {
+            "codice": "9216102",
+            "nome": "SEZ. BELLANO",
+            "regione": "LOMBARDIA",
+            "provincia": "LC"
+        },
+        {
+            "codice": "9216002",
+            "nome": "SEZ. BERGAMO",
+            "regione": "LOMBARDIA",
+            "provincia": "BG"
+        },
+        {
+            "codice": "9216073",
+            "nome": "SEZ. BESANA BRIANZA",
+            "regione": "LOMBARDIA",
+            "provincia": "MB"
+        },
+        {
+            "codice": "9216026",
+            "nome": "SEZ. BESOZZO SUPERIORE",
+            "regione": "LOMBARDIA",
+            "provincia": "VA"
+        },
+        {
+            "codice": "9216114",
+            "nome": "SEZ. BOFFALORA SOPRA TICINO",
+            "regione": "LOMBARDIA",
+            "provincia": "MI"
+        },
+        {
+            "codice": "9216034",
+            "nome": "SEZ. BOLLATE",
+            "regione": "LOMBARDIA",
+            "provincia": "MI"
+        },
+        {
+            "codice": "9216094",
+            "nome": "SEZ. BORMIO",
+            "regione": "LOMBARDIA",
+            "provincia": "SO"
+        },
+        {
+            "codice": "9216113",
+            "nome": "SEZ. BORNO",
+            "regione": "LOMBARDIA",
+            "provincia": "BS"
+        },
+        {
+            "codice": "9216137",
+            "nome": "SEZ. BOVEGNO",
+            "regione": "LOMBARDIA",
+            "provincia": "BS"
+        },
+        {
+            "codice": "9216082",
+            "nome": "SEZ. BOVISIO MASCIAGO",
+            "regione": "LOMBARDIA",
+            "provincia": "MB"
+        },
+        {
+            "codice": "9216140",
+            "nome": "SEZ. BOZZOLO",
+            "regione": "LOMBARDIA",
+            "provincia": "MN"
+        },
+        {
+            "codice": "9216129",
+            "nome": "SEZ. BRENO",
+            "regione": "LOMBARDIA",
+            "provincia": "BS"
+        },
+        {
+            "codice": "9216005",
+            "nome": "SEZ. BRESCIA",
+            "regione": "LOMBARDIA",
+            "provincia": "BS"
+        },
+        {
+            "codice": "9216072",
+            "nome": "SEZ. BRUGHERIO",
+            "regione": "LOMBARDIA",
+            "provincia": "MB"
+        },
+        {
+            "codice": "9216014",
+            "nome": "SEZ. BUSTO ARSIZIO",
+            "regione": "LOMBARDIA",
+            "provincia": "VA"
+        },
+        {
+            "codice": "9216080",
+            "nome": "SEZ. CABIATE",
+            "regione": "LOMBARDIA",
+            "provincia": "CO"
+        },
+        {
+            "codice": "9216079",
+            "nome": "SEZ. CALCO",
+            "regione": "LOMBARDIA",
+            "provincia": "LC"
+        },
+        {
+            "codice": "9216035",
+            "nome": "SEZ. CALOLZIOCORTE",
+            "regione": "LOMBARDIA",
+            "provincia": "LC"
+        },
+        {
+            "codice": "9216050",
+            "nome": "SEZ. CANTU'",
+            "regione": "LOMBARDIA",
+            "provincia": "CO"
+        },
+        {
+            "codice": "9216095",
+            "nome": "SEZ. CANZO",
+            "regione": "LOMBARDIA",
+            "provincia": "CO"
+        },
+        {
+            "codice": "9216108",
+            "nome": "SEZ. CAPIAGO INTIMIANO",
+            "regione": "LOMBARDIA",
+            "provincia": "CO"
+        },
+        {
+            "codice": "9216030",
+            "nome": "SEZ. CARATE BRIANZA",
+            "regione": "LOMBARDIA",
+            "provincia": "MB"
+        },
+        {
+            "codice": "9216085",
+            "nome": "SEZ. CARNAGO",
+            "regione": "LOMBARDIA",
+            "provincia": "VA"
+        },
+        {
+            "codice": "9216063",
+            "nome": "SEZ. CASLINO D'ERBA",
+            "regione": "LOMBARDIA",
+            "provincia": "CO"
+        },
+        {
+            "codice": "9216088",
+            "nome": "SEZ. CASSANO D'ADDA",
+            "regione": "LOMBARDIA",
+            "provincia": "MI"
+        },
+        {
+            "codice": "9216036",
+            "nome": "SEZ. CASTELLANZA",
+            "regione": "LOMBARDIA",
+            "provincia": "VA"
+        },
+        {
+            "codice": "9216096",
+            "nome": "SEZ. CASTIGLIONE STIVIERE",
+            "regione": "LOMBARDIA",
+            "provincia": "MN"
+        },
+        {
+            "codice": "9216062",
+            "nome": "SEZ. CEDEGOLO",
+            "regione": "LOMBARDIA",
+            "provincia": "BS"
+        },
+        {
+            "codice": "9216116",
+            "nome": "SEZ. CERMENATE",
+            "regione": "LOMBARDIA",
+            "provincia": "CO"
+        },
+        {
+            "codice": "9216051",
+            "nome": "SEZ. CERNUSCO SUL NAVIGLIO",
+            "regione": "LOMBARDIA",
+            "provincia": "MI"
+        },
+        {
+            "codice": "9216052",
+            "nome": "SEZ. CHIARI",
+            "regione": "LOMBARDIA",
+            "provincia": "BS"
+        },
+        {
+            "codice": "9216018",
+            "nome": "SEZ. CHIAVENNA",
+            "regione": "LOMBARDIA",
+            "provincia": "SO"
+        },
+        {
+            "codice": "9216098",
+            "nome": "SEZ. CINISELLO BALSAMO",
+            "regione": "LOMBARDIA",
+            "provincia": "MI"
+        },
+        {
+            "codice": "9216132",
+            "nome": "SEZ. CLUSONE",
+            "regione": "LOMBARDIA",
+            "provincia": "BG"
+        },
+        {
+            "codice": "9216139",
+            "nome": "SEZ. COCCAGLIO",
+            "regione": "LOMBARDIA",
+            "provincia": "BS"
+        },
+        {
+            "codice": "9216071",
+            "nome": "SEZ. CODOGNO",
+            "regione": "LOMBARDIA",
+            "provincia": "LO"
+        },
+        {
+            "codice": "9216123",
+            "nome": "SEZ. COLICO",
+            "regione": "LOMBARDIA",
+            "provincia": "LC"
+        },
+        {
+            "codice": "9216152",
+            "nome": "SEZ. COLLIO",
+            "regione": "LOMBARDIA",
+            "provincia": "BS"
+        },
+        {
+            "codice": "9216038",
+            "nome": "SEZ. COLOGNO MONZESE",
+            "regione": "LOMBARDIA",
+            "provincia": "MI"
+        },
+        {
+            "codice": "9216006",
+            "nome": "SEZ. COMO",
+            "regione": "LOMBARDIA",
+            "provincia": "CO"
+        },
+        {
+            "codice": "9216105",
+            "nome": "SEZ. CONCOREZZO",
+            "regione": "LOMBARDIA",
+            "provincia": "MB"
+        },
+        {
+            "codice": "9216149",
+            "nome": "SEZ. CORNAREDO",
+            "regione": "LOMBARDIA",
+            "provincia": "MI"
+        },
+        {
+            "codice": "9216115",
+            "nome": "SEZ. CORSICO",
+            "regione": "LOMBARDIA",
+            "provincia": "MI"
+        },
+        {
+            "codice": "9216027",
+            "nome": "SEZ. CREMA",
+            "regione": "LOMBARDIA",
+            "provincia": "CR"
+        },
+        {
+            "codice": "9216007",
+            "nome": "SEZ. CREMONA",
+            "regione": "LOMBARDIA",
+            "provincia": "CR"
+        },
+        {
+            "codice": "9216053",
+            "nome": "SEZ. DERVIO",
+            "regione": "LOMBARDIA",
+            "provincia": "LC"
+        },
+        {
+            "codice": "9216136",
+            "nome": "SEZ. DESENZANO",
+            "regione": "LOMBARDIA",
+            "provincia": "BS"
+        },
+        {
+            "codice": "9216011",
+            "nome": "SEZ. DESIO",
+            "regione": "LOMBARDIA",
+            "provincia": "MB"
+        },
+        {
+            "codice": "9216131",
+            "nome": "SEZ. DONGO",
+            "regione": "LOMBARDIA",
+            "provincia": "CO"
+        },
+        {
+            "codice": "9216111",
+            "nome": "SEZ. EDOLO",
+            "regione": "LOMBARDIA",
+            "provincia": "BS"
+        },
+        {
+            "codice": "9216099",
+            "nome": "SEZ. ERBA",
+            "regione": "LOMBARDIA",
+            "provincia": "CO"
+        },
+        {
+            "codice": "9216086",
+            "nome": "SEZ. FINO MORNASCO",
+            "regione": "LOMBARDIA",
+            "provincia": "CO"
+        },
+        {
+            "codice": "9216015",
+            "nome": "SEZ. GALLARATE",
+            "regione": "LOMBARDIA",
+            "provincia": "VA"
+        },
+        {
+            "codice": "9216066",
+            "nome": "SEZ. GARBAGNATE MILANESE",
+            "regione": "LOMBARDIA",
+            "provincia": "MI"
+        },
+        {
+            "codice": "9216054",
+            "nome": "SEZ. GARDONE VAL TROMPIA",
+            "regione": "LOMBARDIA",
+            "provincia": "BS"
+        },
+        {
+            "codice": "9216154",
+            "nome": "SEZ. GAVARDO",
+            "regione": "LOMBARDIA",
+            "provincia": "BS"
+        },
+        {
+            "codice": "9216059",
+            "nome": "SEZ. GAVIRATE",
+            "regione": "LOMBARDIA",
+            "provincia": "VA"
+        },
+        {
+            "codice": "9216148",
+            "nome": "SEZ. GAZZADA SCHIANNO",
+            "regione": "LOMBARDIA",
+            "provincia": "VA"
+        },
+        {
+            "codice": "9216031",
+            "nome": "SEZ. GERMIGNAGA",
+            "regione": "LOMBARDIA",
+            "provincia": "VA"
+        },
+        {
+            "codice": "9216039",
+            "nome": "SEZ. GIUSSANO",
+            "regione": "LOMBARDIA",
+            "provincia": "MB"
+        },
+        {
+            "codice": "9216070",
+            "nome": "SEZ. GORGONZOLA",
+            "regione": "LOMBARDIA",
+            "provincia": "MI"
+        },
+        {
+            "codice": "9216110",
+            "nome": "SEZ. INTROBIO",
+            "regione": "LOMBARDIA",
+            "provincia": "LC"
+        },
+        {
+            "codice": "9216091",
+            "nome": "SEZ. INVERIGO",
+            "regione": "LOMBARDIA",
+            "provincia": "CO"
+        },
+        {
+            "codice": "9216128",
+            "nome": "SEZ. INVERUNO",
+            "regione": "LOMBARDIA",
+            "provincia": "MI"
+        },
+        {
+            "codice": "9216083",
+            "nome": "SEZ. INZAGO",
+            "regione": "LOMBARDIA",
+            "provincia": "MI"
+        },
+        {
+            "codice": "9216157",
+            "nome": "SEZ. ISEO",
+            "regione": "LOMBARDIA",
+            "provincia": "BS"
+        },
+        {
+            "codice": "9216032",
+            "nome": "SEZ. LAVENO MOMBELLO",
+            "regione": "LOMBARDIA",
+            "provincia": "VA"
+        },
+        {
+            "codice": "9216004",
+            "nome": "SEZ. LECCO",
+            "regione": "LOMBARDIA",
+            "provincia": "LC"
+        },
+        {
+            "codice": "9216022",
+            "nome": "SEZ. LEGNANO",
+            "regione": "LOMBARDIA",
+            "provincia": "MI"
+        },
+        {
+            "codice": "9216040",
+            "nome": "SEZ. LISSONE",
+            "regione": "LOMBARDIA",
+            "provincia": "MB"
+        },
+        {
+            "codice": "9216120",
+            "nome": "SEZ. LIVIGNO",
+            "regione": "LOMBARDIA",
+            "provincia": "SO"
+        },
+        {
+            "codice": "9216017",
+            "nome": "SEZ. LODI",
+            "regione": "LOMBARDIA",
+            "provincia": "LO"
+        },
+        {
+            "codice": "9216055",
+            "nome": "SEZ. LOVERE",
+            "regione": "LOMBARDIA",
+            "provincia": "BG"
+        },
+        {
+            "codice": "9216064",
+            "nome": "SEZ. LUINO",
+            "regione": "LOMBARDIA",
+            "provincia": "VA"
+        },
+        {
+            "codice": "9216144",
+            "nome": "SEZ. LUMEZZANE",
+            "regione": "LOMBARDIA",
+            "provincia": "BS"
+        },
+        {
+            "codice": "9216119",
+            "nome": "SEZ. MACHERIO",
+            "regione": "LOMBARDIA",
+            "provincia": "MB"
+        },
+        {
+            "codice": "9216104",
+            "nome": "SEZ. MADESIMO",
+            "regione": "LOMBARDIA",
+            "provincia": "SO"
+        },
+        {
+            "codice": "9216041",
+            "nome": "SEZ. MAGENTA",
+            "regione": "LOMBARDIA",
+            "provincia": "MI"
+        },
+        {
+            "codice": "9216067",
+            "nome": "SEZ. MALNATE",
+            "regione": "LOMBARDIA",
+            "provincia": "VA"
+        },
+        {
+            "codice": "9216019",
+            "nome": "SEZ. MANDELLO LARIO",
+            "regione": "LOMBARDIA",
+            "provincia": "LC"
+        },
+        {
+            "codice": "9216025",
+            "nome": "SEZ. MANTOVA",
+            "regione": "LOMBARDIA",
+            "provincia": "MN"
+        },
+        {
+            "codice": "9216077",
+            "nome": "SEZ. MARIANO COMENSE",
+            "regione": "LOMBARDIA",
+            "provincia": "CO"
+        },
+        {
+            "codice": "9216042",
+            "nome": "SEZ. MEDA",
+            "regione": "LOMBARDIA",
+            "provincia": "MB"
+        },
+        {
+            "codice": "9216109",
+            "nome": "SEZ. MELEGNANO",
+            "regione": "LOMBARDIA",
+            "provincia": "MI"
+        },
+        {
+            "codice": "9216060",
+            "nome": "SEZ. MENAGGIO",
+            "regione": "LOMBARDIA",
+            "provincia": "CO"
+        },
+        {
+            "codice": "9216023",
+            "nome": "SEZ. MERATE",
+            "regione": "LOMBARDIA",
+            "provincia": "LC"
+        },
+        {
+            "codice": "9216097",
+            "nome": "SEZ. MERONE",
+            "regione": "LOMBARDIA",
+            "provincia": "CO"
+        },
+        {
+            "codice": "9216003",
+            "nome": "SEZ. MILANO",
+            "regione": "LOMBARDIA",
+            "provincia": "MI"
+        },
+        {
+            "codice": "9216150",
+            "nome": "SEZ. MISSAGLIA",
+            "regione": "LOMBARDIA",
+            "provincia": "LC"
+        },
+        {
+            "codice": "9216074",
+            "nome": "SEZ. MOLTENO",
+            "regione": "LOMBARDIA",
+            "provincia": "LC"
+        },
+        {
+            "codice": "9216046",
+            "nome": "SEZ. MOLTRASIO",
+            "regione": "LOMBARDIA",
+            "provincia": "CO"
+        },
+        {
+            "codice": "9216093",
+            "nome": "SEZ. MONTEVECCHIA",
+            "regione": "LOMBARDIA",
+            "provincia": "LC"
+        },
+        {
+            "codice": "9216008",
+            "nome": "SEZ. MONZA",
+            "regione": "LOMBARDIA",
+            "provincia": "MB"
+        },
+        {
+            "codice": "9216029",
+            "nome": "SEZ. MORBEGNO",
+            "regione": "LOMBARDIA",
+            "provincia": "SO"
+        },
+        {
+            "codice": "9216061",
+            "nome": "SEZ. MORTARA",
+            "regione": "LOMBARDIA",
+            "provincia": "PV"
+        },
+        {
+            "codice": "9216142",
+            "nome": "SEZ. MUGGIO'",
+            "regione": "LOMBARDIA",
+            "provincia": "MB"
+        },
+        {
+            "codice": "9216100",
+            "nome": "SEZ. NERVIANO",
+            "regione": "LOMBARDIA",
+            "provincia": "MI"
+        },
+        {
+            "codice": "9216101",
+            "nome": "SEZ. NOVATE MEZZOLA",
+            "regione": "LOMBARDIA",
+            "provincia": "SO"
+        },
+        {
+            "codice": "9216043",
+            "nome": "SEZ. NOVATE MILANESE",
+            "regione": "LOMBARDIA",
+            "provincia": "MI"
+        },
+        {
+            "codice": "9216143",
+            "nome": "SEZ. OGGIONO",
+            "regione": "LOMBARDIA",
+            "provincia": "LC"
+        },
+        {
+            "codice": "9216047",
+            "nome": "SEZ. OLGIATE OLONA",
+            "regione": "LOMBARDIA",
+            "provincia": "VA"
+        },
+        {
+            "codice": "9216122",
+            "nome": "SEZ. OSTIGLIA",
+            "regione": "LOMBARDIA",
+            "provincia": "MN"
+        },
+        {
+            "codice": "9216057",
+            "nome": "SEZ. PADERNO DUGNANO",
+            "regione": "LOMBARDIA",
+            "provincia": "MI"
+        },
+        {
+            "codice": "9216010",
+            "nome": "SEZ. PALAZZOLO SULL'OGLIO",
+            "regione": "LOMBARDIA",
+            "provincia": "BS"
+        },
+        {
+            "codice": "9216138",
+            "nome": "SEZ. PARABIAGO",
+            "regione": "LOMBARDIA",
+            "provincia": "MI"
+        },
+        {
+            "codice": "9216012",
+            "nome": "SEZ. PAVIA",
+            "regione": "LOMBARDIA",
+            "provincia": "PV"
+        },
+        {
+            "codice": "9216124",
+            "nome": "SEZ. PEZZO PONTEDILEGNO",
+            "regione": "LOMBARDIA",
+            "provincia": "BS"
+        },
+        {
+            "codice": "9216135",
+            "nome": "SEZ. PIAZZA BREMBANA",
+            "regione": "LOMBARDIA",
+            "provincia": "BG"
+        },
+        {
+            "codice": "9216089",
+            "nome": "SEZ. PREMANA",
+            "regione": "LOMBARDIA",
+            "provincia": "LC"
+        },
+        {
+            "codice": "9216021",
+            "nome": "SEZ. RHO",
+            "regione": "LOMBARDIA",
+            "provincia": "MI"
+        },
+        {
+            "codice": "9216087",
+            "nome": "SEZ. ROMANO DI LOMBARDIA",
+            "regione": "LOMBARDIA",
+            "provincia": "BG"
+        },
+        {
+            "codice": "9216068",
+            "nome": "SEZ. ROVAGNATE",
+            "regione": "LOMBARDIA",
+            "provincia": "LC"
+        },
+        {
+            "codice": "9216125",
+            "nome": "SEZ. ROVATO",
+            "regione": "LOMBARDIA",
+            "provincia": "BS"
+        },
+        {
+            "codice": "9216141",
+            "nome": "SEZ. ROVELLASCA",
+            "regione": "LOMBARDIA",
+            "provincia": "CO"
+        },
+        {
+            "codice": "9216028",
+            "nome": "SEZ. S.E.M.",
+            "regione": "LOMBARDIA",
+            "provincia": "MI"
+        },
+        {
+            "codice": "9216076",
+            "nome": "SEZ. SALO'",
+            "regione": "LOMBARDIA",
+            "provincia": "BS"
+        },
+        {
+            "codice": "9216033",
+            "nome": "SEZ. SARONNO",
+            "regione": "LOMBARDIA",
+            "provincia": "VA"
+        },
+        {
+            "codice": "9216016",
+            "nome": "SEZ. SEREGNO",
+            "regione": "LOMBARDIA",
+            "provincia": "MB"
+        },
+        {
+            "codice": "9216044",
+            "nome": "SEZ. SESTO CALENDE",
+            "regione": "LOMBARDIA",
+            "provincia": "VA"
+        },
+        {
+            "codice": "9216020",
+            "nome": "SEZ. SESTO S.GIOVANNI",
+            "regione": "LOMBARDIA",
+            "provincia": "MI"
+        },
+        {
+            "codice": "9216058",
+            "nome": "SEZ. SEVESO S.PIETRO",
+            "regione": "LOMBARDIA",
+            "provincia": "MB"
+        },
+        {
+            "codice": "9216065",
+            "nome": "SEZ. SOMMA LOMBARDO",
+            "regione": "LOMBARDIA",
+            "provincia": "VA"
+        },
+        {
+            "codice": "9216118",
+            "nome": "SEZ. SONDALO",
+            "regione": "LOMBARDIA",
+            "provincia": "SO"
+        },
+        {
+            "codice": "9216121",
+            "nome": "SEZ. SOVICO",
+            "regione": "LOMBARDIA",
+            "provincia": "MB"
+        },
+        {
+            "codice": "9216158",
+            "nome": "SEZ. TEGLIO",
+            "regione": "LOMBARDIA",
+            "provincia": "SO"
+        },
+        {
+            "codice": "9216133",
+            "nome": "SEZ. TRADATE",
+            "regione": "LOMBARDIA",
+            "provincia": "VA"
+        },
+        {
+            "codice": "9216045",
+            "nome": "SEZ. TREVIGLIO",
+            "regione": "LOMBARDIA",
+            "provincia": "BG"
+        },
+        {
+            "codice": "9216156",
+            "nome": "SEZ. TREZZO SULL'ADDA",
+            "regione": "LOMBARDIA",
+            "provincia": "MI"
+        },
+        {
+            "codice": "9216106",
+            "nome": "SEZ. VALFURVA",
+            "regione": "LOMBARDIA",
+            "provincia": "SO"
+        },
+        {
+            "codice": "9216130",
+            "nome": "SEZ. VALLE INTELVI",
+            "regione": "LOMBARDIA",
+            "provincia": "CO"
+        },
+        {
+            "codice": "9216081",
+            "nome": "SEZ. VALMADRERA",
+            "regione": "LOMBARDIA",
+            "provincia": "LC"
+        },
+        {
+            "codice": "9216112",
+            "nome": "SEZ. VALMALENCO",
+            "regione": "LOMBARDIA",
+            "provincia": "SO"
+        },
+        {
+            "codice": "9216001",
+            "nome": "SEZ. VALTELLINESE-SONDRIO",
+            "regione": "LOMBARDIA",
+            "provincia": "SO"
+        },
+        {
+            "codice": "9216009",
+            "nome": "SEZ. VARESE",
+            "regione": "LOMBARDIA",
+            "provincia": "VA"
+        },
+        {
+            "codice": "9216075",
+            "nome": "SEZ. VEDANO AL LAMBRO",
+            "regione": "LOMBARDIA",
+            "provincia": "MB"
+        },
+        {
+            "codice": "9216078",
+            "nome": "SEZ. VEDANO OLONA",
+            "regione": "LOMBARDIA",
+            "provincia": "VA"
+        },
+        {
+            "codice": "9216147",
+            "nome": "SEZ. VEDUGGIO",
+            "regione": "LOMBARDIA",
+            "provincia": "MB"
+        },
+        {
+            "codice": "9216155",
+            "nome": "SEZ. VESTONE",
+            "regione": "LOMBARDIA",
+            "provincia": "BS"
+        },
+        {
+            "codice": "9216013",
+            "nome": "SEZ. VIGEVANO",
+            "regione": "LOMBARDIA",
+            "provincia": "PV"
+        },
+        {
+            "codice": "9216146",
+            "nome": "SEZ. VILLA CARCINA",
+            "regione": "LOMBARDIA",
+            "provincia": "BS"
+        },
+        {
+            "codice": "9216126",
+            "nome": "SEZ. VILLASANTA",
+            "regione": "LOMBARDIA",
+            "provincia": "MB"
+        },
+        {
+            "codice": "9216048",
+            "nome": "SEZ. VIMERCATE",
+            "regione": "LOMBARDIA",
+            "provincia": "MB"
+        },
+        {
+            "codice": "9216151",
+            "nome": "SEZ. VIMODRONE",
+            "regione": "LOMBARDIA",
+            "provincia": "MI"
+        },
+        {
+            "codice": "9216145",
+            "nome": "SEZ. VITTUONE",
+            "regione": "LOMBARDIA",
+            "provincia": "MI"
+        },
+        {
+            "codice": "9216024",
+            "nome": "SEZ. VOGHERA",
+            "regione": "LOMBARDIA",
+            "provincia": "PV"
+        },
+        {
+            "codice": "9228010",
+            "nome": "SEZ. AMANDOLA",
+            "regione": "MARCHE",
+            "provincia": "AP"
+        },
+        {
+            "codice": "9228001",
+            "nome": "SEZ. ANCONA",
+            "regione": "MARCHE",
+            "provincia": "AN"
+        },
+        {
+            "codice": "9228002",
+            "nome": "SEZ. ASCOLI PICENO",
+            "regione": "MARCHE",
+            "provincia": "AP"
+        },
+        {
+            "codice": "9228005",
+            "nome": "SEZ. CAMERINO",
+            "regione": "MARCHE",
+            "provincia": "MC"
+        },
+        {
+            "codice": "9228007",
+            "nome": "SEZ. FABRIANO",
+            "regione": "MARCHE",
+            "provincia": "AN"
+        },
+        {
+            "codice": "9228004",
+            "nome": "SEZ. FERMO",
+            "regione": "MARCHE",
+            "provincia": "FM"
+        },
+        {
+            "codice": "9228003",
+            "nome": "SEZ. JESI",
+            "regione": "MARCHE",
+            "provincia": "AN"
+        },
+        {
+            "codice": "9228008",
+            "nome": "SEZ. MACERATA",
+            "regione": "MARCHE",
+            "provincia": "MC"
+        },
+        {
+            "codice": "9228015",
+            "nome": "SEZ. MONTEFELTRO",
+            "regione": "MARCHE",
+            "provincia": "PU"
+        },
+        {
+            "codice": "9228006",
+            "nome": "SEZ. PESARO",
+            "regione": "MARCHE",
+            "provincia": "PU"
+        },
+        {
+            "codice": "9228014",
+            "nome": "SEZ. POTENZA PICENA",
+            "regione": "MARCHE",
+            "provincia": "MC"
+        },
+        {
+            "codice": "9228013",
+            "nome": "SEZ. S.BENEDETTO DEL TRONTO",
+            "regione": "MARCHE",
+            "provincia": "AP"
+        },
+        {
+            "codice": "9228009",
+            "nome": "SEZ. S.SEVERINO MARCHE",
+            "regione": "MARCHE",
+            "provincia": "MC"
+        },
+        {
+            "codice": "9228011",
+            "nome": "SEZ. SARNANO",
+            "regione": "MARCHE",
+            "provincia": "MC"
+        },
+        {
+            "codice": "9228012",
+            "nome": "SEZ. SENIGALLIA",
+            "regione": "MARCHE",
+            "provincia": "AN"
+        },
+        {
+            "codice": "9236001",
+            "nome": "SEZ. CAMPOBASSO",
+            "regione": "MOLISE",
+            "provincia": "CB"
+        },
+        {
+            "codice": "9236002",
+            "nome": "SEZ. ISERNIA",
+            "regione": "MOLISE",
+            "provincia": "IS"
+        },
+        {
+            "codice": "9212036",
+            "nome": "SEZ. ACQUI TERME",
+            "regione": "PIEMONTE",
+            "provincia": "AL"
+        },
+        {
+            "codice": "9212076",
+            "nome": "SEZ. ALA DI STURA",
+            "regione": "PIEMONTE",
+            "provincia": "TO"
+        },
+        {
+            "codice": "9212064",
+            "nome": "SEZ. ALBA",
+            "regione": "PIEMONTE",
+            "provincia": "CN"
+        },
+        {
+            "codice": "9212017",
+            "nome": "SEZ. ALESSANDRIA",
+            "regione": "PIEMONTE",
+            "provincia": "AL"
+        },
+        {
+            "codice": "9212061",
+            "nome": "SEZ. ALMESE",
+            "regione": "PIEMONTE",
+            "provincia": "TO"
+        },
+        {
+            "codice": "9212044",
+            "nome": "SEZ. ALPIGNANO",
+            "regione": "PIEMONTE",
+            "provincia": "TO"
+        },
+        {
+            "codice": "9212018",
+            "nome": "SEZ. ARONA",
+            "regione": "PIEMONTE",
+            "provincia": "NO"
+        },
+        {
+            "codice": "9212012",
+            "nome": "SEZ. ASTI",
+            "regione": "PIEMONTE",
+            "provincia": "AT"
+        },
+        {
+            "codice": "9212052",
+            "nome": "SEZ. BARDONECCHIA",
+            "regione": "PIEMONTE",
+            "provincia": "TO"
+        },
+        {
+            "codice": "9212031",
+            "nome": "SEZ. BARGE",
+            "regione": "PIEMONTE",
+            "provincia": "CN"
+        },
+        {
+            "codice": "9212032",
+            "nome": "SEZ. BAVENO",
+            "regione": "PIEMONTE",
+            "provincia": "VB"
+        },
+        {
+            "codice": "9212005",
+            "nome": "SEZ. BIELLA",
+            "regione": "PIEMONTE",
+            "provincia": "BI"
+        },
+        {
+            "codice": "9212025",
+            "nome": "SEZ. BORGOMANERO",
+            "regione": "PIEMONTE",
+            "provincia": "NO"
+        },
+        {
+            "codice": "9212048",
+            "nome": "SEZ. BRA",
+            "regione": "PIEMONTE",
+            "provincia": "CN"
+        },
+        {
+            "codice": "9212023",
+            "nome": "SEZ. BUSSOLENO",
+            "regione": "PIEMONTE",
+            "provincia": "TO"
+        },
+        {
+            "codice": "9212083",
+            "nome": "SEZ. CAMERI",
+            "regione": "PIEMONTE",
+            "provincia": "NO"
+        },
+        {
+            "codice": "9212082",
+            "nome": "SEZ. CARMAGNOLA",
+            "regione": "PIEMONTE",
+            "provincia": "TO"
+        },
+        {
+            "codice": "9212015",
+            "nome": "SEZ. CASALE MONFERRATO",
+            "regione": "PIEMONTE",
+            "provincia": "AL"
+        },
+        {
+            "codice": "9212026",
+            "nome": "SEZ. CASELLE TORINESE",
+            "regione": "PIEMONTE",
+            "provincia": "TO"
+        },
+        {
+            "codice": "9212077",
+            "nome": "SEZ. CAVOUR",
+            "regione": "PIEMONTE",
+            "provincia": "TO"
+        },
+        {
+            "codice": "9212081",
+            "nome": "SEZ. CERVASCA",
+            "regione": "PIEMONTE",
+            "provincia": "CN"
+        },
+        {
+            "codice": "9212058",
+            "nome": "SEZ. CEVA",
+            "regione": "PIEMONTE",
+            "provincia": "CN"
+        },
+        {
+            "codice": "9212084",
+            "nome": "SEZ. CHIERI",
+            "regione": "PIEMONTE",
+            "provincia": "TO"
+        },
+        {
+            "codice": "9212059",
+            "nome": "SEZ. CHIOMONTE",
+            "regione": "PIEMONTE",
+            "provincia": "TO"
+        },
+        {
+            "codice": "9212013",
+            "nome": "SEZ. CHIVASSO",
+            "regione": "PIEMONTE",
+            "provincia": "TO"
+        },
+        {
+            "codice": "9212024",
+            "nome": "SEZ. CIRIE'",
+            "regione": "PIEMONTE",
+            "provincia": "TO"
+        },
+        {
+            "codice": "9212063",
+            "nome": "SEZ. COAZZE",
+            "regione": "PIEMONTE",
+            "provincia": "TO"
+        },
+        {
+            "codice": "9212060",
+            "nome": "SEZ. CUMIANA",
+            "regione": "PIEMONTE",
+            "provincia": "TO"
+        },
+        {
+            "codice": "9212006",
+            "nome": "SEZ. CUNEO",
+            "regione": "PIEMONTE",
+            "provincia": "CN"
+        },
+        {
+            "codice": "9212072",
+            "nome": "SEZ. CUORGNE'",
+            "regione": "PIEMONTE",
+            "provincia": "TO"
+        },
+        {
+            "codice": "9212003",
+            "nome": "SEZ. DOMODOSSOLA",
+            "regione": "PIEMONTE",
+            "provincia": "VB"
+        },
+        {
+            "codice": "9212070",
+            "nome": "SEZ. FORMAZZA",
+            "regione": "PIEMONTE",
+            "provincia": "VB"
+        },
+        {
+            "codice": "9212067",
+            "nome": "SEZ. FORNO CANAVESE",
+            "regione": "PIEMONTE",
+            "provincia": "TO"
+        },
+        {
+            "codice": "9212034",
+            "nome": "SEZ. FOSSANO",
+            "regione": "PIEMONTE",
+            "provincia": "CN"
+        },
+        {
+            "codice": "9212038",
+            "nome": "SEZ. GARESSIO",
+            "regione": "PIEMONTE",
+            "provincia": "CN"
+        },
+        {
+            "codice": "9212043",
+            "nome": "SEZ. GIAVENO",
+            "regione": "PIEMONTE",
+            "provincia": "TO"
+        },
+        {
+            "codice": "9212037",
+            "nome": "SEZ. GOZZANO",
+            "regione": "PIEMONTE",
+            "provincia": "NO"
+        },
+        {
+            "codice": "9212035",
+            "nome": "SEZ. GRAVELLONA TOCE",
+            "regione": "PIEMONTE",
+            "provincia": "VB"
+        },
+        {
+            "codice": "9212008",
+            "nome": "SEZ. IVREA",
+            "regione": "PIEMONTE",
+            "provincia": "TO"
+        },
+        {
+            "codice": "9212047",
+            "nome": "SEZ. LANZO TORINESE",
+            "regione": "PIEMONTE",
+            "provincia": "TO"
+        },
+        {
+            "codice": "9212039",
+            "nome": "SEZ. LEINI'",
+            "regione": "PIEMONTE",
+            "provincia": "TO"
+        },
+        {
+            "codice": "9212050",
+            "nome": "SEZ. MACUGNAGA",
+            "regione": "PIEMONTE",
+            "provincia": "VB"
+        },
+        {
+            "codice": "9212079",
+            "nome": "SEZ. MONCALIERI",
+            "regione": "PIEMONTE",
+            "provincia": "TO"
+        },
+        {
+            "codice": "9212010",
+            "nome": "SEZ. MONDOVI'",
+            "regione": "PIEMONTE",
+            "provincia": "CN"
+        },
+        {
+            "codice": "9212014",
+            "nome": "SEZ. NOVARA",
+            "regione": "PIEMONTE",
+            "provincia": "NO"
+        },
+        {
+            "codice": "9212054",
+            "nome": "SEZ. NOVI LIGURE",
+            "regione": "PIEMONTE",
+            "provincia": "AL"
+        },
+        {
+            "codice": "9212020",
+            "nome": "SEZ. OMEGNA",
+            "regione": "PIEMONTE",
+            "provincia": "VB"
+        },
+        {
+            "codice": "9212075",
+            "nome": "SEZ. ORBASSANO",
+            "regione": "PIEMONTE",
+            "provincia": "TO"
+        },
+        {
+            "codice": "9212071",
+            "nome": "SEZ. ORMEA",
+            "regione": "PIEMONTE",
+            "provincia": "CN"
+        },
+        {
+            "codice": "9212068",
+            "nome": "SEZ. OVADA",
+            "regione": "PIEMONTE",
+            "provincia": "AL"
+        },
+        {
+            "codice": "9212027",
+            "nome": "SEZ. PALLANZA",
+            "regione": "PIEMONTE",
+            "provincia": "VB"
+        },
+        {
+            "codice": "9212073",
+            "nome": "SEZ. PEVERAGNO",
+            "regione": "PIEMONTE",
+            "provincia": "CN"
+        },
+        {
+            "codice": "9212066",
+            "nome": "SEZ. PIANEZZA",
+            "regione": "PIEMONTE",
+            "provincia": "TO"
+        },
+        {
+            "codice": "9212028",
+            "nome": "SEZ. PIEDIMULERA",
+            "regione": "PIEMONTE",
+            "provincia": "VB"
+        },
+        {
+            "codice": "9212062",
+            "nome": "SEZ. PINASCA",
+            "regione": "PIEMONTE",
+            "provincia": "TO"
+        },
+        {
+            "codice": "9212009",
+            "nome": "SEZ. PINEROLO",
+            "regione": "PIEMONTE",
+            "provincia": "TO"
+        },
+        {
+            "codice": "9212078",
+            "nome": "SEZ. PINO TORINESE",
+            "regione": "PIEMONTE",
+            "provincia": "TO"
+        },
+        {
+            "codice": "9212046",
+            "nome": "SEZ. RACCONIGI",
+            "regione": "PIEMONTE",
+            "provincia": "CN"
+        },
+        {
+            "codice": "9212041",
+            "nome": "SEZ. RIVAROLO CANAVESE",
+            "regione": "PIEMONTE",
+            "provincia": "TO"
+        },
+        {
+            "codice": "9212069",
+            "nome": "SEZ. RIVOLI",
+            "regione": "PIEMONTE",
+            "provincia": "TO"
+        },
+        {
+            "codice": "9212051",
+            "nome": "SEZ. S.SALVATORE MONFERRATO",
+            "regione": "PIEMONTE",
+            "provincia": "AL"
+        },
+        {
+            "codice": "9212011",
+            "nome": "SEZ. SALUZZO",
+            "regione": "PIEMONTE",
+            "provincia": "CN"
+        },
+        {
+            "codice": "9212033",
+            "nome": "SEZ. SAVIGLIANO",
+            "regione": "PIEMONTE",
+            "provincia": "CN"
+        },
+        {
+            "codice": "9212030",
+            "nome": "SEZ. STRESA",
+            "regione": "PIEMONTE",
+            "provincia": "VB"
+        },
+        {
+            "codice": "9212004",
+            "nome": "SEZ. SUSA",
+            "regione": "PIEMONTE",
+            "provincia": "TO"
+        },
+        {
+            "codice": "9212001",
+            "nome": "SEZ. TORINO",
+            "regione": "PIEMONTE",
+            "provincia": "TO"
+        },
+        {
+            "codice": "9212040",
+            "nome": "SEZ. TORTONA",
+            "regione": "PIEMONTE",
+            "provincia": "AL"
+        },
+        {
+            "codice": "9212080",
+            "nome": "SEZ. TRIVERO",
+            "regione": "PIEMONTE",
+            "provincia": "BI"
+        },
+        {
+            "codice": "9212019",
+            "nome": "SEZ. UGET TORINO",
+            "regione": "PIEMONTE",
+            "provincia": "TO"
+        },
+        {
+            "codice": "9212021",
+            "nome": "SEZ. UGET VALPELLICE - TORRE PELLICE",
+            "regione": "PIEMONTE",
+            "provincia": "TO"
+        },
+        {
+            "codice": "9212065",
+            "nome": "SEZ. VAL DELLA TORRE",
+            "regione": "PIEMONTE",
+            "provincia": "TO"
+        },
+        {
+            "codice": "9212057",
+            "nome": "SEZ. VALENZA",
+            "regione": "PIEMONTE",
+            "provincia": "AL"
+        },
+        {
+            "codice": "9212049",
+            "nome": "SEZ. VALGERMANASCA",
+            "regione": "PIEMONTE",
+            "provincia": "TO"
+        },
+        {
+            "codice": "9212056",
+            "nome": "SEZ. VALLE VIGEZZO",
+            "regione": "PIEMONTE",
+            "provincia": "VB"
+        },
+        {
+            "codice": "9212029",
+            "nome": "SEZ. VALSESSERA",
+            "regione": "PIEMONTE",
+            "provincia": "BI"
+        },
+        {
+            "codice": "9212002",
+            "nome": "SEZ. VARALLO SESIA",
+            "regione": "PIEMONTE",
+            "provincia": "VC"
+        },
+        {
+            "codice": "9212055",
+            "nome": "SEZ. VARZO",
+            "regione": "PIEMONTE",
+            "provincia": "VB"
+        },
+        {
+            "codice": "9212042",
+            "nome": "SEZ. VENARIA REALE",
+            "regione": "PIEMONTE",
+            "provincia": "TO"
+        },
+        {
+            "codice": "9212007",
+            "nome": "SEZ. VERBANO-VERBANIA",
+            "regione": "PIEMONTE",
+            "provincia": "VB"
+        },
+        {
+            "codice": "9212016",
+            "nome": "SEZ. VERCELLI",
+            "regione": "PIEMONTE",
+            "provincia": "VC"
+        },
+        {
+            "codice": "9212074",
+            "nome": "SEZ. VIGONE",
+            "regione": "PIEMONTE",
+            "provincia": "TO"
+        },
+        {
+            "codice": "9212022",
+            "nome": "SEZ. VILLADOSSOLA",
+            "regione": "PIEMONTE",
+            "provincia": "VB"
+        },
+        {
+            "codice": "9212053",
+            "nome": "SEZ. VOLPIANO",
+            "regione": "PIEMONTE",
+            "provincia": "TO"
+        },
+        {
+            "codice": "9240002",
+            "nome": "SEZ. BARI",
+            "regione": "PUGLIA",
+            "provincia": "BA"
+        },
+        {
+            "codice": "9240003",
+            "nome": "SEZ. FOGGIA",
+            "regione": "PUGLIA",
+            "provincia": "FG"
+        },
+        {
+            "codice": "9240001",
+            "nome": "SEZ. GIOIA DEL COLLE",
+            "regione": "PUGLIA",
+            "provincia": "BA"
+        },
+        {
+            "codice": "9240004",
+            "nome": "SEZ. GROTTAGLIE",
+            "regione": "PUGLIA",
+            "provincia": "TA"
+        },
+        {
+            "codice": "9240005",
+            "nome": "SEZ. LECCE",
+            "regione": "PUGLIA",
+            "provincia": "LE"
+        },
+        {
+            "codice": "9248001",
+            "nome": "SEZ. CAGLIARI",
+            "regione": "SARDEGNA",
+            "provincia": "CA"
+        },
+        {
+            "codice": "9248002",
+            "nome": "SEZ. NUORO",
+            "regione": "SARDEGNA",
+            "provincia": "NU"
+        },
+        {
+            "codice": "9248004",
+            "nome": "SEZ. ORISTANO",
+            "regione": "SARDEGNA",
+            "provincia": "OR"
+        },
+        {
+            "codice": "9248003",
+            "nome": "SEZ. SASSARI",
+            "regione": "SARDEGNA",
+            "provincia": "SS"
+        },
+        {
+            "codice": "9248005",
+            "nome": "SEZ. VILLAGRANDE-OGLIASTRA",
+            "regione": "SARDEGNA",
+            "provincia": "OG"
+        },
+        {
+            "codice": "9246009",
+            "nome": "SEZ. ACIREALE",
+            "regione": "SICILIA",
+            "provincia": "CT"
+        },
+        {
+            "codice": "9246010",
+            "nome": "SEZ. BELPASSO",
+            "regione": "SICILIA",
+            "provincia": "CT"
+        },
+        {
+            "codice": "9246017",
+            "nome": "SEZ. BRONTE",
+            "regione": "SICILIA",
+            "provincia": "CT"
+        },
+        {
+            "codice": "9246020",
+            "nome": "SEZ. CACCAMO",
+            "regione": "SICILIA",
+            "provincia": "PA"
+        },
+        {
+            "codice": "9246001",
+            "nome": "SEZ. CATANIA",
+            "regione": "SICILIA",
+            "provincia": "CT"
+        },
+        {
+            "codice": "9246016",
+            "nome": "SEZ. CEFALU'",
+            "regione": "SICILIA",
+            "provincia": "PA"
+        },
+        {
+            "codice": "9246019",
+            "nome": "SEZ. ERICE",
+            "regione": "SICILIA",
+            "provincia": "TP"
+        },
+        {
+            "codice": "9246005",
+            "nome": "SEZ. GIARRE",
+            "regione": "SICILIA",
+            "provincia": "CT"
+        },
+        {
+            "codice": "9246004",
+            "nome": "SEZ. LINGUAGLOSSA",
+            "regione": "SICILIA",
+            "provincia": "CT"
+        },
+        {
+            "codice": "9246006",
+            "nome": "SEZ. MESSINA",
+            "regione": "SICILIA",
+            "provincia": "ME"
+        },
+        {
+            "codice": "9246018",
+            "nome": "SEZ. NOVARA DI SICILIA",
+            "regione": "SICILIA",
+            "provincia": "ME"
+        },
+        {
+            "codice": "9246002",
+            "nome": "SEZ. PALERMO",
+            "regione": "SICILIA",
+            "provincia": "PA"
+        },
+        {
+            "codice": "9246015",
+            "nome": "SEZ. PEDARA",
+            "regione": "SICILIA",
+            "provincia": "CT"
+        },
+        {
+            "codice": "9246003",
+            "nome": "SEZ. PETRALIA SOTTANA",
+            "regione": "SICILIA",
+            "provincia": "PA"
+        },
+        {
+            "codice": "9246007",
+            "nome": "SEZ. POLIZZI GENEROSA",
+            "regione": "SICILIA",
+            "provincia": "PA"
+        },
+        {
+            "codice": "9246014",
+            "nome": "SEZ. RAGUSA",
+            "regione": "SICILIA",
+            "provincia": "RG"
+        },
+        {
+            "codice": "9246013",
+            "nome": "SEZ. SIRACUSA",
+            "regione": "SICILIA",
+            "provincia": "SR"
+        },
+        {
+            "codice": "9226009",
+            "nome": "SEZ. AREZZO",
+            "regione": "TOSCANA",
+            "provincia": "AR"
+        },
+        {
+            "codice": "9226024",
+            "nome": "SEZ. BARGA",
+            "regione": "TOSCANA",
+            "provincia": "LU"
+        },
+        {
+            "codice": "9226005",
+            "nome": "SEZ. CARRARA",
+            "regione": "TOSCANA",
+            "provincia": "MS"
+        },
+        {
+            "codice": "9226021",
+            "nome": "SEZ. CASTELNUOVO GARFAGNANA",
+            "regione": "TOSCANA",
+            "provincia": "LU"
+        },
+        {
+            "codice": "9226008",
+            "nome": "SEZ. EMILIO BERTINI-PRATO",
+            "regione": "TOSCANA",
+            "provincia": "PO"
+        },
+        {
+            "codice": "9226001",
+            "nome": "SEZ. FIRENZE",
+            "regione": "TOSCANA",
+            "provincia": "FI"
+        },
+        {
+            "codice": "9226019",
+            "nome": "SEZ. FIVIZZANO",
+            "regione": "TOSCANA",
+            "provincia": "MS"
+        },
+        {
+            "codice": "9226012",
+            "nome": "SEZ. FORTE DEI MARMI",
+            "regione": "TOSCANA",
+            "provincia": "LU"
+        },
+        {
+            "codice": "9226020",
+            "nome": "SEZ. GROSSETO",
+            "regione": "TOSCANA",
+            "provincia": "GR"
+        },
+        {
+            "codice": "9226004",
+            "nome": "SEZ. LIVORNO",
+            "regione": "TOSCANA",
+            "provincia": "LI"
+        },
+        {
+            "codice": "9226006",
+            "nome": "SEZ. LUCCA",
+            "regione": "TOSCANA",
+            "provincia": "LU"
+        },
+        {
+            "codice": "9226013",
+            "nome": "SEZ. MASSA",
+            "regione": "TOSCANA",
+            "provincia": "MS"
+        },
+        {
+            "codice": "9226015",
+            "nome": "SEZ. MONTAGNA PISTOIESE-MARESCA",
+            "regione": "TOSCANA",
+            "provincia": "PT"
+        },
+        {
+            "codice": "9226026",
+            "nome": "SEZ. PESCIA",
+            "regione": "TOSCANA",
+            "provincia": "PT"
+        },
+        {
+            "codice": "9226016",
+            "nome": "SEZ. PIETRASANTA",
+            "regione": "TOSCANA",
+            "provincia": "LU"
+        },
+        {
+            "codice": "9226003",
+            "nome": "SEZ. PISA",
+            "regione": "TOSCANA",
+            "provincia": "PI"
+        },
+        {
+            "codice": "9226007",
+            "nome": "SEZ. PISTOIA",
+            "regione": "TOSCANA",
+            "provincia": "PT"
+        },
+        {
+            "codice": "9226025",
+            "nome": "SEZ. PONTEDERA",
+            "regione": "TOSCANA",
+            "provincia": "PI"
+        },
+        {
+            "codice": "9226017",
+            "nome": "SEZ. PONTREMOLI",
+            "regione": "TOSCANA",
+            "provincia": "MS"
+        },
+        {
+            "codice": "9226022",
+            "nome": "SEZ. SANSEPOLCRO",
+            "regione": "TOSCANA",
+            "provincia": "AR"
+        },
+        {
+            "codice": "9226027",
+            "nome": "SEZ. SCANDICCI",
+            "regione": "TOSCANA",
+            "provincia": "FI"
+        },
+        {
+            "codice": "9226011",
+            "nome": "SEZ. SESTO FIORENTINO",
+            "regione": "TOSCANA",
+            "provincia": "FI"
+        },
+        {
+            "codice": "9226002",
+            "nome": "SEZ. SIENA",
+            "regione": "TOSCANA",
+            "provincia": "SI"
+        },
+        {
+            "codice": "9226028",
+            "nome": "SEZ. STIA",
+            "regione": "TOSCANA",
+            "provincia": "AR"
+        },
+        {
+            "codice": "9226018",
+            "nome": "SEZ. VALDARNO INFERIORE",
+            "regione": "TOSCANA",
+            "provincia": "FI"
+        },
+        {
+            "codice": "9226023",
+            "nome": "SEZ. VALDARNO SUPERIORE",
+            "regione": "TOSCANA",
+            "provincia": "AR"
+        },
+        {
+            "codice": "9226010",
+            "nome": "SEZ. VIAREGGIO",
+            "regione": "TOSCANA",
+            "provincia": "LU"
+        },
+        {
+            "codice": "9219001",
+            "nome": "SEZ. APPIANO C.A.I. A.A.",
+            "regione": "ALTO ADIGE",
+            "provincia": "BZ"
+        },
+        {
+            "codice": "9219002",
+            "nome": "SEZ. BOLZANO",
+            "regione": "ALTO ADIGE",
+            "provincia": "BZ"
+        },
+        {
+            "codice": "9219013",
+            "nome": "SEZ. BRENNERO C.A.I. A.A.",
+            "regione": "ALTO ADIGE",
+            "provincia": "BZ"
+        },
+        {
+            "codice": "9219003",
+            "nome": "SEZ. BRESSANONE C.A.I. A.A.",
+            "regione": "ALTO ADIGE",
+            "provincia": "BZ"
+        },
+        {
+            "codice": "9219004",
+            "nome": "SEZ. BRONZOLO C.A.I. A.A.",
+            "regione": "ALTO ADIGE",
+            "provincia": "BZ"
+        },
+        {
+            "codice": "9219005",
+            "nome": "SEZ. BRUNICO C.A.I. A.A.",
+            "regione": "ALTO ADIGE",
+            "provincia": "BZ"
+        },
+        {
+            "codice": "9219006",
+            "nome": "SEZ. CHIUSA C.A.I A.A.",
+            "regione": "ALTO ADIGE",
+            "provincia": "BZ"
+        },
+        {
+            "codice": "9219007",
+            "nome": "SEZ. EGNA C.A.I. A.A.",
+            "regione": "ALTO ADIGE",
+            "provincia": "BZ"
+        },
+        {
+            "codice": "9219015",
+            "nome": "SEZ. LAIVES",
+            "regione": "ALTO ADIGE",
+            "provincia": "BZ"
+        },
+        {
+            "codice": "9219009",
+            "nome": "SEZ. MERANO C.A.I. A.A.",
+            "regione": "ALTO ADIGE",
+            "provincia": "BZ"
+        },
+        {
+            "codice": "9218001",
+            "nome": "SEZ. S.A.T.",
+            "regione": "TRENTINO - SAT",
+            "provincia": "TN"
+        },
+        {
+            "codice": "9219014",
+            "nome": "SEZ. SALORNO C.A.I. A.A.",
+            "regione": "ALTO ADIGE",
+            "provincia": "BZ"
+        },
+        {
+            "codice": "9219010",
+            "nome": "SEZ. VAL BADIA C.A.I. A.A.",
+            "regione": "ALTO ADIGE",
+            "provincia": "BZ"
+        },
+        {
+            "codice": "9219011",
+            "nome": "SEZ. VAL GARDENA C.A.I.A.A.",
+            "regione": "ALTO ADIGE",
+            "provincia": "BZ"
+        },
+        {
+            "codice": "9219012",
+            "nome": "SEZ. VIPITENO C.A.I. A.A.",
+            "regione": "ALTO ADIGE",
+            "provincia": "BZ"
+        },
+        {
+            "codice": "9230005",
+            "nome": "SEZ. CITTA' DI CASTELLO",
+            "regione": "UMBRIA",
+            "provincia": "PG"
+        },
+        {
+            "codice": "9230004",
+            "nome": "SEZ. FOLIGNO",
+            "regione": "UMBRIA",
+            "provincia": "PG"
+        },
+        {
+            "codice": "9230007",
+            "nome": "SEZ. GUALDO TADINO",
+            "regione": "UMBRIA",
+            "provincia": "PG"
+        },
+        {
+            "codice": "9230006",
+            "nome": "SEZ. GUBBIO",
+            "regione": "UMBRIA",
+            "provincia": "PG"
+        },
+        {
+            "codice": "9230008",
+            "nome": "SEZ. ORVIETO",
+            "regione": "UMBRIA",
+            "provincia": "TR"
+        },
+        {
+            "codice": "9230001",
+            "nome": "SEZ. PERUGIA",
+            "regione": "UMBRIA",
+            "provincia": "PG"
+        },
+        {
+            "codice": "9230002",
+            "nome": "SEZ. SPOLETO",
+            "regione": "UMBRIA",
+            "provincia": "PG"
+        },
+        {
+            "codice": "9230003",
+            "nome": "SEZ. TERNI",
+            "regione": "UMBRIA",
+            "provincia": "TR"
+        },
+        {
+            "codice": "9214001",
+            "nome": "SEZ. AOSTA",
+            "regione": "VALLE D'AOSTA",
+            "provincia": "AO"
+        },
+        {
+            "codice": "9214004",
+            "nome": "SEZ. CHATILLON",
+            "regione": "VALLE D'AOSTA",
+            "provincia": "AO"
+        },
+        {
+            "codice": "9214002",
+            "nome": "SEZ. GRESSONEY",
+            "regione": "VALLE D'AOSTA",
+            "provincia": "AO"
+        },
+        {
+            "codice": "9214003",
+            "nome": "SEZ. VERRES",
+            "regione": "VALLE D'AOSTA",
+            "provincia": "AO"
+        },
+        {
+            "codice": "9220001",
+            "nome": "SEZ. AGORDO",
+            "regione": "VENETO",
+            "provincia": "BL"
+        },
+        {
+            "codice": "9220065",
+            "nome": "SEZ. ALPAGO",
+            "regione": "VENETO",
+            "provincia": "BL"
+        },
+        {
+            "codice": "9220024",
+            "nome": "SEZ. ARZIGNANO",
+            "regione": "VENETO",
+            "provincia": "VI"
+        },
+        {
+            "codice": "9220040",
+            "nome": "SEZ. ASIAGO",
+            "regione": "VENETO",
+            "provincia": "VI"
+        },
+        {
+            "codice": "9220002",
+            "nome": "SEZ. AURONZO DI CADORE",
+            "regione": "VENETO",
+            "provincia": "BL"
+        },
+        {
+            "codice": "9220010",
+            "nome": "SEZ. BASSANO DEL GRAPPA",
+            "regione": "VENETO",
+            "provincia": "VI"
+        },
+        {
+            "codice": "9220006",
+            "nome": "SEZ. BELLUNO",
+            "regione": "VENETO",
+            "provincia": "BL"
+        },
+        {
+            "codice": "9220050",
+            "nome": "SEZ. BOSCO CHIESANUOVA",
+            "regione": "VENETO",
+            "provincia": "VR"
+        },
+        {
+            "codice": "9220035",
+            "nome": "SEZ. CALALZO DI CADORE",
+            "regione": "VENETO",
+            "provincia": "BL"
+        },
+        {
+            "codice": "9220048",
+            "nome": "SEZ. CAMPOSAMPIERO",
+            "regione": "VENETO",
+            "provincia": "PD"
+        },
+        {
+            "codice": "9220066",
+            "nome": "SEZ. CAPRILE",
+            "regione": "VENETO",
+            "provincia": "BL"
+        },
+        {
+            "codice": "9220067",
+            "nome": "SEZ. CAPRINO VERONESE",
+            "regione": "VENETO",
+            "provincia": "VR"
+        },
+        {
+            "codice": "9220016",
+            "nome": "SEZ. CASTELFRANCO VENETO",
+            "regione": "VENETO",
+            "provincia": "TV"
+        },
+        {
+            "codice": "9220062",
+            "nome": "SEZ. CESARE BATTISTI",
+            "regione": "VENETO",
+            "provincia": "VR"
+        },
+        {
+            "codice": "9220025",
+            "nome": "SEZ. CHIOGGIA",
+            "regione": "VENETO",
+            "provincia": "VE"
+        },
+        {
+            "codice": "9220020",
+            "nome": "SEZ. CITTADELLA",
+            "regione": "VENETO",
+            "provincia": "PD"
+        },
+        {
+            "codice": "9220018",
+            "nome": "SEZ. CONEGLIANO",
+            "regione": "VENETO",
+            "provincia": "TV"
+        },
+        {
+            "codice": "9220011",
+            "nome": "SEZ. CORTINA D'AMPEZZO",
+            "regione": "VENETO",
+            "provincia": "BL"
+        },
+        {
+            "codice": "9220031",
+            "nome": "SEZ. DOLO",
+            "regione": "VENETO",
+            "provincia": "VE"
+        },
+        {
+            "codice": "9220039",
+            "nome": "SEZ. DOMEGGE DI CADORE",
+            "regione": "VENETO",
+            "provincia": "BL"
+        },
+        {
+            "codice": "9220057",
+            "nome": "SEZ. DUEVILLE",
+            "regione": "VENETO",
+            "provincia": "VI"
+        },
+        {
+            "codice": "9220032",
+            "nome": "SEZ. ESTE",
+            "regione": "VENETO",
+            "provincia": "PD"
+        },
+        {
+            "codice": "9220013",
+            "nome": "SEZ. FELTRE",
+            "regione": "VENETO",
+            "provincia": "BL"
+        },
+        {
+            "codice": "9220053",
+            "nome": "SEZ. FIAMME GIALLE",
+            "regione": "VENETO",
+            "provincia": "TN"
+        },
+        {
+            "codice": "9220064",
+            "nome": "SEZ. FIUME",
+            "regione": "VENETO",
+            "provincia": "BL"
+        },
+        {
+            "codice": "9220063",
+            "nome": "SEZ. LEGNAGO",
+            "regione": "VENETO",
+            "provincia": "VR"
+        },
+        {
+            "codice": "9220038",
+            "nome": "SEZ. LENDINARA",
+            "regione": "VENETO",
+            "provincia": "RO"
+        },
+        {
+            "codice": "9220044",
+            "nome": "SEZ. LIVINALLONGO - COLLE",
+            "regione": "VENETO",
+            "provincia": "BL"
+        },
+        {
+            "codice": "9220041",
+            "nome": "SEZ. LONGARONE",
+            "regione": "VENETO",
+            "provincia": "BL"
+        },
+        {
+            "codice": "9220015",
+            "nome": "SEZ. LONIGO",
+            "regione": "VENETO",
+            "provincia": "VI"
+        },
+        {
+            "codice": "9220049",
+            "nome": "SEZ. LORENZAGO",
+            "regione": "VENETO",
+            "provincia": "BL"
+        },
+        {
+            "codice": "9220043",
+            "nome": "SEZ. LOZZO DI CADORE",
+            "regione": "VENETO",
+            "provincia": "BL"
+        },
+        {
+            "codice": "9220046",
+            "nome": "SEZ. MALO",
+            "regione": "VENETO",
+            "provincia": "VI"
+        },
+        {
+            "codice": "9220026",
+            "nome": "SEZ. MAROSTICA",
+            "regione": "VENETO",
+            "provincia": "VI"
+        },
+        {
+            "codice": "9220021",
+            "nome": "SEZ. MESTRE",
+            "regione": "VENETO",
+            "provincia": "VE"
+        },
+        {
+            "codice": "9220055",
+            "nome": "SEZ. MIRANO",
+            "regione": "VENETO",
+            "provincia": "VE"
+        },
+        {
+            "codice": "9220034",
+            "nome": "SEZ. MONTEBELLO VICENTINO",
+            "regione": "VENETO",
+            "provincia": "VI"
+        },
+        {
+            "codice": "9220019",
+            "nome": "SEZ. MONTEBELLUNA",
+            "regione": "VENETO",
+            "provincia": "TV"
+        },
+        {
+            "codice": "9220028",
+            "nome": "SEZ. MONTECCHIO MAGGIORE",
+            "regione": "VENETO",
+            "provincia": "VI"
+        },
+        {
+            "codice": "9220051",
+            "nome": "SEZ. MOTTA DI LIVENZA",
+            "regione": "VENETO",
+            "provincia": "TV"
+        },
+        {
+            "codice": "9220052",
+            "nome": "SEZ. ODERZO",
+            "regione": "VENETO",
+            "provincia": "TV"
+        },
+        {
+            "codice": "9220008",
+            "nome": "SEZ. PADOVA",
+            "regione": "VENETO",
+            "provincia": "PD"
+        },
+        {
+            "codice": "9220022",
+            "nome": "SEZ. PIEVE DI CADORE",
+            "regione": "VENETO",
+            "provincia": "BL"
+        },
+        {
+            "codice": "9220054",
+            "nome": "SEZ. PIEVE DI SOLIGO",
+            "regione": "VENETO",
+            "provincia": "TV"
+        },
+        {
+            "codice": "9220058",
+            "nome": "SEZ. PONTE PIAVE SALGAREDA",
+            "regione": "VENETO",
+            "provincia": "TV"
+        },
+        {
+            "codice": "9220030",
+            "nome": "SEZ. PORTOGRUARO",
+            "regione": "VENETO",
+            "provincia": "VE"
+        },
+        {
+            "codice": "9220045",
+            "nome": "SEZ. RECOARO TERME",
+            "regione": "VENETO",
+            "provincia": "VI"
+        },
+        {
+            "codice": "9220023",
+            "nome": "SEZ. ROVIGO",
+            "regione": "VENETO",
+            "provincia": "RO"
+        },
+        {
+            "codice": "9220060",
+            "nome": "SEZ. S.BONIFACIO",
+            "regione": "VENETO",
+            "provincia": "VR"
+        },
+        {
+            "codice": "9220036",
+            "nome": "SEZ. S.DONA' DI PIAVE",
+            "regione": "VENETO",
+            "provincia": "VE"
+        },
+        {
+            "codice": "9220059",
+            "nome": "SEZ. S.PIETRO IN CARIANO",
+            "regione": "VENETO",
+            "provincia": "VR"
+        },
+        {
+            "codice": "9220027",
+            "nome": "SEZ. S.VITO DI CADORE",
+            "regione": "VENETO",
+            "provincia": "BL"
+        },
+        {
+            "codice": "9220007",
+            "nome": "SEZ. SCHIO",
+            "regione": "VENETO",
+            "provincia": "VI"
+        },
+        {
+            "codice": "9220056",
+            "nome": "SEZ. SPRESIANO",
+            "regione": "VENETO",
+            "provincia": "TV"
+        },
+        {
+            "codice": "9220014",
+            "nome": "SEZ. THIENE",
+            "regione": "VENETO",
+            "provincia": "VI"
+        },
+        {
+            "codice": "9220061",
+            "nome": "SEZ. TREGNAGO",
+            "regione": "VENETO",
+            "provincia": "VR"
+        },
+        {
+            "codice": "9220009",
+            "nome": "SEZ. TREVISO",
+            "regione": "VENETO",
+            "provincia": "TV"
+        },
+        {
+            "codice": "9220037",
+            "nome": "SEZ. VAL DI ZOLDO",
+            "regione": "VENETO",
+            "provincia": "BL"
+        },
+        {
+            "codice": "9220042",
+            "nome": "SEZ. VALCOMELICO",
+            "regione": "VENETO",
+            "provincia": "BL"
+        },
+        {
+            "codice": "9220012",
+            "nome": "SEZ. VALDAGNO",
+            "regione": "VENETO",
+            "provincia": "VI"
+        },
+        {
+            "codice": "9220005",
+            "nome": "SEZ. VENEZIA",
+            "regione": "VENETO",
+            "provincia": "VE"
+        },
+        {
+            "codice": "9220003",
+            "nome": "SEZ. VERONA",
+            "regione": "VENETO",
+            "provincia": "VR"
+        },
+        {
+            "codice": "9220004",
+            "nome": "SEZ. VICENZA",
+            "regione": "VENETO",
+            "provincia": "VI"
+        },
+        {
+            "codice": "9220047",
+            "nome": "SEZ. VIGO DI CADORE",
+            "regione": "VENETO",
+            "provincia": "BL"
+        },
+        {
+            "codice": "9220017",
+            "nome": "SEZ. VITTORIO VENETO",
+            "regione": "VENETO",
+            "provincia": "TV"
+        }
+    ],
+    "sottosezioni": [
+        {
+            "codice": "9101002",
+            "nome": "GRUPPO CENTRALE C.A.A.I.",
+            "regione": "EXTRA REGIONE",
+            "provincia": "MI",
+            "codiceSezionePadre": "9200001"
+        },
+        {
+            "codice": "9101001",
+            "nome": "GRUPPO OCCIDENTALE C.A.A.I.",
+            "regione": "EXTRA REGIONE",
+            "provincia": "TO",
+            "codiceSezionePadre": "9200001"
+        },
+        {
+            "codice": "9101003",
+            "nome": "GRUPPO ORIENTALE C.A.A.I.",
+            "regione": "EXTRA REGIONE",
+            "provincia": "BZ",
+            "codiceSezionePadre": "9200001"
+        },
+        {
+            "codice": "9102007",
+            "nome": "AGAI COLL. ABRUZZO",
+            "regione": "EXTRA REGIONE",
+            "provincia": "AQ",
+            "codiceSezionePadre": "9200002"
+        },
+        {
+            "codice": "9102005",
+            "nome": "AGAI COLL. ALTO ADIGE",
+            "regione": "EXTRA REGIONE",
+            "provincia": "BZ",
+            "codiceSezionePadre": "9200002"
+        },
+        {
+            "codice": "9102013",
+            "nome": "AGAI COLL. CAMPANIA",
+            "regione": "EXTRA REGIONE",
+            "provincia": "NA",
+            "codiceSezionePadre": "9200002"
+        },
+        {
+            "codice": "9102011",
+            "nome": "AGAI COLL. EMILIA",
+            "regione": "EXTRA REGIONE",
+            "provincia": "RE",
+            "codiceSezionePadre": "9200002"
+        },
+        {
+            "codice": "9102012",
+            "nome": "AGAI COLL. FRIULI V. G.",
+            "regione": "EXTRA REGIONE",
+            "provincia": "TS",
+            "codiceSezionePadre": "9200002"
+        },
+        {
+            "codice": "9102014",
+            "nome": "AGAI COLL. LIGURIA",
+            "regione": "EXTRA REGIONE",
+            "provincia": "SV",
+            "codiceSezionePadre": "9200002"
+        },
+        {
+            "codice": "9102003",
+            "nome": "AGAI COLL. LOMBARDIA",
+            "regione": "EXTRA REGIONE",
+            "provincia": "SO",
+            "codiceSezionePadre": "9200002"
+        },
+        {
+            "codice": "9102009",
+            "nome": "AGAI COLL. MARCHE",
+            "regione": "EXTRA REGIONE",
+            "provincia": "AP",
+            "codiceSezionePadre": "9200002"
+        },
+        {
+            "codice": "9102001",
+            "nome": "AGAI COLL. PIEMONTE",
+            "regione": "EXTRA REGIONE",
+            "provincia": "TO",
+            "codiceSezionePadre": "9200002"
+        },
+        {
+            "codice": "9102008",
+            "nome": "AGAI COLL. SICILIA",
+            "regione": "EXTRA REGIONE",
+            "provincia": "CT",
+            "codiceSezionePadre": "9200002"
+        },
+        {
+            "codice": "9102010",
+            "nome": "AGAI COLL. TOSCANA",
+            "regione": "EXTRA REGIONE",
+            "provincia": "PO",
+            "codiceSezionePadre": "9200002"
+        },
+        {
+            "codice": "9102004",
+            "nome": "AGAI COLL. TRENTINO",
+            "regione": "EXTRA REGIONE",
+            "provincia": "TN",
+            "codiceSezionePadre": "9200002"
+        },
+        {
+            "codice": "9102002",
+            "nome": "AGAI COLL. VALLE D'AOSTA",
+            "regione": "EXTRA REGIONE",
+            "provincia": "AO",
+            "codiceSezionePadre": "9200002"
+        },
+        {
+            "codice": "9102006",
+            "nome": "AGAI COLL. VENETO",
+            "regione": "EXTRA REGIONE",
+            "provincia": "BL",
+            "codiceSezionePadre": "9200002"
+        },
+        {
+            "codice": "9110001",
+            "nome": "S.SEZ. ARENZANO",
+            "regione": "LIGURIA",
+            "provincia": "GE",
+            "codiceSezionePadre": "9210001"
+        },
+        {
+            "codice": "9110003",
+            "nome": "S.SEZ. CORNIGLIANO",
+            "regione": "LIGURIA",
+            "provincia": "GE",
+            "codiceSezionePadre": "9210001"
+        },
+        {
+            "codice": "9110009",
+            "nome": "S.SEZ. SORI",
+            "regione": "LIGURIA",
+            "provincia": "GE",
+            "codiceSezionePadre": "9210001"
+        },
+        {
+            "codice": "9110006",
+            "nome": "S.SEZ. CENGIO",
+            "regione": "LIGURIA",
+            "provincia": "SV",
+            "codiceSezionePadre": "9210003"
+        },
+        {
+            "codice": "9110007",
+            "nome": "S.SEZ. VALBORMIDA",
+            "regione": "LIGURIA",
+            "provincia": "SV",
+            "codiceSezionePadre": "9210003"
+        },
+        {
+            "codice": "9110004",
+            "nome": "S.SEZ. VAL DI VARA-RIVIERA",
+            "regione": "LIGURIA",
+            "provincia": "SP",
+            "codiceSezionePadre": "9210004"
+        },
+        {
+            "codice": "9110008",
+            "nome": "S.SEZ. GE-SESTRI (diventata Sezione)",
+            "regione": "LIGURIA",
+            "provincia": "GE",
+            "codiceSezionePadre": "9210005"
+        },
+        {
+            "codice": "9112046",
+            "nome": "S.SEZ. C.R.A.L. C.R.T.",
+            "regione": "PIEMONTE",
+            "provincia": "TO",
+            "codiceSezionePadre": "9212001"
+        },
+        {
+            "codice": "9112020",
+            "nome": "S.SEZ. G.E.A.T.",
+            "regione": "PIEMONTE",
+            "provincia": "TO",
+            "codiceSezionePadre": "9212001"
+        },
+        {
+            "codice": "9112023",
+            "nome": "S.SEZ. S.U.C.A.I.",
+            "regione": "PIEMONTE",
+            "provincia": "TO",
+            "codiceSezionePadre": "9212001"
+        },
+        {
+            "codice": "9112037",
+            "nome": "S.SEZ. SANTENA",
+            "regione": "PIEMONTE",
+            "provincia": "TO",
+            "codiceSezionePadre": "9212001"
+        },
+        {
+            "codice": "9112022",
+            "nome": "S.SEZ. SETTIMO TORINESE",
+            "regione": "PIEMONTE",
+            "provincia": "TO",
+            "codiceSezionePadre": "9212001"
+        },
+        {
+            "codice": "9112024",
+            "nome": "S.SEZ. U.E.T.",
+            "regione": "PIEMONTE",
+            "provincia": "TO",
+            "codiceSezionePadre": "9212001"
+        },
+        {
+            "codice": "9112025",
+            "nome": "S.SEZ. ALAGNA",
+            "regione": "PIEMONTE",
+            "provincia": "VC",
+            "codiceSezionePadre": "9212002"
+        },
+        {
+            "codice": "9112026",
+            "nome": "S.SEZ. BORGOSESIA",
+            "regione": "PIEMONTE",
+            "provincia": "VC",
+            "codiceSezionePadre": "9212002"
+        },
+        {
+            "codice": "9112027",
+            "nome": "S.SEZ. GHEMME",
+            "regione": "PIEMONTE",
+            "provincia": "NO",
+            "codiceSezionePadre": "9212002"
+        },
+        {
+            "codice": "9112028",
+            "nome": "S.SEZ. GRIGNASCO",
+            "regione": "PIEMONTE",
+            "provincia": "NO",
+            "codiceSezionePadre": "9212002"
+        },
+        {
+            "codice": "9112029",
+            "nome": "S.SEZ. ROMAGNANO",
+            "regione": "PIEMONTE",
+            "provincia": "NO",
+            "codiceSezionePadre": "9212002"
+        },
+        {
+            "codice": "9112030",
+            "nome": "S.SEZ. SCOPELLO",
+            "regione": "PIEMONTE",
+            "provincia": "VC",
+            "codiceSezionePadre": "9212002"
+        },
+        {
+            "codice": "9112040",
+            "nome": "S.SEZ. BORGO SAN DALMAZZO",
+            "regione": "PIEMONTE",
+            "provincia": "CN",
+            "codiceSezionePadre": "9212006"
+        },
+        {
+            "codice": "9112010",
+            "nome": "S.SEZ. BUSCA",
+            "regione": "PIEMONTE",
+            "provincia": "CN",
+            "codiceSezionePadre": "9212006"
+        },
+        {
+            "codice": "9112012",
+            "nome": "S.SEZ. DRONERO",
+            "regione": "PIEMONTE",
+            "provincia": "CN",
+            "codiceSezionePadre": "9212006"
+        },
+        {
+            "codice": "9112011",
+            "nome": "S.SEZ. GRUPPO SPELEOLOGICO",
+            "regione": "PIEMONTE",
+            "provincia": "CN",
+            "codiceSezionePadre": "9212006"
+        },
+        {
+            "codice": "9112033",
+            "nome": "S.SEZ. SPARONE",
+            "regione": "PIEMONTE",
+            "provincia": "TO",
+            "codiceSezionePadre": "9212008"
+        },
+        {
+            "codice": "9112008",
+            "nome": "S.SEZ. CIGLIANO",
+            "regione": "PIEMONTE",
+            "provincia": "VC",
+            "codiceSezionePadre": "9212013"
+        },
+        {
+            "codice": "9112039",
+            "nome": "S.SEZ. FOGLIZZO",
+            "regione": "PIEMONTE",
+            "provincia": "TO",
+            "codiceSezionePadre": "9212013"
+        },
+        {
+            "codice": "9112041",
+            "nome": "S.SEZ. GASSINO TORINESE",
+            "regione": "PIEMONTE",
+            "provincia": "TO",
+            "codiceSezionePadre": "9212013"
+        },
+        {
+            "codice": "9112009",
+            "nome": "S.SEZ. SALUGGIA",
+            "regione": "PIEMONTE",
+            "provincia": "VC",
+            "codiceSezionePadre": "9212013"
+        },
+        {
+            "codice": "9112017",
+            "nome": "S.SEZ. OLEGGIO MEZZOMERICO",
+            "regione": "PIEMONTE",
+            "provincia": "NO",
+            "codiceSezionePadre": "9212014"
+        },
+        {
+            "codice": "9112031",
+            "nome": "S.SEZ. GATTINARA",
+            "regione": "PIEMONTE",
+            "provincia": "VC",
+            "codiceSezionePadre": "9212016"
+        },
+        {
+            "codice": "9112049",
+            "nome": "S.SEZ. TROFARELLO",
+            "regione": "PIEMONTE",
+            "provincia": "TO",
+            "codiceSezionePadre": "9212019"
+        },
+        {
+            "codice": "9112002",
+            "nome": "S.SEZ. AVIGLIANA",
+            "regione": "PIEMONTE",
+            "provincia": "TO",
+            "codiceSezionePadre": "9212044"
+        },
+        {
+            "codice": "9112052",
+            "nome": "S.SEZ. VAL DI VIU'",
+            "regione": "PIEMONTE",
+            "provincia": "TO",
+            "codiceSezionePadre": "9212047"
+        },
+        {
+            "codice": "9112050",
+            "nome": "S.SEZ. VALGRANDE",
+            "regione": "PIEMONTE",
+            "provincia": "TO",
+            "codiceSezionePadre": "9212047"
+        },
+        {
+            "codice": "9112054",
+            "nome": "S.SEZ. SAUZE D'OULX",
+            "regione": "PIEMONTE",
+            "provincia": "TO",
+            "codiceSezionePadre": "9212052"
+        },
+        {
+            "codice": "9112051",
+            "nome": "S.SEZ. SALBERTRAND",
+            "regione": "PIEMONTE",
+            "provincia": "TO",
+            "codiceSezionePadre": "9212063"
+        },
+        {
+            "codice": "9112053",
+            "nome": "S.SEZ. CANDIOLO",
+            "regione": "PIEMONTE",
+            "provincia": "TO",
+            "codiceSezionePadre": "9212074"
+        },
+        {
+            "codice": "9114002",
+            "nome": "S.SEZ. BARTHELEMY",
+            "regione": "VALLE D'AOSTA",
+            "provincia": "AO",
+            "codiceSezionePadre": "9214001"
+        },
+        {
+            "codice": "9116142",
+            "nome": "S.SEZ. BERBENNO",
+            "regione": "LOMBARDIA",
+            "provincia": "SO",
+            "codiceSezionePadre": "9216001"
+        },
+        {
+            "codice": "9116109",
+            "nome": "S.SEZ. PONTE IN VALTELLINA",
+            "regione": "LOMBARDIA",
+            "provincia": "SO",
+            "codiceSezionePadre": "9216001"
+        },
+        {
+            "codice": "9116143",
+            "nome": "S.SEZ. TEGLIO (diventata Sezione)",
+            "regione": "LOMBARDIA",
+            "provincia": "SO",
+            "codiceSezionePadre": "9216001"
+        },
+        {
+            "codice": "9116089",
+            "nome": "S.SEZ. TIRANO",
+            "regione": "LOMBARDIA",
+            "provincia": "SO",
+            "codiceSezionePadre": "9216001"
+        },
+        {
+            "codice": "9116140",
+            "nome": "S.SEZ. VALDIDENTRO",
+            "regione": "LOMBARDIA",
+            "provincia": "SO",
+            "codiceSezionePadre": "9216001"
+        },
+        {
+            "codice": "9116003",
+            "nome": "S.SEZ. ALBINO",
+            "regione": "LOMBARDIA",
+            "provincia": "BG",
+            "codiceSezionePadre": "9216002"
+        },
+        {
+            "codice": "9116133",
+            "nome": "S.SEZ. ALTA VALLE SERIANA",
+            "regione": "LOMBARDIA",
+            "provincia": "BG",
+            "codiceSezionePadre": "9216002"
+        },
+        {
+            "codice": "9116004",
+            "nome": "S.SEZ. ALZANO LOMBARDO",
+            "regione": "LOMBARDIA",
+            "provincia": "BG",
+            "codiceSezionePadre": "9216002"
+        },
+        {
+            "codice": "9116120",
+            "nome": "S.SEZ. BRIGNANO GERA D'ADDA",
+            "regione": "LOMBARDIA",
+            "provincia": "BG",
+            "codiceSezionePadre": "9216002"
+        },
+        {
+            "codice": "9116005",
+            "nome": "S.SEZ. CISANO",
+            "regione": "LOMBARDIA",
+            "provincia": "BG",
+            "codiceSezionePadre": "9216002"
+        },
+        {
+            "codice": "9116008",
+            "nome": "S.SEZ. GAZZANIGA",
+            "regione": "LOMBARDIA",
+            "provincia": "BG",
+            "codiceSezionePadre": "9216002"
+        },
+        {
+            "codice": "9116009",
+            "nome": "S.SEZ. LEFFE",
+            "regione": "LOMBARDIA",
+            "provincia": "BG",
+            "codiceSezionePadre": "9216002"
+        },
+        {
+            "codice": "9116010",
+            "nome": "S.SEZ. NEMBRO",
+            "regione": "LOMBARDIA",
+            "provincia": "BG",
+            "codiceSezionePadre": "9216002"
+        },
+        {
+            "codice": "9116013",
+            "nome": "S.SEZ. PONTE SAN PIETRO",
+            "regione": "LOMBARDIA",
+            "provincia": "BG",
+            "codiceSezionePadre": "9216002"
+        },
+        {
+            "codice": "9116138",
+            "nome": "S.SEZ. TRESCORE VALCAVALLINA",
+            "regione": "LOMBARDIA",
+            "provincia": "BG",
+            "codiceSezionePadre": "9216002"
+        },
+        {
+            "codice": "9116128",
+            "nome": "S.SEZ. URGNANO",
+            "regione": "LOMBARDIA",
+            "provincia": "BG",
+            "codiceSezionePadre": "9216002"
+        },
+        {
+            "codice": "9116014",
+            "nome": "S.SEZ. VAL DI SCALVE",
+            "regione": "LOMBARDIA",
+            "provincia": "BG",
+            "codiceSezionePadre": "9216002"
+        },
+        {
+            "codice": "9116007",
+            "nome": "S.SEZ. VALGANDINO",
+            "regione": "LOMBARDIA",
+            "provincia": "BG",
+            "codiceSezionePadre": "9216002"
+        },
+        {
+            "codice": "9116095",
+            "nome": "S.SEZ. VALLE IMAGNA",
+            "regione": "LOMBARDIA",
+            "provincia": "BG",
+            "codiceSezionePadre": "9216002"
+        },
+        {
+            "codice": "9116011",
+            "nome": "S.SEZ. VALSERINA",
+            "regione": "LOMBARDIA",
+            "provincia": "BG",
+            "codiceSezionePadre": "9216002"
+        },
+        {
+            "codice": "9116015",
+            "nome": "S.SEZ. VAPRIO D'ADDA",
+            "regione": "LOMBARDIA",
+            "provincia": "MI",
+            "codiceSezionePadre": "9216002"
+        },
+        {
+            "codice": "9116124",
+            "nome": "S.SEZ. VILLA D'ALME'",
+            "regione": "LOMBARDIA",
+            "provincia": "BG",
+            "codiceSezionePadre": "9216002"
+        },
+        {
+            "codice": "9116016",
+            "nome": "S.SEZ. ZOGNO",
+            "regione": "LOMBARDIA",
+            "provincia": "BG",
+            "codiceSezionePadre": "9216002"
+        },
+        {
+            "codice": "9116067",
+            "nome": "S.SEZ. CASSA DI RISPARMIO",
+            "regione": "LOMBARDIA",
+            "provincia": "MI",
+            "codiceSezionePadre": "9216003"
+        },
+        {
+            "codice": "9116069",
+            "nome": "S.SEZ. COMIT",
+            "regione": "LOMBARDIA",
+            "provincia": "MI",
+            "codiceSezionePadre": "9216003"
+        },
+        {
+            "codice": "9116115",
+            "nome": "S.SEZ. CORSERA",
+            "regione": "LOMBARDIA",
+            "provincia": "MI",
+            "codiceSezionePadre": "9216003"
+        },
+        {
+            "codice": "9116104",
+            "nome": "S.SEZ. EDELWEISS",
+            "regione": "LOMBARDIA",
+            "provincia": "MI",
+            "codiceSezionePadre": "9216003"
+        },
+        {
+            "codice": "9116071",
+            "nome": "S.SEZ. FALC",
+            "regione": "LOMBARDIA",
+            "provincia": "MI",
+            "codiceSezionePadre": "9216003"
+        },
+        {
+            "codice": "9116072",
+            "nome": "S.SEZ. FIOR DI ROCCIA",
+            "regione": "LOMBARDIA",
+            "provincia": "MI",
+            "codiceSezionePadre": "9216003"
+        },
+        {
+            "codice": "9116073",
+            "nome": "S.SEZ. G.A.M.",
+            "regione": "LOMBARDIA",
+            "provincia": "MI",
+            "codiceSezionePadre": "9216003"
+        },
+        {
+            "codice": "9116114",
+            "nome": "S.SEZ. G.E.S.A.",
+            "regione": "LOMBARDIA",
+            "provincia": "MI",
+            "codiceSezionePadre": "9216003"
+        },
+        {
+            "codice": "9116074",
+            "nome": "S.SEZ. GERVASUTTI",
+            "regione": "LOMBARDIA",
+            "provincia": "MI",
+            "codiceSezionePadre": "9216003"
+        },
+        {
+            "codice": "9116077",
+            "nome": "S.SEZ. MONTEDISON",
+            "regione": "LOMBARDIA",
+            "provincia": "MI",
+            "codiceSezionePadre": "9216003"
+        },
+        {
+            "codice": "9116050",
+            "nome": "S.SEZ. BALLABIO",
+            "regione": "LOMBARDIA",
+            "provincia": "LC",
+            "codiceSezionePadre": "9216004"
+        },
+        {
+            "codice": "9116051",
+            "nome": "S.SEZ. BARZIO",
+            "regione": "LOMBARDIA",
+            "provincia": "LC",
+            "codiceSezionePadre": "9216004"
+        },
+        {
+            "codice": "9116052",
+            "nome": "S.SEZ. STRADA STORTA",
+            "regione": "LOMBARDIA",
+            "provincia": "LC",
+            "codiceSezionePadre": "9216004"
+        },
+        {
+            "codice": "9116018",
+            "nome": "S.SEZ. BAGOLINO",
+            "regione": "LOMBARDIA",
+            "provincia": "BS",
+            "codiceSezionePadre": "9216005"
+        },
+        {
+            "codice": "9116019",
+            "nome": "S.SEZ. CIDNEO O.M.",
+            "regione": "LOMBARDIA",
+            "provincia": "BS",
+            "codiceSezionePadre": "9216005"
+        },
+        {
+            "codice": "9116110",
+            "nome": "S.SEZ. COLLEBEATO",
+            "regione": "LOMBARDIA",
+            "provincia": "BS",
+            "codiceSezionePadre": "9216005"
+        },
+        {
+            "codice": "9116023",
+            "nome": "S.SEZ. ISEO (diventata Sezione)",
+            "regione": "LOMBARDIA",
+            "provincia": "BS",
+            "codiceSezionePadre": "9216005"
+        },
+        {
+            "codice": "9116106",
+            "nome": "S.SEZ. MANERBIO",
+            "regione": "LOMBARDIA",
+            "provincia": "BS",
+            "codiceSezionePadre": "9216005"
+        },
+        {
+            "codice": "9116024",
+            "nome": "S.SEZ. MARONE",
+            "regione": "LOMBARDIA",
+            "provincia": "BS",
+            "codiceSezionePadre": "9216005"
+        },
+        {
+            "codice": "9116093",
+            "nome": "S.SEZ. NAVE",
+            "regione": "LOMBARDIA",
+            "provincia": "BS",
+            "codiceSezionePadre": "9216005"
+        },
+        {
+            "codice": "9116025",
+            "nome": "S.SEZ. ODOLO",
+            "regione": "LOMBARDIA",
+            "provincia": "BS",
+            "codiceSezionePadre": "9216005"
+        },
+        {
+            "codice": "9116123",
+            "nome": "S.SEZ. PROVAGLIO D'ISEO",
+            "regione": "LOMBARDIA",
+            "provincia": "BS",
+            "codiceSezionePadre": "9216005"
+        },
+        {
+            "codice": "9116029",
+            "nome": "S.SEZ. SANTICOLO",
+            "regione": "LOMBARDIA",
+            "provincia": "BS",
+            "codiceSezionePadre": "9216005"
+        },
+        {
+            "codice": "9116119",
+            "nome": "S.SEZ. BIZZARONE",
+            "regione": "LOMBARDIA",
+            "provincia": "CO",
+            "codiceSezionePadre": "9216006"
+        },
+        {
+            "codice": "9116036",
+            "nome": "S.SEZ. MASLIANICO",
+            "regione": "LOMBARDIA",
+            "provincia": "CO",
+            "codiceSezionePadre": "9216006"
+        },
+        {
+            "codice": "9116037",
+            "nome": "S.SEZ. MONTE OLIMPINO",
+            "regione": "LOMBARDIA",
+            "provincia": "CO",
+            "codiceSezionePadre": "9216006"
+        },
+        {
+            "codice": "9116135",
+            "nome": "S.SEZ. OLGIATE COMASCO",
+            "regione": "LOMBARDIA",
+            "provincia": "CO",
+            "codiceSezionePadre": "9216006"
+        },
+        {
+            "codice": "9116043",
+            "nome": "S.SEZ. CASALMAGGIORE",
+            "regione": "LOMBARDIA",
+            "provincia": "CR",
+            "codiceSezionePadre": "9216007"
+        },
+        {
+            "codice": "9116111",
+            "nome": "S.SEZ. ALDO MANTOVANI",
+            "regione": "LOMBARDIA",
+            "provincia": "MB",
+            "codiceSezionePadre": "9216008"
+        },
+        {
+            "codice": "9116082",
+            "nome": "S.SEZ. BELLUSCO",
+            "regione": "LOMBARDIA",
+            "provincia": "MB",
+            "codiceSezionePadre": "9216008"
+        },
+        {
+            "codice": "9116084",
+            "nome": "S.SEZ. S.FRUTTUOSO",
+            "regione": "LOMBARDIA",
+            "provincia": "MB",
+            "codiceSezionePadre": "9216008"
+        },
+        {
+            "codice": "9116045",
+            "nome": "S.SEZ. CASORATE SEMPIONE",
+            "regione": "LOMBARDIA",
+            "provincia": "VA",
+            "codiceSezionePadre": "9216015"
+        },
+        {
+            "codice": "9116054",
+            "nome": "S.SEZ. VANZAGO",
+            "regione": "LOMBARDIA",
+            "provincia": "MI",
+            "codiceSezionePadre": "9216022"
+        },
+        {
+            "codice": "9116064",
+            "nome": "S.SEZ. USMATE",
+            "regione": "LOMBARDIA",
+            "provincia": "MB",
+            "codiceSezionePadre": "9216023"
+        },
+        {
+            "codice": "9116059",
+            "nome": "S.SEZ. QUISTELLO",
+            "regione": "LOMBARDIA",
+            "provincia": "MN",
+            "codiceSezionePadre": "9216025"
+        },
+        {
+            "codice": "9116097",
+            "nome": "S.SEZ. SUZZARA",
+            "regione": "LOMBARDIA",
+            "provincia": "MN",
+            "codiceSezionePadre": "9216025"
+        },
+        {
+            "codice": "9116049",
+            "nome": "S.SEZ. PAINA",
+            "regione": "LOMBARDIA",
+            "provincia": "MB",
+            "codiceSezionePadre": "9216039"
+        },
+        {
+            "codice": "9116061",
+            "nome": "S.SEZ. LENTATE SUL SEVESO",
+            "regione": "LOMBARDIA",
+            "provincia": "MB",
+            "codiceSezionePadre": "9216042"
+        },
+        {
+            "codice": "9116144",
+            "nome": "S.SEZ. GORLA MINORE",
+            "regione": "LOMBARDIA",
+            "provincia": "VA",
+            "codiceSezionePadre": "9216047"
+        },
+        {
+            "codice": "9116092",
+            "nome": "S.SEZ. ARCORE",
+            "regione": "LOMBARDIA",
+            "provincia": "MB",
+            "codiceSezionePadre": "9216048"
+        },
+        {
+            "codice": "9116134",
+            "nome": "S.SEZ. BURAGO MOLGORA",
+            "regione": "LOMBARDIA",
+            "provincia": "MB",
+            "codiceSezionePadre": "9216048"
+        },
+        {
+            "codice": "9116136",
+            "nome": "S.SEZ. CAVENAGO BRIANZA",
+            "regione": "LOMBARDIA",
+            "provincia": "MB",
+            "codiceSezionePadre": "9216048"
+        },
+        {
+            "codice": "9116121",
+            "nome": "S.SEZ. SULBIATE",
+            "regione": "LOMBARDIA",
+            "provincia": "MB",
+            "codiceSezionePadre": "9216048"
+        },
+        {
+            "codice": "9116032",
+            "nome": "S.SEZ. FIGINO SERENZA",
+            "regione": "LOMBARDIA",
+            "provincia": "CO",
+            "codiceSezionePadre": "9216050"
+        },
+        {
+            "codice": "9116096",
+            "nome": "S.SEZ. DARFO",
+            "regione": "LOMBARDIA",
+            "provincia": "BG",
+            "codiceSezionePadre": "9216055"
+        },
+        {
+            "codice": "9116027",
+            "nome": "S.SEZ. PISOGNE",
+            "regione": "LOMBARDIA",
+            "provincia": "BS",
+            "codiceSezionePadre": "9216055"
+        },
+        {
+            "codice": "9116118",
+            "nome": "S.SEZ. VARANO BORGHI",
+            "regione": "LOMBARDIA",
+            "provincia": "VA",
+            "codiceSezionePadre": "9216059"
+        },
+        {
+            "codice": "9116060",
+            "nome": "S.SEZ. AROSIO",
+            "regione": "LOMBARDIA",
+            "provincia": "CO",
+            "codiceSezionePadre": "9216077"
+        },
+        {
+            "codice": "9116099",
+            "nome": "S.SEZ. ESINO LARIO",
+            "regione": "LOMBARDIA",
+            "provincia": "LC",
+            "codiceSezionePadre": "9216089"
+        },
+        {
+            "codice": "9116131",
+            "nome": "S.SEZ. CUSANO MILANINO",
+            "regione": "LOMBARDIA",
+            "provincia": "MI",
+            "codiceSezionePadre": "9216098"
+        },
+        {
+            "codice": "9116039",
+            "nome": "S.SEZ. AGRATE BRIANZA",
+            "regione": "LOMBARDIA",
+            "provincia": "MI",
+            "codiceSezionePadre": "9216105"
+        },
+        {
+            "codice": "9116033",
+            "nome": "S.SEZ. BIASSONO",
+            "regione": "LOMBARDIA",
+            "provincia": "MI",
+            "codiceSezionePadre": "9216119"
+        },
+        {
+            "codice": "9116132",
+            "nome": "S.SEZ. CASTIONE PRESOLANA",
+            "regione": "LOMBARDIA",
+            "provincia": "BG",
+            "codiceSezionePadre": "9216132"
+        },
+        {
+            "codice": "9116139",
+            "nome": "S.SEZ. ONETA",
+            "regione": "LOMBARDIA",
+            "provincia": "BG",
+            "codiceSezionePadre": "9216132"
+        },
+        {
+            "codice": "9118013",
+            "nome": "S.A.T. ALA",
+            "regione": "TRENTINO-ALTO ADIGE",
+            "provincia": "TN",
+            "codiceSezionePadre": "9218001"
+        },
+        {
+            "codice": "9118100",
+            "nome": "S.A.T. ALBIANO",
+            "regione": "TRENTINO-ALTO ADIGE",
+            "provincia": "TN",
+            "codiceSezionePadre": "9218001"
+        },
+        {
+            "codice": "9118089",
+            "nome": "S.A.T. ALDENO",
+            "regione": "TRENTINO-ALTO ADIGE",
+            "provincia": "TN",
+            "codiceSezionePadre": "9218001"
+        },
+        {
+            "codice": "9118014",
+            "nome": "S.A.T. ALTA VAL DI FASSA",
+            "regione": "TRENTINO-ALTO ADIGE",
+            "provincia": "TN",
+            "codiceSezionePadre": "9218001"
+        },
+        {
+            "codice": "9118015",
+            "nome": "S.A.T. ALTA VAL DI SOLE",
+            "regione": "TRENTINO-ALTO ADIGE",
+            "provincia": "TN",
+            "codiceSezionePadre": "9218001"
+        },
+        {
+            "codice": "9118084",
+            "nome": "S.A.T. ANDALO",
+            "regione": "TRENTINO-ALTO ADIGE",
+            "provincia": "TN",
+            "codiceSezionePadre": "9218001"
+        },
+        {
+            "codice": "9118016",
+            "nome": "S.A.T. ARCO",
+            "regione": "TRENTINO-ALTO ADIGE",
+            "provincia": "TN",
+            "codiceSezionePadre": "9218001"
+        },
+        {
+            "codice": "9118017",
+            "nome": "S.A.T. AVIO",
+            "regione": "TRENTINO-ALTO ADIGE",
+            "provincia": "TN",
+            "codiceSezionePadre": "9218001"
+        },
+        {
+            "codice": "9118093",
+            "nome": "S.A.T. BESENELLO",
+            "regione": "TRENTINO-ALTO ADIGE",
+            "provincia": "TN",
+            "codiceSezionePadre": "9218001"
+        },
+        {
+            "codice": "9118018",
+            "nome": "S.A.T. BINDESI VILLAZZANO",
+            "regione": "TRENTINO-ALTO ADIGE",
+            "provincia": "TN",
+            "codiceSezionePadre": "9218001"
+        },
+        {
+            "codice": "9118094",
+            "nome": "S.A.T. BONDO-BREGUZZO",
+            "regione": "TRENTINO-ALTO ADIGE",
+            "provincia": "TN",
+            "codiceSezionePadre": "9218001"
+        },
+        {
+            "codice": "9118019",
+            "nome": "S.A.T. BORGO VALSUGANA",
+            "regione": "TRENTINO-ALTO ADIGE",
+            "provincia": "TN",
+            "codiceSezionePadre": "9218001"
+        },
+        {
+            "codice": "9118072",
+            "nome": "S.A.T. BRENTONICO",
+            "regione": "TRENTINO-ALTO ADIGE",
+            "provincia": "TN",
+            "codiceSezionePadre": "9218001"
+        },
+        {
+            "codice": "9118088",
+            "nome": "S.A.T. BRESIMO",
+            "regione": "TRENTINO-ALTO ADIGE",
+            "provincia": "TN",
+            "codiceSezionePadre": "9218001"
+        },
+        {
+            "codice": "9118020",
+            "nome": "S.A.T. CALDONAZZO",
+            "regione": "TRENTINO-ALTO ADIGE",
+            "provincia": "TN",
+            "codiceSezionePadre": "9218001"
+        },
+        {
+            "codice": "9118021",
+            "nome": "S.A.T. CARE' ALTO",
+            "regione": "TRENTINO-ALTO ADIGE",
+            "provincia": "TN",
+            "codiceSezionePadre": "9218001"
+        },
+        {
+            "codice": "9118022",
+            "nome": "S.A.T. CAVALESE",
+            "regione": "TRENTINO-ALTO ADIGE",
+            "provincia": "TN",
+            "codiceSezionePadre": "9218001"
+        },
+        {
+            "codice": "9118023",
+            "nome": "S.A.T. CEMBRA",
+            "regione": "TRENTINO-ALTO ADIGE",
+            "provincia": "TN",
+            "codiceSezionePadre": "9218001"
+        },
+        {
+            "codice": "9118024",
+            "nome": "S.A.T. CENTA",
+            "regione": "TRENTINO-ALTO ADIGE",
+            "provincia": "TN",
+            "codiceSezionePadre": "9218001"
+        },
+        {
+            "codice": "9118085",
+            "nome": "S.A.T. CIVEZZANO",
+            "regione": "TRENTINO-ALTO ADIGE",
+            "provincia": "TN",
+            "codiceSezionePadre": "9218001"
+        },
+        {
+            "codice": "9118025",
+            "nome": "S.A.T. CLES",
+            "regione": "TRENTINO-ALTO ADIGE",
+            "provincia": "TN",
+            "codiceSezionePadre": "9218001"
+        },
+        {
+            "codice": "9118026",
+            "nome": "S.A.T. COGNOLA",
+            "regione": "TRENTINO-ALTO ADIGE",
+            "provincia": "TN",
+            "codiceSezionePadre": "9218001"
+        },
+        {
+            "codice": "9118027",
+            "nome": "S.A.T. CORO",
+            "regione": "TRENTINO-ALTO ADIGE",
+            "provincia": "TN",
+            "codiceSezionePadre": "9218001"
+        },
+        {
+            "codice": "9118079",
+            "nome": "S.A.T. DAONE",
+            "regione": "TRENTINO-ALTO ADIGE",
+            "provincia": "TN",
+            "codiceSezionePadre": "9218001"
+        },
+        {
+            "codice": "9118028",
+            "nome": "S.A.T. DENNO",
+            "regione": "TRENTINO-ALTO ADIGE",
+            "provincia": "TN",
+            "codiceSezionePadre": "9218001"
+        },
+        {
+            "codice": "9118029",
+            "nome": "S.A.T. DIMARO",
+            "regione": "TRENTINO-ALTO ADIGE",
+            "provincia": "TN",
+            "codiceSezionePadre": "9218001"
+        },
+        {
+            "codice": "9118073",
+            "nome": "S.A.T. FIAVE'",
+            "regione": "TRENTINO-ALTO ADIGE",
+            "provincia": "TN",
+            "codiceSezionePadre": "9218001"
+        },
+        {
+            "codice": "9118077",
+            "nome": "S.A.T. FOLGARIA",
+            "regione": "TRENTINO-ALTO ADIGE",
+            "provincia": "TN",
+            "codiceSezionePadre": "9218001"
+        },
+        {
+            "codice": "9118030",
+            "nome": "S.A.T. FONDO",
+            "regione": "TRENTINO-ALTO ADIGE",
+            "provincia": "TN",
+            "codiceSezionePadre": "9218001"
+        },
+        {
+            "codice": "9118031",
+            "nome": "S.A.T. LAVARONE",
+            "regione": "TRENTINO-ALTO ADIGE",
+            "provincia": "TN",
+            "codiceSezionePadre": "9218001"
+        },
+        {
+            "codice": "9118032",
+            "nome": "S.A.T. LAVIS",
+            "regione": "TRENTINO-ALTO ADIGE",
+            "provincia": "TN",
+            "codiceSezionePadre": "9218001"
+        },
+        {
+            "codice": "9118033",
+            "nome": "S.A.T. LEDRENSE",
+            "regione": "TRENTINO-ALTO ADIGE",
+            "provincia": "TN",
+            "codiceSezionePadre": "9218001"
+        },
+        {
+            "codice": "9118034",
+            "nome": "S.A.T. LEVICO TERME",
+            "regione": "TRENTINO-ALTO ADIGE",
+            "provincia": "TN",
+            "codiceSezionePadre": "9218001"
+        },
+        {
+            "codice": "9118035",
+            "nome": "S.A.T. LISIGNAGO",
+            "regione": "TRENTINO-ALTO ADIGE",
+            "provincia": "TN",
+            "codiceSezionePadre": "9218001"
+        },
+        {
+            "codice": "9118098",
+            "nome": "S.A.T. LIVO",
+            "regione": "TRENTINO-ALTO ADIGE",
+            "provincia": "TN",
+            "codiceSezionePadre": "9218001"
+        },
+        {
+            "codice": "9118097",
+            "nome": "S.A.T. MADONNA DI CAMPIGLIO",
+            "regione": "TRENTINO-ALTO ADIGE",
+            "provincia": "TN",
+            "codiceSezionePadre": "9218001"
+        },
+        {
+            "codice": "9118091",
+            "nome": "S.A.T. MAGRAS",
+            "regione": "TRENTINO-ALTO ADIGE",
+            "provincia": "TN",
+            "codiceSezionePadre": "9218001"
+        },
+        {
+            "codice": "9118036",
+            "nome": "S.A.T. MALE'",
+            "regione": "TRENTINO-ALTO ADIGE",
+            "provincia": "TN",
+            "codiceSezionePadre": "9218001"
+        },
+        {
+            "codice": "9118037",
+            "nome": "S.A.T. MATTARELLO",
+            "regione": "TRENTINO-ALTO ADIGE",
+            "provincia": "TN",
+            "codiceSezionePadre": "9218001"
+        },
+        {
+            "codice": "9118038",
+            "nome": "S.A.T. MEZZOCORONA",
+            "regione": "TRENTINO-ALTO ADIGE",
+            "provincia": "TN",
+            "codiceSezionePadre": "9218001"
+        },
+        {
+            "codice": "9118039",
+            "nome": "S.A.T. MEZZOLOMBARDO",
+            "regione": "TRENTINO-ALTO ADIGE",
+            "provincia": "TN",
+            "codiceSezionePadre": "9218001"
+        },
+        {
+            "codice": "9118040",
+            "nome": "S.A.T. MOENA",
+            "regione": "TRENTINO-ALTO ADIGE",
+            "provincia": "TN",
+            "codiceSezionePadre": "9218001"
+        },
+        {
+            "codice": "9118074",
+            "nome": "S.A.T. MOLVENO",
+            "regione": "TRENTINO-ALTO ADIGE",
+            "provincia": "TN",
+            "codiceSezionePadre": "9218001"
+        },
+        {
+            "codice": "9118041",
+            "nome": "S.A.T. MORI",
+            "regione": "TRENTINO-ALTO ADIGE",
+            "provincia": "TN",
+            "codiceSezionePadre": "9218001"
+        },
+        {
+            "codice": "9118042",
+            "nome": "S.A.T. PEJO",
+            "regione": "TRENTINO-ALTO ADIGE",
+            "provincia": "TN",
+            "codiceSezionePadre": "9218001"
+        },
+        {
+            "codice": "9118043",
+            "nome": "S.A.T. PERGINE",
+            "regione": "TRENTINO-ALTO ADIGE",
+            "provincia": "TN",
+            "codiceSezionePadre": "9218001"
+        },
+        {
+            "codice": "9118044",
+            "nome": "S.A.T. PIEVE DI BONO",
+            "regione": "TRENTINO-ALTO ADIGE",
+            "provincia": "TN",
+            "codiceSezionePadre": "9218001"
+        },
+        {
+            "codice": "9118046",
+            "nome": "S.A.T. PINE'",
+            "regione": "TRENTINO-ALTO ADIGE",
+            "provincia": "TN",
+            "codiceSezionePadre": "9218001"
+        },
+        {
+            "codice": "9118047",
+            "nome": "S.A.T. PINZOLO ALTA RENDENA",
+            "regione": "TRENTINO-ALTO ADIGE",
+            "provincia": "TN",
+            "codiceSezionePadre": "9218001"
+        },
+        {
+            "codice": "9118048",
+            "nome": "S.A.T. PONTE ARCHE",
+            "regione": "TRENTINO-ALTO ADIGE",
+            "provincia": "TN",
+            "codiceSezionePadre": "9218001"
+        },
+        {
+            "codice": "9118049",
+            "nome": "S.A.T. POVO",
+            "regione": "TRENTINO-ALTO ADIGE",
+            "provincia": "TN",
+            "codiceSezionePadre": "9218001"
+        },
+        {
+            "codice": "9118050",
+            "nome": "S.A.T. POZZA DI FASSA",
+            "regione": "TRENTINO-ALTO ADIGE",
+            "provincia": "TN",
+            "codiceSezionePadre": "9218001"
+        },
+        {
+            "codice": "9118051",
+            "nome": "S.A.T. PREDAZZO",
+            "regione": "TRENTINO-ALTO ADIGE",
+            "provincia": "TN",
+            "codiceSezionePadre": "9218001"
+        },
+        {
+            "codice": "9118052",
+            "nome": "S.A.T. PRESSANO",
+            "regione": "TRENTINO-ALTO ADIGE",
+            "provincia": "TN",
+            "codiceSezionePadre": "9218001"
+        },
+        {
+            "codice": "9118053",
+            "nome": "S.A.T. PRIMIERO",
+            "regione": "TRENTINO-ALTO ADIGE",
+            "provincia": "TN",
+            "codiceSezionePadre": "9218001"
+        },
+        {
+            "codice": "9118054",
+            "nome": "S.A.T. RABBI STERNAI",
+            "regione": "TRENTINO-ALTO ADIGE",
+            "provincia": "TN",
+            "codiceSezionePadre": "9218001"
+        },
+        {
+            "codice": "9118055",
+            "nome": "S.A.T. RALLO",
+            "regione": "TRENTINO-ALTO ADIGE",
+            "provincia": "TN",
+            "codiceSezionePadre": "9218001"
+        },
+        {
+            "codice": "9118075",
+            "nome": "S.A.T. RAVINA",
+            "regione": "TRENTINO-ALTO ADIGE",
+            "provincia": "TN",
+            "codiceSezionePadre": "9218001"
+        },
+        {
+            "codice": "9118056",
+            "nome": "S.A.T. RIVA DEL GARDA",
+            "regione": "TRENTINO-ALTO ADIGE",
+            "provincia": "TN",
+            "codiceSezionePadre": "9218001"
+        },
+        {
+            "codice": "9118057",
+            "nome": "S.A.T. ROVERETO",
+            "regione": "TRENTINO-ALTO ADIGE",
+            "provincia": "TN",
+            "codiceSezionePadre": "9218001"
+        },
+        {
+            "codice": "9118076",
+            "nome": "S.A.T. RUMO",
+            "regione": "TRENTINO-ALTO ADIGE",
+            "provincia": "TN",
+            "codiceSezionePadre": "9218001"
+        },
+        {
+            "codice": "9118059",
+            "nome": "S.A.T. S.LORENZO IN BANALE",
+            "regione": "TRENTINO-ALTO ADIGE",
+            "provincia": "TN",
+            "codiceSezionePadre": "9218001"
+        },
+        {
+            "codice": "9118060",
+            "nome": "S.A.T. S.MICHELE ALL'ADIGE",
+            "regione": "TRENTINO-ALTO ADIGE",
+            "provincia": "TN",
+            "codiceSezionePadre": "9218001"
+        },
+        {
+            "codice": "9118061",
+            "nome": "S.A.T. S.O.S.A.T.",
+            "regione": "TRENTINO-ALTO ADIGE",
+            "provincia": "TN",
+            "codiceSezionePadre": "9218001"
+        },
+        {
+            "codice": "9118063",
+            "nome": "S.A.T. S.U.S.A.T.",
+            "regione": "TRENTINO-ALTO ADIGE",
+            "provincia": "TN",
+            "codiceSezionePadre": "9218001"
+        },
+        {
+            "codice": "9118058",
+            "nome": "S.A.T. SARDAGNA",
+            "regione": "TRENTINO-ALTO ADIGE",
+            "provincia": "TN",
+            "codiceSezionePadre": "9218001"
+        },
+        {
+            "codice": "9118083",
+            "nome": "S.A.T. SOPRAMONTE",
+            "regione": "TRENTINO-ALTO ADIGE",
+            "provincia": "TN",
+            "codiceSezionePadre": "9218001"
+        },
+        {
+            "codice": "9118081",
+            "nome": "S.A.T. SPORMAGGIORE",
+            "regione": "TRENTINO-ALTO ADIGE",
+            "provincia": "TN",
+            "codiceSezionePadre": "9218001"
+        },
+        {
+            "codice": "9118095",
+            "nome": "S.A.T. SPORMINORE",
+            "regione": "TRENTINO-ALTO ADIGE",
+            "provincia": "TN",
+            "codiceSezionePadre": "9218001"
+        },
+        {
+            "codice": "9118087",
+            "nome": "S.A.T. STORO",
+            "regione": "TRENTINO-ALTO ADIGE",
+            "provincia": "TN",
+            "codiceSezionePadre": "9218001"
+        },
+        {
+            "codice": "9118064",
+            "nome": "S.A.T. TAIO",
+            "regione": "TRENTINO-ALTO ADIGE",
+            "provincia": "TN",
+            "codiceSezionePadre": "9218001"
+        },
+        {
+            "codice": "9118065",
+            "nome": "S.A.T. TESERO",
+            "regione": "TRENTINO-ALTO ADIGE",
+            "provincia": "TN",
+            "codiceSezionePadre": "9218001"
+        },
+        {
+            "codice": "9118045",
+            "nome": "S.A.T. TESINO",
+            "regione": "TRENTINO-ALTO ADIGE",
+            "provincia": "TN",
+            "codiceSezionePadre": "9218001"
+        },
+        {
+            "codice": "9118066",
+            "nome": "S.A.T. TIONE",
+            "regione": "TRENTINO-ALTO ADIGE",
+            "provincia": "TN",
+            "codiceSezionePadre": "9218001"
+        },
+        {
+            "codice": "9118067",
+            "nome": "S.A.T. TOBLINO-PIETRAMURATA",
+            "regione": "TRENTINO-ALTO ADIGE",
+            "provincia": "TN",
+            "codiceSezionePadre": "9218001"
+        },
+        {
+            "codice": "9118078",
+            "nome": "S.A.T. TON",
+            "regione": "TRENTINO-ALTO ADIGE",
+            "provincia": "TN",
+            "codiceSezionePadre": "9218001"
+        },
+        {
+            "codice": "9118068",
+            "nome": "S.A.T. TRENTO",
+            "regione": "TRENTINO-ALTO ADIGE",
+            "provincia": "TN",
+            "codiceSezionePadre": "9218001"
+        },
+        {
+            "codice": "9118069",
+            "nome": "S.A.T. TUENNO",
+            "regione": "TRENTINO-ALTO ADIGE",
+            "provincia": "TN",
+            "codiceSezionePadre": "9218001"
+        },
+        {
+            "codice": "9118096",
+            "nome": "S.A.T. VAL CADINO",
+            "regione": "TRENTINO-ALTO ADIGE",
+            "provincia": "TN",
+            "codiceSezionePadre": "9218001"
+        },
+        {
+            "codice": "9118092",
+            "nome": "S.A.T. VAL DI GRESTA",
+            "regione": "TRENTINO-ALTO ADIGE",
+            "provincia": "TN",
+            "codiceSezionePadre": "9218001"
+        },
+        {
+            "codice": "9118090",
+            "nome": "S.A.T. VAL GENOVA",
+            "regione": "TRENTINO-ALTO ADIGE",
+            "provincia": "TN",
+            "codiceSezionePadre": "9218001"
+        },
+        {
+            "codice": "9118099",
+            "nome": "S.A.T. VALLARSA",
+            "regione": "TRENTINO-ALTO ADIGE",
+            "provincia": "TN",
+            "codiceSezionePadre": "9218001"
+        },
+        {
+            "codice": "9118070",
+            "nome": "S.A.T. VERMIGLIO",
+            "regione": "TRENTINO-ALTO ADIGE",
+            "provincia": "TN",
+            "codiceSezionePadre": "9218001"
+        },
+        {
+            "codice": "9118071",
+            "nome": "S.A.T. VEZZANO",
+            "regione": "TRENTINO-ALTO ADIGE",
+            "provincia": "TN",
+            "codiceSezionePadre": "9218001"
+        },
+        {
+            "codice": "9118080",
+            "nome": "S.A.T. VIGOLO VATTARO",
+            "regione": "TRENTINO-ALTO ADIGE",
+            "provincia": "TN",
+            "codiceSezionePadre": "9218001"
+        },
+        {
+            "codice": "9118086",
+            "nome": "S.A.T. ZAMBANA",
+            "regione": "TRENTINO-ALTO ADIGE",
+            "provincia": "TN",
+            "codiceSezionePadre": "9218001"
+        },
+        {
+            "codice": "9119001",
+            "nome": "S.SEZ. FORTEZZA",
+            "regione": "TRENTINO-ALTO ADIGE",
+            "provincia": "BZ",
+            "codiceSezionePadre": "9219012"
+        },
+        {
+            "codice": "9120013",
+            "nome": "S.SEZ. FAMIGLIA ALPINISTICA",
+            "regione": "VENETO",
+            "provincia": "VR",
+            "codiceSezionePadre": "9220003"
+        },
+        {
+            "codice": "9120010",
+            "nome": "S.SEZ. G.ALP. GIOV.MONT.",
+            "regione": "VENETO",
+            "provincia": "VR",
+            "codiceSezionePadre": "9220003"
+        },
+        {
+            "codice": "9120011",
+            "nome": "S.SEZ. G.ALP. SCALIGERO",
+            "regione": "VENETO",
+            "provincia": "VR",
+            "codiceSezionePadre": "9220003"
+        },
+        {
+            "codice": "9120024",
+            "nome": "S.SEZ. ZEVIO",
+            "regione": "VENETO",
+            "provincia": "VR",
+            "codiceSezionePadre": "9220003"
+        },
+        {
+            "codice": "9120025",
+            "nome": "S.SEZ. NOVENTA VICENTINA",
+            "regione": "VENETO",
+            "provincia": "VI",
+            "codiceSezionePadre": "9220004"
+        },
+        {
+            "codice": "9120005",
+            "nome": "S.SEZ. AZIENDALE LANEROSSI",
+            "regione": "VENETO",
+            "provincia": "VI",
+            "codiceSezionePadre": "9220007"
+        },
+        {
+            "codice": "9120022",
+            "nome": "S.SEZ. CANAL DI BRENTA",
+            "regione": "VENETO",
+            "provincia": "VI",
+            "codiceSezionePadre": "9220010"
+        },
+        {
+            "codice": "9120023",
+            "nome": "S.SEZ. PEDEMONTANA GRAPPA",
+            "regione": "VENETO",
+            "provincia": "TV",
+            "codiceSezionePadre": "9220013"
+        },
+        {
+            "codice": "9120006",
+            "nome": "S.SEZ. ARSIERO",
+            "regione": "VENETO",
+            "provincia": "VI",
+            "codiceSezionePadre": "9220014"
+        },
+        {
+            "codice": "9120019",
+            "nome": "S.SEZ. S.POLO DI PIAVE",
+            "regione": "VENETO",
+            "provincia": "TV",
+            "codiceSezionePadre": "9220018"
+        },
+        {
+            "codice": "9120021",
+            "nome": "S.SEZ. SANDRIGO",
+            "regione": "VENETO",
+            "provincia": "VI",
+            "codiceSezionePadre": "9220026"
+        },
+        {
+            "codice": "9122019",
+            "nome": "S.SEZ. MUGGIA",
+            "regione": "FRIULI-VENEZIA GIULIA",
+            "provincia": "TS",
+            "codiceSezionePadre": "9222001"
+        },
+        {
+            "codice": "9122009",
+            "nome": "S.SEZ. ARTEGNA",
+            "regione": "FRIULI-VENEZIA GIULIA",
+            "provincia": "UD",
+            "codiceSezionePadre": "9222003"
+        },
+        {
+            "codice": "9122020",
+            "nome": "S.SEZ. PALMANOVA",
+            "regione": "FRIULI-VENEZIA GIULIA",
+            "provincia": "UD",
+            "codiceSezionePadre": "9222003"
+        },
+        {
+            "codice": "9122012",
+            "nome": "S.SEZ. PASIAN DI PRATO",
+            "regione": "FRIULI-VENEZIA GIULIA",
+            "provincia": "UD",
+            "codiceSezionePadre": "9222003"
+        },
+        {
+            "codice": "9122014",
+            "nome": "S.SEZ. S.DANIELE DEL FRIULI",
+            "regione": "FRIULI-VENEZIA GIULIA",
+            "provincia": "UD",
+            "codiceSezionePadre": "9222003"
+        },
+        {
+            "codice": "9122015",
+            "nome": "S.SEZ. TARCENTO CAI UDINE",
+            "regione": "FRIULI-VENEZIA GIULIA",
+            "provincia": "UD",
+            "codiceSezionePadre": "9222003"
+        },
+        {
+            "codice": "9122005",
+            "nome": "S.SEZ. AVIANO",
+            "regione": "FRIULI-VENEZIA GIULIA",
+            "provincia": "PN",
+            "codiceSezionePadre": "9222006"
+        },
+        {
+            "codice": "9122003",
+            "nome": "S.SEZ. BUJA",
+            "regione": "FRIULI-VENEZIA GIULIA",
+            "provincia": "UD",
+            "codiceSezionePadre": "9222007"
+        },
+        {
+            "codice": "9122004",
+            "nome": "S.SEZ. OSOPPO",
+            "regione": "FRIULI-VENEZIA GIULIA",
+            "provincia": "UD",
+            "codiceSezionePadre": "9222007"
+        },
+        {
+            "codice": "9122021",
+            "nome": "S.SEZ. FAEDIS",
+            "regione": "FRIULI-VENEZIA GIULIA",
+            "provincia": "UD",
+            "codiceSezionePadre": "9222014"
+        },
+        {
+            "codice": "9122018",
+            "nome": "S.SEZ. VALTRAMONTINA",
+            "regione": "FRIULI-VENEZIA GIULIA",
+            "provincia": "PN",
+            "codiceSezionePadre": "9222018"
+        },
+        {
+            "codice": "9122007",
+            "nome": "S.SEZ. VALVASONE",
+            "regione": "FRIULI-VENEZIA GIULIA",
+            "provincia": "PN",
+            "codiceSezionePadre": "9222018"
+        },
+        {
+            "codice": "9124013",
+            "nome": "S.SEZ. FIDENZA",
+            "regione": "EMILIA-ROMAGNA",
+            "provincia": "PR",
+            "codiceSezionePadre": "9224001"
+        },
+        {
+            "codice": "9124003",
+            "nome": "S.SEZ. CASTIGLIONE PEPOLI",
+            "regione": "EMILIA-ROMAGNA",
+            "provincia": "BO",
+            "codiceSezionePadre": "9224002"
+        },
+        {
+            "codice": "9124014",
+            "nome": "S.SEZ. CENTO",
+            "regione": "EMILIA-ROMAGNA",
+            "provincia": "FE",
+            "codiceSezionePadre": "9224006"
+        },
+        {
+            "codice": "9124011",
+            "nome": "S.SEZ. CAVRIAGO",
+            "regione": "EMILIA-ROMAGNA",
+            "provincia": "RE",
+            "codiceSezionePadre": "9224008"
+        },
+        {
+            "codice": "9124009",
+            "nome": "S.SEZ. GUASTALLA",
+            "regione": "EMILIA-ROMAGNA",
+            "provincia": "RE",
+            "codiceSezionePadre": "9224008"
+        },
+        {
+            "codice": "9124016",
+            "nome": "S.SEZ. NOVELLARA",
+            "regione": "EMILIA-ROMAGNA",
+            "provincia": "RE",
+            "codiceSezionePadre": "9224008"
+        },
+        {
+            "codice": "9124015",
+            "nome": "S.SEZ. RUBIERA",
+            "regione": "EMILIA-ROMAGNA",
+            "provincia": "RE",
+            "codiceSezionePadre": "9224008"
+        },
+        {
+            "codice": "9124005",
+            "nome": "S.SEZ. S.ILARIO D'ENZA",
+            "regione": "EMILIA-ROMAGNA",
+            "provincia": "RE",
+            "codiceSezionePadre": "9224008"
+        },
+        {
+            "codice": "9124012",
+            "nome": "S.SEZ. SCANDIANO",
+            "regione": "EMILIA-ROMAGNA",
+            "provincia": "RE",
+            "codiceSezionePadre": "9224008"
+        },
+        {
+            "codice": "9126001",
+            "nome": "S.SEZ. CASSA DI RISPARMIO",
+            "regione": "TOSCANA",
+            "provincia": "FI",
+            "codiceSezionePadre": "9226001"
+        },
+        {
+            "codice": "9126002",
+            "nome": "S.SEZ. FLOG",
+            "regione": "TOSCANA",
+            "provincia": "FI",
+            "codiceSezionePadre": "9226001"
+        },
+        {
+            "codice": "9126015",
+            "nome": "S.SEZ. PONTASSIEVE",
+            "regione": "TOSCANA",
+            "provincia": "FI",
+            "codiceSezionePadre": "9226001"
+        },
+        {
+            "codice": "9126022",
+            "nome": "S.SEZ. CAI PACIFIC NORTHWEST",
+            "regione": "TOSCANA",
+            "provincia": "PI",
+            "codiceSezionePadre": "9226003"
+        },
+        {
+            "codice": "9126023",
+            "nome": "S.SEZ.ISOLA D'ELBA",
+            "regione": "TOSCANA",
+            "provincia": "LI",
+            "codiceSezionePadre": "9226004"
+        },
+        {
+            "codice": "9126018",
+            "nome": "S.SEZ. AGLIANA",
+            "regione": "TOSCANA",
+            "provincia": "PT",
+            "codiceSezionePadre": "9226008"
+        },
+        {
+            "codice": "9126020",
+            "nome": "S.SEZ. MONTEPIANO",
+            "regione": "TOSCANA",
+            "provincia": "PO",
+            "codiceSezionePadre": "9226008"
+        },
+        {
+            "codice": "9126013",
+            "nome": "S.SEZ. BAGNONE",
+            "regione": "TOSCANA",
+            "provincia": "MS",
+            "codiceSezionePadre": "9226017"
+        },
+        {
+            "codice": "9126008",
+            "nome": "S.SEZ. FILATTIERA",
+            "regione": "TOSCANA",
+            "provincia": "MS",
+            "codiceSezionePadre": "9226017"
+        },
+        {
+            "codice": "9126016",
+            "nome": "S.SEZ. MASSA MARITTIMA",
+            "regione": "TOSCANA",
+            "provincia": "GR",
+            "codiceSezionePadre": "9226020"
+        },
+        {
+            "codice": "9128002",
+            "nome": "S.SEZ. MONTEFORTINO",
+            "regione": "MARCHE",
+            "provincia": "FM",
+            "codiceSezionePadre": "9228004"
+        },
+        {
+            "codice": "9132003",
+            "nome": "S.SEZ. VELLETRI",
+            "regione": "LAZIO",
+            "provincia": "RM",
+            "codiceSezionePadre": "9232001"
+        },
+        {
+            "codice": "9132016",
+            "nome": "S.SEZ. POGGIO BUSTONE",
+            "regione": "LAZIO",
+            "provincia": "RI",
+            "codiceSezionePadre": "9232004"
+        },
+        {
+            "codice": "9132001",
+            "nome": "S.SEZ. POGGIO MIRTETO",
+            "regione": "LAZIO",
+            "provincia": "RI",
+            "codiceSezionePadre": "9232004"
+        },
+        {
+            "codice": "9132018",
+            "nome": "S.SEZ. RASCINO",
+            "regione": "LAZIO",
+            "provincia": "RI",
+            "codiceSezionePadre": "9232004"
+        },
+        {
+            "codice": "9132019",
+            "nome": "S.SEZ. ORIOLO ROMANO-SORGENTI DEL MIGNONE",
+            "regione": "LAZIO",
+            "provincia": "VT",
+            "codiceSezionePadre": "9232005"
+        },
+        {
+            "codice": "9132007",
+            "nome": "S.SEZ. SEZZE",
+            "regione": "LAZIO",
+            "provincia": "LT",
+            "codiceSezionePadre": "9232006"
+        },
+        {
+            "codice": "9132015",
+            "nome": "S.SEZ. SAN DONATO VALCOMINO",
+            "regione": "LAZIO",
+            "provincia": "FR",
+            "codiceSezionePadre": "9232009"
+        },
+        {
+            "codice": "9132013",
+            "nome": "S.SEZ. CASTELGANDOLFO",
+            "regione": "LAZIO",
+            "provincia": "RM",
+            "codiceSezionePadre": "9232012"
+        },
+        {
+            "codice": "9132008",
+            "nome": "S.SEZ. GENZANO",
+            "regione": "LAZIO",
+            "provincia": "RM",
+            "codiceSezionePadre": "9232012"
+        },
+        {
+            "codice": "9132017",
+            "nome": "S.SEZ. GUIDONIA-MONTECELIO",
+            "regione": "LAZIO",
+            "provincia": "RM",
+            "codiceSezionePadre": "9232014"
+        },
+        {
+            "codice": "9132012",
+            "nome": "S.SEZ. SUBIACO",
+            "regione": "LAZIO",
+            "provincia": "RM",
+            "codiceSezionePadre": "9232014"
+        },
+        {
+            "codice": "9132011",
+            "nome": "S.SEZ. ANAGNI",
+            "regione": "LAZIO",
+            "provincia": "FR",
+            "codiceSezionePadre": "9232018"
+        },
+        {
+            "codice": "9134015",
+            "nome": "S.SEZ. ALTA VALLE DELL'ATERNO",
+            "regione": "ABRUZZO",
+            "provincia": "AQ",
+            "codiceSezionePadre": "9234002"
+        },
+        {
+            "codice": "9134016",
+            "nome": "S.SEZ. ALTOPIANO DELLE ROCCHE",
+            "regione": "ABRUZZO",
+            "provincia": "AQ",
+            "codiceSezionePadre": "9234002"
+        },
+        {
+            "codice": "9134003",
+            "nome": "S.SEZ. PESCINA",
+            "regione": "ABRUZZO",
+            "provincia": "AQ",
+            "codiceSezionePadre": "9234013"
+        },
+        {
+            "codice": "9134012",
+            "nome": "S.SEZ. ROSCIOLO DI MAGLIANO",
+            "regione": "ABRUZZO",
+            "provincia": "AQ",
+            "codiceSezionePadre": "9234013"
+        },
+        {
+            "codice": "9134014",
+            "nome": "S.SEZ. TORRE DE' PASSERI",
+            "regione": "ABRUZZO",
+            "provincia": "PE",
+            "codiceSezionePadre": "9234016"
+        },
+        {
+            "codice": "9134011",
+            "nome": "S.SEZ. PIETRACAMELA",
+            "regione": "ABRUZZO",
+            "provincia": "TE",
+            "codiceSezionePadre": "9234018"
+        },
+        {
+            "codice": "9134009",
+            "nome": "S.SEZ. CELANO",
+            "regione": "ABRUZZO",
+            "provincia": "AQ",
+            "codiceSezionePadre": "9234024"
+        },
+        {
+            "codice": "9136001",
+            "nome": "S.SEZ. BOIANO",
+            "regione": "MOLISE",
+            "provincia": "CB",
+            "codiceSezionePadre": "9236001"
+        },
+        {
+            "codice": "9136002",
+            "nome": "S.SEZ. MONTAQUILA",
+            "regione": "MOLISE",
+            "provincia": "IS",
+            "codiceSezionePadre": "9236002"
+        },
+        {
+            "codice": "9138002",
+            "nome": "S.SEZ. ISCHIA",
+            "regione": "CAMPANIA",
+            "provincia": "NA",
+            "codiceSezionePadre": "9238001"
+        },
+        {
+            "codice": "9138004",
+            "nome": "S.SEZ. ROCCARAINOLA",
+            "regione": "CAMPANIA",
+            "provincia": "NA",
+            "codiceSezionePadre": "9238001"
+        },
+        {
+            "codice": "9138005",
+            "nome": "S.SEZ. VESUVIO",
+            "regione": "CAMPANIA",
+            "provincia": "NA",
+            "codiceSezionePadre": "9238001"
+        },
+        {
+            "codice": "9138008",
+            "nome": "S.SEZ. GIFFONI VALLE PIANA",
+            "regione": "CAMPANIA",
+            "provincia": "SA",
+            "codiceSezionePadre": "9238003"
+        },
+        {
+            "codice": "9138003",
+            "nome": "S.SEZ. MONTANO ANTILIA",
+            "regione": "CAMPANIA",
+            "provincia": "SA",
+            "codiceSezionePadre": "9238003"
+        },
+        {
+            "codice": "9138006",
+            "nome": "S.SEZ. MONTE BULGHERIA (diventata Sezione)",
+            "regione": "CAMPANIA",
+            "provincia": "SA",
+            "codiceSezionePadre": "9238003"
+        },
+        {
+            "codice": "9138007",
+            "nome": "S.SEZ. AVELLA",
+            "regione": "CAMPANIA",
+            "provincia": "AV",
+            "codiceSezionePadre": "9238004"
+        },
+        {
+            "codice": "9138001",
+            "nome": "S.SEZ. NUSCO",
+            "regione": "CAMPANIA",
+            "provincia": "AV",
+            "codiceSezionePadre": "9238004"
+        },
+        {
+            "codice": "9144004",
+            "nome": "S.SEZ. MENDICINO",
+            "regione": "CALABRIA",
+            "provincia": "CS",
+            "codiceSezionePadre": "9244002"
+        },
+        {
+            "codice": "9144002",
+            "nome": "S.SEZ. SERRA PEDACE",
+            "regione": "CALABRIA",
+            "provincia": "CS",
+            "codiceSezionePadre": "9244002"
+        },
+        {
+            "codice": "9144005",
+            "nome": "S.SEZ. SERRE CALABRE",
+            "regione": "CALABRIA",
+            "provincia": "CZ",
+            "codiceSezionePadre": "9244004"
+        },
+        {
+            "codice": "9144003",
+            "nome": "S.SEZ. CERCHIARA DI CALABRIA",
+            "regione": "CALABRIA",
+            "provincia": "CS",
+            "codiceSezionePadre": "9244005"
+        },
+        {
+            "codice": "9146015",
+            "nome": "S.SEZ. RANDAZZO",
+            "regione": "SICILIA",
+            "provincia": "CT",
+            "codiceSezionePadre": "9246001"
+        },
+        {
+            "codice": "9146020",
+            "nome": "S.SEZ. SANTO STEFANO QUISQUINA",
+            "regione": "SICILIA",
+            "provincia": "AG",
+            "codiceSezionePadre": "9246001"
+        },
+        {
+            "codice": "9146013",
+            "nome": "S.SEZ. CASTELLAMMARE DEL GOLFO",
+            "regione": "SICILIA",
+            "provincia": "TP",
+            "codiceSezionePadre": "9246002"
+        },
+        {
+            "codice": "9146002",
+            "nome": "S.SEZ. S.U.C.A.I.",
+            "regione": "SICILIA",
+            "provincia": "PA",
+            "codiceSezionePadre": "9246002"
+        },
+        {
+            "codice": "9146010",
+            "nome": "S.SEZ. SANT'ANGELO MUXARO",
+            "regione": "SICILIA",
+            "provincia": "AG",
+            "codiceSezionePadre": "9246002"
+        },
+        {
+            "codice": "9146001",
+            "nome": "S.SEZ. CASTELBUONO",
+            "regione": "SICILIA",
+            "provincia": null,
+            "codiceSezionePadre": "9246003"
+        },
+        {
+            "codice": "9146012",
+            "nome": "S.SEZ. MILENA",
+            "regione": "SICILIA",
+            "provincia": null,
+            "codiceSezionePadre": "9246003"
+        },
+        {
+            "codice": "9146019",
+            "nome": "S.SEZ. PANTELLERIA",
+            "regione": "SICILIA",
+            "provincia": "TP",
+            "codiceSezionePadre": "9246003"
+        },
+        {
+            "codice": "9146011",
+            "nome": "S.SEZ. TAORMINA",
+            "regione": "SICILIA",
+            "provincia": "ME",
+            "codiceSezionePadre": "9246004"
+        },
+        {
+            "codice": "9146016",
+            "nome": "S.SEZ. SANTA ELISABETTA",
+            "regione": "SICILIA",
+            "provincia": "AG",
+            "codiceSezionePadre": "9246007"
+        },
+        {
+            "codice": "9146021",
+            "nome": "S.SEZ. TROINA",
+            "regione": "SICILIA",
+            "provincia": "EN",
+            "codiceSezionePadre": "9246017"
+        },
+        {
+            "codice": "9148001",
+            "nome": "S.SEZ. OGLIASTRA (diventata Sezione)",
+            "regione": "SARDEGNA",
+            "provincia": "NU",
+            "codiceSezionePadre": "9248002"
+        },
+        {
+            "codice": "9148002",
+            "nome": "S.SEZ. GALLURA",
+            "regione": "SARDEGNA",
+            "provincia": "SS",
+            "codiceSezionePadre": "9248003"
+        }
+    ],
+    "gruppiRegionali": [
+        "CAI GR Abruzzo",
+        "CAI GR Alto Adige",
+        "CAI GR Basilicata",
+        "CAI GR Calabria",
+        "CAI GR Campania",
+        "CAI GR Emilia Romagna",
+        "CAI GR Friuli Venezia Giulia",
+        "CAI GR Lazio",
+        "CAI GR Liguria",
+        "CAI GR Lombardia",
+        "CAI GR Marche",
+        "CAI GR Molise",
+        "CAI GR Piemonte",
+        "CAI GR Puglia",
+        "CAI GR Sardegna",
+        "CAI GR Sicilia",
+        "CAI GR Toscana",
+        "CAI GR Trentino - SAT",
+        "CAI GR Umbria",
+        "CAI GR Valle D'Aosta",
+        "CAI GR Veneto"
+    ],
+    "organiTecniciCentrali": [
+        "CCAG",
+        "CCEC",
+        "CCJ",
+        "CCL",
+        "CCM",
+        "CCST",
+        "CCTAM",
+        "CNSASA",
+        "CSC",
+        "SOBN",
+        "SO BOSSEA",
+        "SO CAI CULTURA",
+        "SO CNC",
+        "SO CSMT",
+        "SO CAI SCUOLA",
+        "SOROA",
+        "SOSEC",
+        "SOSVI",
+        "SODAS"
+    ]
+}

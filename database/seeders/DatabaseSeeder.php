@@ -14,6 +14,7 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
+        $this->call(GruppiCaiSeeder::class);
         $this->call(RimborsiDemoSeeder::class);
     }
 }

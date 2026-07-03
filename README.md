@@ -60,6 +60,17 @@ Tutte le variabili di ambiente (database, mail, tariffa chilometrica, porte espo
 - `RIMBORSI_UPLOAD_MAX_MB`: dimensione massima dei documenti di spesa caricabili
 - `APP_PORT`, `DB_FORWARD_PORT`, `MAILPIT_UI_PORT`, `MAILPIT_SMTP_PORT`: porte esposte sull'host dallo stack Docker locale
 
+## Seeder e anagrafica Gruppi
+
+Il `Gruppo` rappresenta le strutture organizzative del CAI (Sezioni, Sottosezioni, Gruppi Regionali, Organi Tecnici Centrali), con gerarchia (`gruppo_padre_id`: una Sottosezione appartiene a una Sezione, una Sezione a un Gruppo Regionale).
+
+Due seeder distinti, entrambi richiamati da `DatabaseSeeder`:
+
+- **`GruppiCaiSeeder`**: importa l'anagrafica ufficiale (nome, tipo, codice CAI, regione, provincia, gerarchia — nessun dato personale di dirigenti/soci) da `database/data/cai-gruppi.json`. È dato reale, **eseguibile anche in produzione**, e idempotente (`updateOrCreate`, rieseguibile senza duplicare righe). Il JSON è generato una tantum dal file sorgente Excel fornito dal cliente (non incluso nel deploy, `docs/` è escluso via `.dockerignore`), filtrando le righe di test presenti nel file originale.
+- **`RimborsiDemoSeeder`**: dati fittizi (utenti/rimborsi di esempio) per test manuali. **Si rifiuta di girare in produzione** (lancia eccezione se `APP_ENV=production`).
+
+Di conseguenza, in produzione va eseguito solo il seeder reale: `php artisan db:seed --class=GruppiCaiSeeder` (il comando `php artisan db:seed` senza `--class` include anche `RimborsiDemoSeeder` e fallisce volutamente fuori da locale/dev/uat/testing).
+
 ## Instradamento email per ambiente
 
 `App\Support\MailRouter` (invocato da `AppServiceProvider::boot()`) è l'unico punto del codice che decide dove vengono instradate le email, in base ad `APP_ENV`:

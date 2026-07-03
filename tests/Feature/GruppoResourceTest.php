@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Enums\TipoGruppo;
 use App\Filament\Resources\GruppoResource\Pages\ManageGruppos;
 use App\Models\Gruppo;
 use App\Models\User;
@@ -37,9 +38,25 @@ class GruppoResourceTest extends TestCase
 
         Livewire::actingAs($admin)
             ->test(ManageGruppos::class)
-            ->callAction('create', data: ['nome' => 'Gruppo Nuovo']);
+            ->callAction('create', data: ['nome' => 'Gruppo Nuovo', 'tipo' => TipoGruppo::Sezione->value]);
 
-        $this->assertDatabaseHas('gruppi', ['nome' => 'Gruppo Nuovo']);
+        $this->assertDatabaseHas('gruppi', ['nome' => 'Gruppo Nuovo', 'tipo' => TipoGruppo::Sezione->value]);
+    }
+
+    public function test_admin_can_assign_a_parent_gruppo(): void
+    {
+        $admin = User::factory()->admin()->create();
+        $regionale = Gruppo::factory()->create(['tipo' => TipoGruppo::GruppoRegionale]);
+
+        Livewire::actingAs($admin)
+            ->test(ManageGruppos::class)
+            ->callAction('create', data: [
+                'nome' => 'Sezione Figlia',
+                'tipo' => TipoGruppo::Sezione->value,
+                'gruppo_padre_id' => $regionale->id,
+            ]);
+
+        $this->assertDatabaseHas('gruppi', ['nome' => 'Sezione Figlia', 'gruppo_padre_id' => $regionale->id]);
     }
 
     public function test_admin_can_rename_a_gruppo(): void
