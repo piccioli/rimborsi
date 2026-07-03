@@ -47,4 +47,24 @@ class RimborsiDemoSeederTest extends TestCase
             $this->assertGreaterThan(0, $rimborso->vociSpesa()->count());
         }
     }
+
+    public function test_seeds_a_responsabile_and_a_tesoriere_for_a_selection_of_real_cai_gruppi(): void
+    {
+        (new RimborsiDemoSeeder)->run();
+
+        $milano = Gruppo::where('codice_cai', '9216003')->firstOrFail();
+        $cassaDiRisparmio = Gruppo::where('codice_cai', '9116067')->firstOrFail();
+
+        $this->assertSame($milano->id, $cassaDiRisparmio->gruppo_padre_id);
+
+        foreach (['caimilano', 'caitorino', 'caicassadirisparmio', 'caigrtoscana', 'caisosec'] as $slug) {
+            $responsabile = User::where('email', "r@{$slug}.it")->firstOrFail();
+            $tesoriere = User::where('email', "t@{$slug}.it")->firstOrFail();
+
+            $this->assertSame(RuoloUtente::Responsabile, $responsabile->role);
+            $this->assertSame(RuoloUtente::Tesoriere, $tesoriere->role);
+            $this->assertNotNull($responsabile->gruppo_id);
+            $this->assertSame($responsabile->gruppo_id, $tesoriere->gruppo_id);
+        }
+    }
 }
