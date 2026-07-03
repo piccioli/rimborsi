@@ -3,24 +3,27 @@
 namespace App\Http\Controllers;
 
 use App\Enums\CategoriaSpesa;
+use App\Enums\StatoRimborso;
+use App\Models\Rimborso;
 use App\Services\Documenti\EstrazioneDocumentoService;
 use App\Services\Documenti\RisultatoEstrazioneDocumento;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use Illuminate\Validation\Rules\Enum;
 use Illuminate\View\View;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
 /**
- * Acquisizione del primo documento di spesa di un nuovo rimborso (US-013/014/016):
- * source picker -> upload -> schermata di conferma -> analisi AI -> revisione
- * dati estratti. Il rimborso vero e proprio non esiste ancora a questo punto
- * del flusso (viene creato solo in US-018), quindi il documento caricato e il
- * risultato dell'estrazione AI sono tenuti in sessione, non in DB. La
- * schermata di revisione dati costruita qui è ancora minima: US-017 la
- * completerà con badge "AI"/manuale e i pulsanti Continua/Aggiungi al
- * rimborso.
+ * Acquisizione di un documento di spesa (US-013/014/016/017): source picker
+ * -> upload -> schermata di conferma -> analisi AI -> revisione dati
+ * estratti -> conferma. Se la sessione contiene un `rimborso_id` (impostato
+ * visitando il picker con `?rimborso={id}`) il flusso serve ad aggiungere
+ * una spesa a un rimborso esistente (US-019/020); altrimenti è la prima
+ * spesa di un nuovo rimborso, che verrà creato solo in US-018 — fino a quel
+ * momento il documento caricato e il risultato dell'estrazione AI sono
+ * tenuti in sessione, non in DB.
  */
 class DocumentoController extends Controller
 {
@@ -28,8 +31,22 @@ class DocumentoController extends Controller
 
     private const SESSION_KEY_ESTRAZIONE = 'documento_wizard_estrazione';
 
-    public function create(): View
+    private const SESSION_KEY_RIMBORSO_ID = 'documento_wizard_rimborso_id';
+
+    public function create(Request $request): View
     {
+        if ($request->filled('rimborso')) {
+            $rimborso = Rimborso::query()
+                ->where('id', $request->query('rimborso'))
+                ->where('user_id', $request->user()->id)
+                ->whereIn('stato', [StatoRimborso::InLavorazione, StatoRimborso::Approfondimenti])
+                ->first();
+
+            abort_unless($rimborso, 404);
+
+            $request->session()->put(self::SESSION_KEY_RIMBORSO_ID, $rimborso->id);
+        }
+
         return view('documenti.source-picker', [
             'maxMb' => (int) config('rimborsi.upload_max_mb'),
         ]);
@@ -154,6 +171,42 @@ class DocumentoController extends Controller
                 'localita_arrivo' => null,
             ],
             'estrattoDaAi' => $affidabile,
+            'aggiuntaARimborsoEsistente' => (bool) $request->session()->get(self::SESSION_KEY_RIMBORSO_ID),
+        ]);
+    }
+
+    public function confermaRevisione(Request $request): RedirectResponse
+    {
+        if (! $request->session()->has(self::SESSION_KEY)) {
+            return redirect()->route('documenti.create');
+        }
+
+        if (! $request->session()->has(self::SESSION_KEY_ESTRAZIONE)) {
+            return redirect()->route('documenti.conferma');
+        }
+
+        $data = $request->validate([
+            'categoria' => ['nullable', new Enum(CategoriaSpesa::class)],
+            'data' => ['nullable', 'date'],
+            'importo' => ['nullable', 'numeric'],
+            'localita_partenza' => ['nullable', 'string', 'max:255'],
+            'localita_arrivo' => ['nullable', 'string', 'max:255'],
+        ]);
+
+        $estrazione = $request->session()->get(self::SESSION_KEY_ESTRAZIONE);
+        $request->session()->put(self::SESSION_KEY_ESTRAZIONE, array_merge($estrazione, $data));
+
+        return redirect()->route('documenti.prossimo-passo');
+    }
+
+    public function prossimoPasso(Request $request): View|RedirectResponse
+    {
+        if (! $request->session()->has(self::SESSION_KEY) || ! $request->session()->has(self::SESSION_KEY_ESTRAZIONE)) {
+            return redirect()->route('documenti.create');
+        }
+
+        return view('documenti.prossimo-passo', [
+            'aggiuntaARimborsoEsistente' => (bool) $request->session()->get(self::SESSION_KEY_RIMBORSO_ID),
         ]);
     }
 

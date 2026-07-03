@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\Rimborso;
 use App\Models\User;
 use App\Services\Documenti\Contracts\ClienteEstrazioneDocumenti;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -271,12 +272,15 @@ class DocumentoTest extends TestCase
         $this->actingAs($user)->post('/rimborsi/nuovo', ['documento' => $file]);
         $this->actingAs($user)->post(route('documenti.analisi.esegui'));
 
-        $this->actingAs($user)->get(route('documenti.revisione'))
+        $response = $this->actingAs($user)->get(route('documenti.revisione'))
             ->assertSuccessful()
             ->assertSee('Milano')
             ->assertSee('Torino')
             ->assertSee('45.5', false)
-            ->assertSee('>AI<', false);
+            ->assertSee('>AI<', false)
+            ->assertSee('Continua');
+
+        $this->assertGreaterThanOrEqual(5, substr_count($response->getContent(), '>AI<'));
     }
 
     public function test_review_screen_shows_empty_fields_when_the_extraction_fails(): void
@@ -353,5 +357,136 @@ class DocumentoTest extends TestCase
 
         $this->actingAs($user)->get(route('documenti.revisione'))
             ->assertRedirect(route('documenti.conferma'));
+    }
+
+    public function test_starting_the_flow_for_an_existing_rimborso_stores_the_context_in_session(): void
+    {
+        $user = User::factory()->create();
+        $rimborso = Rimborso::factory()->for($user)->create();
+
+        $this->actingAs($user)->get(route('documenti.create', ['rimborso' => $rimborso->id]))
+            ->assertSuccessful();
+
+        $this->assertSame($rimborso->id, session('documento_wizard_rimborso_id'));
+    }
+
+    public function test_starting_the_flow_for_a_rimborso_owned_by_another_user_is_forbidden(): void
+    {
+        $user = User::factory()->create();
+        $altroUtente = User::factory()->create();
+        $rimborso = Rimborso::factory()->for($altroUtente)->create();
+
+        $this->actingAs($user)->get(route('documenti.create', ['rimborso' => $rimborso->id]))
+            ->assertNotFound();
+    }
+
+    public function test_starting_the_flow_for_a_rimborso_that_is_not_editable_is_forbidden(): void
+    {
+        $user = User::factory()->create();
+        $rimborso = Rimborso::factory()->for($user)->inviata()->create();
+
+        $this->actingAs($user)->get(route('documenti.create', ['rimborso' => $rimborso->id]))
+            ->assertNotFound();
+    }
+
+    public function test_review_screen_shows_the_continua_button_for_a_new_rimborso(): void
+    {
+        Storage::fake('local');
+        $user = User::factory()->create();
+        $file = UploadedFile::fake()->image('ricevuta.jpg');
+
+        $this->actingAs($user)->post('/rimborsi/nuovo', ['documento' => $file]);
+        $this->actingAs($user)->post(route('documenti.analisi.esegui'));
+
+        $this->actingAs($user)->get(route('documenti.revisione'))
+            ->assertSuccessful()
+            ->assertSee('Continua')
+            ->assertDontSee('Aggiungi al rimborso');
+    }
+
+    public function test_review_screen_shows_the_aggiungi_al_rimborso_button_when_adding_to_an_existing_rimborso(): void
+    {
+        Storage::fake('local');
+        $user = User::factory()->create();
+        $rimborso = Rimborso::factory()->for($user)->create();
+        $file = UploadedFile::fake()->image('ricevuta.jpg');
+
+        $this->actingAs($user)->get(route('documenti.create', ['rimborso' => $rimborso->id]));
+        $this->actingAs($user)->post('/rimborsi/nuovo', ['documento' => $file]);
+        $this->actingAs($user)->post(route('documenti.analisi.esegui'));
+
+        $this->actingAs($user)->get(route('documenti.revisione'))
+            ->assertSuccessful()
+            ->assertSee('Aggiungi al rimborso');
+    }
+
+    public function test_confirming_the_review_without_a_completed_extraction_redirects_to_the_confirmation_screen(): void
+    {
+        Storage::fake('local');
+        $user = User::factory()->create();
+        $file = UploadedFile::fake()->image('ricevuta.jpg');
+
+        $this->actingAs($user)->post('/rimborsi/nuovo', ['documento' => $file]);
+
+        $this->actingAs($user)->post(route('documenti.revisione.conferma'), [])
+            ->assertRedirect(route('documenti.conferma'));
+    }
+
+    public function test_confirming_the_review_saves_the_edited_fields_and_redirects_to_the_next_step(): void
+    {
+        Storage::fake('local');
+        $user = User::factory()->create();
+        $file = UploadedFile::fake()->image('ricevuta.jpg');
+
+        $this->mock(ClienteEstrazioneDocumenti::class, function ($mock) {
+            $mock->shouldReceive('estrai')->once()->andReturn([
+                'categoria' => 'viaggio',
+                'tipo_documento' => 'treno',
+                'importo' => 45.5,
+                'data' => '2026-03-10',
+                'localita_partenza' => 'Milano',
+                'localita_arrivo' => 'Torino',
+                'affidabilita' => 0.92,
+            ]);
+        });
+
+        $this->actingAs($user)->post('/rimborsi/nuovo', ['documento' => $file]);
+        $this->actingAs($user)->post(route('documenti.analisi.esegui'));
+
+        $this->actingAs($user)->post(route('documenti.revisione.conferma'), [
+            'categoria' => 'vitto',
+            'data' => '2026-03-11',
+            'importo' => 12.3,
+            'localita_partenza' => 'Milano',
+            'localita_arrivo' => 'Roma',
+        ])->assertRedirect(route('documenti.prossimo-passo'));
+
+        $this->assertSame('vitto', session('documento_wizard_estrazione')['categoria']);
+        $this->assertSame('Roma', session('documento_wizard_estrazione')['localita_arrivo']);
+    }
+
+    public function test_prossimo_passo_screen_without_a_confirmed_extraction_redirects_to_the_picker(): void
+    {
+        $user = User::factory()->create();
+
+        $this->actingAs($user)->get(route('documenti.prossimo-passo'))
+            ->assertRedirect(route('documenti.create'));
+    }
+
+    public function test_prossimo_passo_screen_mentions_the_rimborso_when_adding_to_an_existing_one(): void
+    {
+        Storage::fake('local');
+        $user = User::factory()->create();
+        $rimborso = Rimborso::factory()->for($user)->create();
+        $file = UploadedFile::fake()->image('ricevuta.jpg');
+
+        $this->actingAs($user)->get(route('documenti.create', ['rimborso' => $rimborso->id]));
+        $this->actingAs($user)->post('/rimborsi/nuovo', ['documento' => $file]);
+        $this->actingAs($user)->post(route('documenti.analisi.esegui'));
+        $this->actingAs($user)->post(route('documenti.revisione.conferma'), []);
+
+        $this->actingAs($user)->get(route('documenti.prossimo-passo'))
+            ->assertSuccessful()
+            ->assertSee('rimborso esistente');
     }
 }

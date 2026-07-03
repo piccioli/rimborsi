@@ -43,6 +43,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/rimborsi/nuovo/analisi', [DocumentoController::class, 'analisi'])->name('documenti.analisi');
     Route::post('/rimborsi/nuovo/analisi/esegui', [DocumentoController::class, 'eseguiAnalisi'])->name('documenti.analisi.esegui');
     Route::get('/rimborsi/nuovo/revisione', [DocumentoController::class, 'revisione'])->name('documenti.revisione');
+    Route::post('/rimborsi/nuovo/revisione', [DocumentoController::class, 'confermaRevisione'])->name('documenti.revisione.conferma');
+    Route::get('/rimborsi/nuovo/prossimo-passo', [DocumentoController::class, 'prossimoPasso'])->name('documenti.prossimo-passo');
 
     Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
 });
