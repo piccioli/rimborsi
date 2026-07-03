@@ -29,8 +29,8 @@
         "Typecheck passes"
       ],
       "priority": 2,
-      "passes": false,
-      "notes": ""
+      "passes": true,
+      "notes": "Branch main/dev/uat creati (dev e uat locali, allo stesso commit di ralph/app-gestione-rimborsi, no remote configurato). Regole di merge dev→uat→main documentate in README. Pipeline CI in .github/workflows/ci.yml: build (composer+npm install, npm run build), lint (vendor/bin/pint --test), test (php artisan test). Verificato eseguendo tutti gli step in locale (host ha PHP/Composer/Node nativi)."
     },
     {
       "id": "US-003",
