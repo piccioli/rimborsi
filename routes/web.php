@@ -58,5 +58,11 @@ Route::middleware('auth')->group(function () {
     Route::get('/rimborsi/{rimborso}/nuova-spesa/km', [VoceSpesaController::class, 'km'])->whereNumber('rimborso')->name('voci-spesa.km');
     Route::post('/rimborsi/{rimborso}/nuova-spesa/km', [VoceSpesaController::class, 'storeKm'])->whereNumber('rimborso')->name('voci-spesa.km.store');
 
+    Route::get('/rimborsi/{rimborso}/voci/{voceSpesa}', [VoceSpesaController::class, 'show'])->whereNumber(['rimborso', 'voceSpesa'])->name('voci-spesa.show');
+    Route::get('/rimborsi/{rimborso}/voci/{voceSpesa}/giustificativo', [VoceSpesaController::class, 'giustificativo'])->whereNumber(['rimborso', 'voceSpesa'])->name('voci-spesa.giustificativo');
+    Route::get('/rimborsi/{rimborso}/voci/{voceSpesa}/modifica', [VoceSpesaController::class, 'modifica'])->whereNumber(['rimborso', 'voceSpesa'])->name('voci-spesa.modifica');
+    Route::put('/rimborsi/{rimborso}/voci/{voceSpesa}', [VoceSpesaController::class, 'update'])->whereNumber(['rimborso', 'voceSpesa'])->name('voci-spesa.update');
+    Route::get('/rimborsi/{rimborso}/voci/{voceSpesa}/rimuovi', [VoceSpesaController::class, 'rimuoviPlaceholder'])->whereNumber(['rimborso', 'voceSpesa'])->name('voci-spesa.rimuovi-placeholder');
+
     Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
 });
