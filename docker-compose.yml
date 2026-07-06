@@ -14,6 +14,7 @@ services:
       DB_PORT: 3306
       MAIL_HOST: mailpit
       MAIL_PORT: 1025
+      RIMBORSI_UPLOAD_MAX_MB: ${RIMBORSI_UPLOAD_MAX_MB:-10}
     volumes:
       - .:/var/www/html
       - vendor_data:/var/www/html/vendor

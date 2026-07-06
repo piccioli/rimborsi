@@ -17,4 +17,11 @@ echo "Database ready, migrations applied."
 
 php artisan storage:link > /dev/null 2>&1 || true
 
+upload_max_mb="${RIMBORSI_UPLOAD_MAX_MB:-10}"
+post_max_mb=$((upload_max_mb + 2))
+cat > /usr/local/etc/php/conf.d/rimborsi-uploads.ini <<EOF
+upload_max_filesize = ${upload_max_mb}M
+post_max_size = ${post_max_mb}M
+EOF
+
 exec "$@"
